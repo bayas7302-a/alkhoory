@@ -58,6 +58,17 @@
       }
     }
 
+    /* ---------- links to the enquiry form: scroll on the same page when the form is here ---------- */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#enquiry"]'); if (!a) return;
+      var target = document.getElementById('enquiry'); if (!target) return;
+      e.preventDefault();
+      document.documentElement.classList.remove('lb-menu-open');
+      var y = target.getBoundingClientRect().top + window.scrollY - (hd ? hd.querySelector('.lb-hd__bar').offsetHeight : 0) - 10;
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      setTimeout(function () { var f = target.querySelector('input,textarea'); if (f) f.focus({ preventScroll: true }); }, 900);
+    });
+
     /* ---------- back to top ---------- */
     var top = $('.lb-top');
     if (top) {

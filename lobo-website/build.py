@@ -275,7 +275,9 @@ def form_html(stack=False, alt=False):
 
 
 def form_section(eb='Contact Us', ttl='Ready to Work With Us?'):
-    return con('lb-form-sec', con('lb-wrap', eyebrow(eb, 'lb-rv'), title(ttl), html(form_html(), 'lb-rv')), tag='section')
+    s = con('lb-form-sec', con('lb-wrap', eyebrow(eb, 'lb-rv'), title(ttl), html(form_html(), 'lb-rv')), tag='section')
+    s['settings']['_element_id'] = 'enquiry'
+    return s
 
 
 def values():
@@ -434,12 +436,11 @@ def services():
             k, 'is-on' if k == 'all' else '', t, len(SERVICES) if k == 'all' else sum(1 for x in SERVICES if x[2] == k))
         for k, t in FILTERS) + '</div>', 'lb-rv')
     preview = con('lb-svx-preview lb-rv-l', *[img(s, 'lb-svx-pic' + (' is-on' if i == 0 else '')) for i, (s, t, c, d) in enumerate(SERVICES)],
-                  html('<div class="lb-svx-cap"><span class="lb-svx-cur">01</span><span class="lb-svx-tot"> / %02d</span><p class="lb-svx-name">%s</p></div>' % (len(SERVICES), SERVICES[0][1])))
+                  html('<div class="lb-svx-cap"><p class="lb-svx-name">%s</p></div>' % SERVICES[0][1]))
     rows = []
     for i, (s, t, c, d) in enumerate(SERVICES):
         r = con('lb-svx-row lb-cat-' + c,
                 img(s, 'lb-svx-thumb'),
-                p('%02d' % (i + 1), 'lb-svx-num'),
                 con('lb-svx-main', h(t, 'h3', 'lb-svx-title'), p(d, 'lb-svx-text')),
                 p(cats[c], 'lb-svx-cat'),
                 html('<span class="lb-svx-go" aria-hidden="true">%s</span>' % ICON['arrow']))
@@ -579,6 +580,16 @@ def push(key, tree):
     return r
 
 
+def publish_live_assets():
+    """Publish lobo.css / lobo.js to the wp_block posts the child theme (>=1.0.1) reads."""
+    found = api('GET', '/wp/v2/blocks?per_page=100&status=publish,draft&context=edit')
+    have = {x['slug']: x['id'] for x in found}
+    for slug, title, f in (('lobo-site-css', 'Lobo site CSS', 'lobo.css'), ('lobo-site-js', 'Lobo site JS', 'lobo.js')):
+        body = {'title': title, 'slug': slug, 'status': 'publish', 'content': open(os.path.join(HERE, 'assets', f)).read()}
+        r = api('POST', '/wp/v2/blocks/%d' % have[slug] if slug in have else '/wp/v2/blocks', body)
+        print('live asset %-14s -> wp_block %d' % (slug, r['id']))
+
+
 def clear_cache():
     """Elementor caches rendered widget HTML; clear it through the site's MCP endpoint after a push."""
     auth = 'Basic ' + base64.b64encode(('%s:%s' % (USER, PASS)).encode()).decode()
@@ -605,4 +616,6 @@ if __name__ == '__main__':
         if not dry:
             push(key, tree)
     if not dry:
+        if THEME_ACTIVE:
+            publish_live_assets()
         clear_cache()

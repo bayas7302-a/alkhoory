@@ -38,7 +38,6 @@ $logo = lobo_logo_url();
 					<?php foreach ( $d['services'] as $k => $s ) : ?>
 						<img src="<?php echo esc_url( $s['image'] ); ?>" alt="" loading="lazy" class="<?php echo 0 === $k ? 'is-on' : ''; ?>">
 					<?php endforeach; ?>
-					<span class="lb-mega__count"><b>01</b> / <?php echo sprintf( '%02d', count( $d['services'] ) ); ?></span>
 				</div>
 				<div class="lb-mega__intro">
 					<p class="lb-mega__eyebrow">Our Services</p>
@@ -48,7 +47,7 @@ $logo = lobo_logo_url();
 				</div>
 				<ul class="lb-mega__list">
 					<?php foreach ( $d['services'] as $k => $s ) : ?>
-						<li><a href="<?php echo esc_url( home_url( '/services/#' . $s['anchor'] ) ); ?>" data-i="<?php echo (int) $k; ?>"><span><?php echo sprintf( '%02d', $k + 1 ); ?></span><?php echo esc_html( $s['title'] ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/services/#' . $s['anchor'] ) ); ?>" data-i="<?php echo (int) $k; ?>"><?php echo esc_html( $s['title'] ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
@@ -60,7 +59,7 @@ $logo = lobo_logo_url();
 	<div class="lb-ov__in">
 		<nav class="lb-ov__nav" aria-label="Menu">
 			<?php foreach ( lobo_all_links() as $k => $l ) : ?>
-				<a href="<?php echo esc_url( $l[1] ); ?>"><span><?php echo sprintf( '%02d', $k + 1 ); ?></span><?php echo esc_html( $l[0] ); ?></a>
+				<a href="<?php echo esc_url( $l[1] ); ?>"><?php echo esc_html( $l[0] ); ?></a>
 			<?php endforeach; ?>
 		</nav>
 		<div class="lb-ov__side">

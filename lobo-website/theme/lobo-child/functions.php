@@ -8,7 +8,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'LOBO_VERSION', '1.0.0' );
+define( 'LOBO_VERSION', '1.0.1' );
 
 require_once get_stylesheet_directory() . '/inc/data.php';
 
@@ -35,11 +35,36 @@ add_action( 'wp_head', function () {
 	echo "<script>document.documentElement.classList.add('lb-js');</script>\n";
 }, 1 );
 
+/**
+ * Site styles and motion.
+ * Live copies can be published to the "Lobo site CSS" / "Lobo site JS" patterns (wp_block posts with
+ * slugs lobo-site-css / lobo-site-js) so design updates ship without re-uploading the theme.
+ * When those exist they are used; otherwise the files bundled in assets/ are loaded.
+ */
+function lobo_live_asset( $slug ) {
+	$p = get_posts( array( 'post_type' => 'wp_block', 'name' => $slug, 'post_status' => 'publish', 'numberposts' => 1 ) );
+	return $p ? $p[0] : null;
+}
+
 add_action( 'wp_enqueue_scripts', function () {
 	$dir = get_stylesheet_directory();
 	$uri = get_stylesheet_directory_uri();
-	wp_enqueue_style( 'lobo-site', $uri . '/assets/lobo.css', array(), LOBO_VERSION . '.' . filemtime( $dir . '/assets/lobo.css' ) );
-	wp_enqueue_script( 'lobo-site', $uri . '/assets/lobo.js', array(), LOBO_VERSION . '.' . filemtime( $dir . '/assets/lobo.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$css = lobo_live_asset( 'lobo-site-css' );
+	$js  = lobo_live_asset( 'lobo-site-js' );
+	if ( $css ) {
+		wp_register_style( 'lobo-site', false, array(), strtotime( $css->post_modified_gmt ) );
+		wp_enqueue_style( 'lobo-site' );
+		wp_add_inline_style( 'lobo-site', $css->post_content );
+	} else {
+		wp_enqueue_style( 'lobo-site', $uri . '/assets/lobo.css', array(), LOBO_VERSION . '.' . filemtime( $dir . '/assets/lobo.css' ) );
+	}
+	if ( $js ) {
+		wp_register_script( 'lobo-site', false, array(), strtotime( $js->post_modified_gmt ), true );
+		wp_enqueue_script( 'lobo-site' );
+		wp_add_inline_script( 'lobo-site', $js->post_content );
+	} else {
+		wp_enqueue_script( 'lobo-site', $uri . '/assets/lobo.js', array(), LOBO_VERSION . '.' . filemtime( $dir . '/assets/lobo.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
 }, 20 );
 
 /** Logo used in header and footer. */
