@@ -235,21 +235,45 @@ def clients(eb='Our Valued Clients', ttl="Trusted by the Region's Leading Brands
                row(0), row(1), tag='section')
 
 
-STEPS = [("Enquiry / Initial Meeting", ""), ("Designs Proposal", "If required"), ("Fabric Presentation", "After approval"),
-         ("Uniform Sample Presentation", "If required"), ("Order Confirmation", "After approval"), ("Staff Measurements", ""),
-         ("Uniform Trials", "Wearer trials"), ("Final Production / Quality Testing", ""), ("Deliverables", "On time")]
+STEPS = [  # (rail label, title, note, description, image slot)
+    ('Enquiry', 'Enquiry &amp; Initial Meeting', '', 'Our sales team meets you to understand your brand, your people and every garment your teams need.', 'pdf-handshake'),
+    ('Design', 'Designs Proposal', 'If required', 'Our designers propose uniform concepts inspired by the values and heritage of your company.', 'pdf-workshop-cutting'),
+    ('Fabrics', 'Fabric Presentation', 'After approval', 'We present fabrics from the best mills in the world and advise on suitability, comfort and care.', 'fabric-swatches'),
+    ('Samples', 'Uniform Sample Presentation', 'If required', 'A sample uniform is made so you can see, touch and approve the design before production begins.', 'showroom'),
+    ('Order', 'Order Confirmation', 'After approval', 'Designs, fabrics and quantities are confirmed, and a clear production schedule is agreed.', 'hero-3'),
+    ('Measure', 'Staff Measurements', '', 'Our master cutters take precise measurements of every staff member, on site at your premises.', 'pdf-measure'),
+    ('Trials', 'Uniform Trials', 'Wearer trials', 'Your staff wear the uniforms at work, and their feedback refines the final fit and finish.', 'consult'),
+    ('Production', 'Final Production &amp; Quality Testing', '', 'Hundreds of in-house tailors produce your order, and every garment is checked against our quality standards.', 'pdf-workshop-sewing'),
+    ('Delivery', 'Deliverables', 'On time', 'Your uniforms arrive on time and ready to wear, with continued support for new staff and re-orders.', 'hero-1'),
+]
+
+
+def process_html():
+    n = len(STEPS)
+    rail = ''.join(
+        '<button type="button" role="tab" class="lb-pr__dot%s" aria-selected="%s" aria-controls="lb-pr-p%d" id="lb-pr-t%d" data-i="%d">'
+        '<span class="lb-pr__pin"><i></i></span><span class="lb-pr__lbl">%s</span></button>'
+        % (' is-on' if k == 0 else '', 'true' if k == 0 else 'false', k, k, k, s[0]) for k, s in enumerate(STEPS))
+    pics = ''.join('<img src="%s" alt="" loading="lazy" class="%s">' % (media(s[4])['url'], 'is-on' if k == 0 else '') for k, s in enumerate(STEPS))
+    panels = ''.join(
+        '<div class="lb-pr__panel%s" role="tabpanel" id="lb-pr-p%d" aria-labelledby="lb-pr-t%d">'
+        '<p class="lb-pr__kicker">Step %d of %d%s</p><h3 class="lb-pr__title">%s</h3><p class="lb-pr__text">%s</p></div>'
+        % (' is-on' if k == 0 else '', k, k, k + 1, n, (' &middot; ' + s[2]) if s[2] else '', s[1], s[3]) for k, s in enumerate(STEPS))
+    arrow = ICON['arrow']
+    return ('<div class="lb-pr" data-ms="6000">'
+            '<div class="lb-pr__rail" role="tablist" aria-label="Our process"><span class="lb-pr__line" aria-hidden="true"><i></i></span>' + rail + '</div>'
+            '<div class="lb-pr__stage"><div class="lb-pr__media">' + pics + '</div>'
+            '<div class="lb-pr__body"><div class="lb-pr__panels">' + panels + '</div>'
+            '<div class="lb-pr__nav"><button type="button" class="lb-pr__prev" aria-label="Previous step">' + arrow + '</button>'
+            '<span class="lb-pr__bar" aria-hidden="true"><i></i></span>'
+            '<button type="button" class="lb-pr__next" aria-label="Next step">' + arrow + '</button></div></div></div></div>')
 
 
 def process(eb='How We Work', ttl='From First Meeting to Final Fitting'):
-    steps = [con('lb-step lb-rv',
-                 con('lb-step-head', h('%02d' % (i + 1), 'span', 'lb-step-big'), p('Step', 'lb-step-k')),
-                 h(t, 'h3', 'lb-step-t'), p(n, 'lb-step-n') if n else None,
-                 html('<span class="lb-step-arrow" aria-hidden="true">%s</span>' % ICON['arrow']))
-             for i, (t, n) in enumerate(STEPS)]
     return con('lb-process lb-sec lb-center',
                con('lb-wrap', eyebrow(eb, 'lb-rv'), title(ttl),
-                   p('A proven nine-step process, refined over four decades, that takes every programme from the first conversation to the final delivery.', 'lb-lead lb-rv'),
-                   con('lb-steps', *steps)), tag='section')
+                   p('A proven process, refined over four decades, that takes every programme from the first conversation to the final delivery.', 'lb-lead lb-rv'),
+                   html(process_html(), 'lb-rv lb-pr-w')), tag='section')
 
 
 def cta(bg='showroom'):

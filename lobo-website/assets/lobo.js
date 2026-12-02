@@ -167,7 +167,6 @@
       function go(n) {
         slides[i].classList.remove('is-active'); dots[i].classList.remove('is-active');
         i = (n + slides.length) % slides.length;
-        var img = $('.lb-slide-bg img', slides[i]); if (img) { img.style.animation = 'none'; img.offsetWidth; img.style.animation = ''; }
         slides[i].classList.add('is-active'); void dots[i].offsetWidth; dots[i].classList.add('is-active');
         count.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + slides.length).slice(-2);
         clearTimeout(timer); if (!editor) timer = setTimeout(function () { go(i + 1); }, ms);
@@ -177,6 +176,41 @@
       dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
       var sx = null; hero.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
       hero.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); sx = null; });
+      go(0);
+    });
+
+    /* ---------- process stepper ---------- */
+    $$('.lb-pr').forEach(function (pr) {
+      var dots = $$('.lb-pr__dot', pr), panels = $$('.lb-pr__panel', pr), pics = $$('.lb-pr__media img', pr);
+      var line = $('.lb-pr__line', pr), bar = $('.lb-pr__bar i', pr), rail = $('.lb-pr__rail', pr);
+      var ms = parseInt(pr.getAttribute('data-ms') || 6000, 10), i = 0, timer = null, visible = false, hover = false;
+      pr.style.setProperty('--ms', ms + 'ms');
+      pics.forEach(function (im) { im.loading = 'eager'; });
+      function restartBar() { pr.classList.remove('is-playing'); void bar.offsetWidth; if (visible && !reduce && !editor) pr.classList.add('is-playing'); }
+      function schedule() { clearTimeout(timer); if (visible && !hover && !reduce && !editor) timer = setTimeout(function () { go(i + 1); }, ms); }
+      function go(n, user) {
+        i = (n + dots.length) % dots.length;
+        dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.classList.toggle('is-done', k < i); d.setAttribute('aria-selected', k === i ? 'true' : 'false'); d.tabIndex = k === i ? 0 : -1; });
+        panels.forEach(function (p, k) { p.classList.toggle('is-on', k === i); });
+        pics.forEach(function (p, k) { p.classList.toggle('is-on', k === i); });
+        if (line) line.style.setProperty('--p', dots.length > 1 ? i / (dots.length - 1) : 0);
+        if (rail && rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: dots[i].offsetLeft - rail.clientWidth / 2 + dots[i].offsetWidth / 2, behavior: 'smooth' });
+        if (user) dots[i].focus({ preventScroll: true });
+        restartBar(); schedule();
+      }
+      dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+      rail.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1, true); }
+      });
+      $('.lb-pr__prev', pr).addEventListener('click', function () { go(i - 1); });
+      $('.lb-pr__next', pr).addEventListener('click', function () { go(i + 1); });
+      var stage = $('.lb-pr__stage', pr);
+      stage.addEventListener('mouseenter', function () { hover = true; clearTimeout(timer); pr.classList.add('is-paused'); });
+      stage.addEventListener('mouseleave', function () { hover = false; pr.classList.remove('is-paused'); go(i); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; if (visible) go(i); else { clearTimeout(timer); pr.classList.remove('is-playing'); } }); }, { threshold: 0.35 }).observe(pr);
+      }
       go(0);
     });
 
