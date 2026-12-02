@@ -1,0 +1,327 @@
+{
+ "pdf-suit-cover": {
+  "id": 10,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-suit-cover.jpg",
+  "alt": "Gentleman adjusting his tie in a tailored navy suit"
+ },
+ "pdf-ceo": {
+  "id": 11,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-ceo-khaled-al-remeithi.jpg",
+  "alt": "Khaled Al Remeithi, CEO of Lobo Tailors"
+ },
+ "pdf-former-ceo": {
+  "id": 12,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-former-ceo-mushtaq-shaikh.jpg",
+  "alt": "Mushtaq Shaikh, former CEO of Lobo Tailors"
+ },
+ "pdf-scissors": {
+  "id": 13,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-scissors-tape.jpg",
+  "alt": "Tailor's scissors and measuring tape on grey wool"
+ },
+ "pdf-workshop-cutting": {
+  "id": 14,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-workshop-cutting.jpg",
+  "alt": "Master cutters marking fabric in the Lobo Tailors workshop"
+ },
+ "pdf-workshop-sewing": {
+  "id": 15,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-workshop-sewing.jpg",
+  "alt": "Tailors sewing uniforms at the Lobo Tailors factory"
+ },
+ "pdf-workshop-machine": {
+  "id": 16,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-workshop-machine.jpg",
+  "alt": "Tailor stitching a shirt at a sewing machine"
+ },
+ "pdf-cutting-hands": {
+  "id": 17,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-cutting-fabric.jpg",
+  "alt": "Tailor cutting checked fabric with shears"
+ },
+ "pdf-measure": {
+  "id": 18,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-measuring-suit.jpg",
+  "alt": "Tailor measuring a client in a navy suit"
+ },
+ "pdf-collage": {
+  "id": 19,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-team-collage.jpg",
+  "alt": "The Lobo Tailors team at work in the factory"
+ },
+ "pdf-handshake": {
+  "id": 20,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-handshake.png",
+  "alt": "Business handshake over documents"
+ },
+ "client-00": {
+  "id": 21,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-burj-al-arab.png",
+  "alt": "Burj Al Arab"
+ },
+ "client-01": {
+  "id": 22,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-jumeirah-group.png",
+  "alt": "Jumeirah Group"
+ },
+ "client-02": {
+  "id": 23,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-planet.png",
+  "alt": "Planet"
+ },
+ "client-03": {
+  "id": 24,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-waldorf-astoria.png",
+  "alt": "Waldorf Astoria"
+ },
+ "client-04": {
+  "id": 25,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-pullman.png",
+  "alt": "Pullman"
+ },
+ "client-05": {
+  "id": 26,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-conrad-abu-dhabi.png",
+  "alt": "Conrad Abu Dhabi"
+ },
+ "client-06": {
+  "id": 28,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-miramar-al-aqah.png",
+  "alt": "Miramar Al Aqah"
+ },
+ "client-07": {
+  "id": 29,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-al-futtaim.png",
+  "alt": "Al-Futtaim"
+ },
+ "client-08": {
+  "id": 30,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-emirates.png",
+  "alt": "Emirates"
+ },
+ "client-09": {
+  "id": 31,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-bvlgari.png",
+  "alt": "Bvlgari"
+ },
+ "client-10": {
+  "id": 32,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-ce-la-vi.png",
+  "alt": "Ce La Vi"
+ },
+ "client-11": {
+  "id": 33,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-etihad-airways.png",
+  "alt": "Etihad Airways"
+ },
+ "client-12": {
+  "id": 34,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-presidential-flight.png",
+  "alt": "Presidential Flight"
+ },
+ "client-13": {
+  "id": 35,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-gulf-wings.png",
+  "alt": "Gulf Wings"
+ },
+ "client-14": {
+  "id": 36,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-al-ain-rotana.png",
+  "alt": "Al Ain Rotana"
+ },
+ "client-15": {
+  "id": 37,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-damac.png",
+  "alt": "Damac"
+ },
+ "client-16": {
+  "id": 38,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-dnata.png",
+  "alt": "dnata"
+ },
+ "client-17": {
+  "id": 39,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-sofitel-the-palm.png",
+  "alt": "Sofitel The Palm"
+ },
+ "client-18": {
+  "id": 40,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-25hours-hotels.png",
+  "alt": "25hours Hotels"
+ },
+ "client-19": {
+  "id": 41,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-al-habtoor-polo-resort.png",
+  "alt": "Al Habtoor Polo Resort"
+ },
+ "client-20": {
+  "id": 42,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-tryano.png",
+  "alt": "Tryano"
+ },
+ "client-21": {
+  "id": 43,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-bp.png",
+  "alt": "bp"
+ },
+ "client-22": {
+  "id": 44,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-jetluxe.png",
+  "alt": "JetLuxe"
+ },
+ "client-23": {
+  "id": 45,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-park-hyatt-abu-dhabi.png",
+  "alt": "Park Hyatt Abu Dhabi"
+ },
+ "client-24": {
+  "id": 46,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-adib.png",
+  "alt": "ADIB"
+ },
+ "client-25": {
+  "id": 47,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-emaar.png",
+  "alt": "Emaar"
+ },
+ "client-26": {
+  "id": 48,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-genavco.png",
+  "alt": "Genavco"
+ },
+ "client-27": {
+  "id": 49,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-tarco-air.png",
+  "alt": "Tarco Air"
+ },
+ "client-28": {
+  "id": 50,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-execujet.png",
+  "alt": "ExecuJet"
+ },
+ "client-29": {
+  "id": 53,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/client-anantara-the-palm.png",
+  "alt": "Anantara The Palm"
+ },
+ "hero-1": {
+  "id": 56,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render.jpg",
+  "alt": "Man in a dark tailored suit buttoning his jacket against a dark background"
+ },
+ "hero-2": {
+  "id": 76,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/99863-scaled.jpg",
+  "alt": "Tailor cutting grey suiting wool with shears in an atelier"
+ },
+ "hero-3": {
+  "id": 27,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/58130-scaled.jpg",
+  "alt": "Hotel staff team in tailored uniforms standing together"
+ },
+ "svc-corporate": {
+  "id": 66,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render-2.jpg",
+  "alt": "Corporate team in smart tailored business attire in a modern office"
+ },
+ "svc-hotel": {
+  "id": 67,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render-3.jpg",
+  "alt": "Hotel concierge in a tailored dark uniform in a luxury lobby"
+ },
+ "svc-aviation": {
+  "id": 57,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/53908-scaled.jpg",
+  "alt": "Airline pilot and flight attendant in tailored aviation uniforms"
+ },
+ "svc-facility": {
+  "id": 68,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render-4.jpg",
+  "alt": "Housekeeping staff member in uniform with a service cart"
+ },
+ "svc-retail": {
+  "id": 58,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/2682-scaled.jpg",
+  "alt": "Retail store staff member wearing a branded apron uniform"
+ },
+ "svc-events": {
+  "id": 59,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/2148244979-scaled.jpg",
+  "alt": "Event waiter in formal uniform serving champagne"
+ },
+ "svc-industrial": {
+  "id": 69,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render-5.jpg",
+  "alt": "Industrial workers in coveralls and workwear standing in a factory"
+ },
+ "svc-healthcare": {
+  "id": 60,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/110296-scaled.jpg",
+  "alt": "Medical team of doctors and nurses in scrubs"
+ },
+ "svc-school": {
+  "id": 77,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/3440-scaled.jpg",
+  "alt": "Students in smart school uniforms standing in a school library"
+ },
+ "svc-security": {
+  "id": 70,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render-6.jpg",
+  "alt": "Security guard in a black uniform standing with arms folded"
+ },
+ "svc-sports": {
+  "id": 71,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render-7.jpg",
+  "alt": "Sports team players in matching team kit"
+ },
+ "svc-spa": {
+  "id": 72,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render-8.jpg",
+  "alt": "Spa therapist in a tailored wellness uniform"
+ },
+ "accessories": {
+  "id": 62,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/301731-scaled.jpg",
+  "alt": "Close-up of a silk tie, cufflinks and leather belt on a tailored jacket"
+ },
+ "craft-hands": {
+  "id": 73,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render-9.jpg",
+  "alt": "Tailor's hands hand-stitching dark navy suit fabric with a thimble"
+ },
+ "fabric-texture": {
+  "id": 74,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render-10.jpg",
+  "alt": "Close-up of navy herringbone wool suiting fabric"
+ },
+ "showroom": {
+  "id": 63,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/3712-scaled.jpg",
+  "alt": "Elegant menswear showroom with a classic suit on display"
+ },
+ "consult": {
+  "id": 75,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render-11.jpg",
+  "alt": "Master tailor taking a client's measurements in the atelier"
+ },
+ "fabric-swatches": {
+  "id": 78,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/render-12.jpg",
+  "alt": "Suiting fabric swatch samples for choosing a bespoke suit"
+ },
+ "logo-white": {
+  "id": 90,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-tailors-logo-white.png",
+  "alt": "Lobo Tailors"
+ },
+ "logo-maroon": {
+  "id": 92,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-tailors-logo-maroon.png",
+  "alt": "Lobo Tailors"
+ },
+ "logo-navy": {
+  "id": 91,
+  "url": "https://soharon.co.uk/lobo/wp-content/uploads/2026/12/lobo-tailors-logo-navy.png",
+  "alt": "Lobo Tailors"
+ }
+}
