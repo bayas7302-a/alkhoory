@@ -113,11 +113,18 @@ ICON = {
     'arrow': '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     'up': '<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
 }
-VALUE_ICONS = {
-    'Communication': '<svg viewBox="0 0 48 48"><path d="M6 10h24v15H16l-6 5v-5H6Z"/><path d="M34 18h8v14h-4v5l-6-5H20v-3"/><path d="M12 16h12M12 20h8"/></svg>',
-    'Trust &amp; Integrity': '<svg viewBox="0 0 48 48"><path d="M24 5 9 11v11c0 10 6.5 17 15 21 8.5-4 15-11 15-21V11Z"/><path d="m17 24 5 5 10-11"/></svg>',
-    'Commitment': '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/><path d="M24 24 40 8M34 8h6v6"/></svg>',
-    'Responsibility': '<svg viewBox="0 0 48 48"><path d="M24 41c-9-4-14-11-14-20 7 0 11 2 14 6 3-4 7-6 14-6 0 9-5 16-14 20Z"/><path d="M24 41V27M24 18c-2-3-2-7 0-11 2 4 2 8 0 11Z"/></svg>',
+VALUE_ICONS = {  # name -> (svg body, short line). Paths use pathLength="1" so CSS can draw them on.
+    'Communication': ('<g class="a"><path pathLength="1" d="M5 9h24v15H15l-6 5v-5H5Z"/><path pathLength="1" d="M11 15h12M11 19h8"/></g>'
+                      '<g class="b"><path pathLength="1" d="M33 17h10v14h-4v5l-6-5H21v-3"/></g>',
+                      'Clear, open dialogue from the first meeting to the final fitting.'),
+    'Trust &amp; Integrity': ('<path pathLength="1" d="M24 4 8 10.5v11C8 32 15 39.5 24 44c9-4.5 16-12 16-22.5v-11Z"/><path class="k" pathLength="1" d="m16.5 24 5.5 5.5 10-11"/>',
+                              'Honest advice, fair dealing and promises we keep.'),
+    'Commitment': ('<circle pathLength="1" cx="22" cy="26" r="17"/><circle pathLength="1" cx="22" cy="26" r="10"/><circle pathLength="1" cx="22" cy="26" r="3"/>'
+                   '<g class="dart"><path pathLength="1" d="M22 26 40 8"/><path pathLength="1" d="M35 6.5 40.5 7.5 41.5 13"/></g>',
+                   'Every garment made to standard and delivered on time.'),
+    'Responsibility': ('<g class="leaf"><path pathLength="1" d="M24 42c-9-4-14-11-14-20 7 0 11 2 14 6 3-4 7-6 14-6 0 9-5 16-14 20Z"/>'
+                       '<path pathLength="1" d="M24 42V28"/></g><path class="sprout" pathLength="1" d="M24 19c-2.2-3.2-2.2-7.4 0-11.5 2.2 4.1 2.2 8.3 0 11.5Z"/>',
+                       'Ethical sourcing, fair employment and care for our community.'),
 }
 
 
@@ -153,20 +160,33 @@ def header_widget():
 
 def footer_widget():
     logo = media('logo-white')['url']
-    links = ''.join('<a href="%s">%s</a>' % (U(slug), name) for key, (name, slug) in PAGES.items())
+    nav = ''.join('<a href="%s">%s</a>' % (U(slug), name) for key, (name, slug) in PAGES.items())
+    dirs = lambda q: 'https://www.google.com/maps/dir/?api=1&destination=' + q.replace(' ', '+').replace(',', '%2C')
+    words = ''.join('<span>Lobo Tailors</span><span>Since 1978</span>' for _ in range(3))
     code = f'''<footer class="lb-ft">
- <div class="lb-ft__in">
-  <div class="lb-ft__col"><a class="lb-ft__logo" href="{U()}"><img src="{logo}" alt="Lobo Tailors" width="772" height="920" loading="lazy"></a>
-   <p class="lb-ft__about">Dressing people since 1978 &mdash; exclusively-designed uniforms and bespoke suits across the United Arab Emirates.</p></div>
-  <div class="lb-ft__col"><h4>Quick Links</h4><div class="lb-ft__links">{links}</div></div>
-  <div class="lb-ft__col"><h4>Connect</h4>
-   <div class="lb-ft__loc"><strong>Bur Dubai Showroom</strong>Al Fahidi, Bur Dubai, UAE &middot; <a href="{tel(SHOWROOM_TEL)}">{SHOWROOM_TEL}</a></div>
-   <div class="lb-ft__loc"><strong>Main Factory</strong>Al Serkal Warehouse, Industrial Area 1, Al Quoz, Dubai &middot; <a href="{tel(FACTORY_TEL)}">{FACTORY_TEL}</a></div>
-   <div><a href="mailto:{EMAIL}">{EMAIL}</a> &nbsp;|&nbsp; <a href="mailto:{EMAIL2}">{EMAIL2}</a></div></div>
-  <div class="lb-ft__col"><h4>Follow Us</h4><div class="lb-ft__soc"><a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{ICON['ig']}</a><a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook">{ICON['fb']}</a></div>
-   <p style="margin-top:18px">@lobotailors.ae</p></div>
+ <div class="lb-ft__wrap lb-ft__top">
+  <div><p class="lb-ft__eyebrow">Let&rsquo;s tailor something together</p>
+   <h3 class="lb-ft__big">Dressing people <em>since</em> 1978.</h3></div>
+  <div class="lb-ft__actions">
+   <a class="lb-ft__btn" href="{tel(SHOWROOM_TEL)}"><small>Call the showroom</small><b>{SHOWROOM_TEL}</b></a>
+   <a class="lb-ft__btn lb-ft__btn--solid" href="{U('contact-us')}#enquiry"><small>Uniforms &amp; bespoke</small><b>Request a quote &rarr;</b></a>
+  </div>
  </div>
- <div class="lb-ft__bar">Copyright &copy; <span class="lb-year">2026</span> Lobo Tailors &nbsp;|&nbsp; All Rights Reserved</div>
+ <div class="lb-ft__stitch" aria-hidden="true"></div>
+ <div class="lb-ft__wrap lb-ft__cols">
+  <div><a class="lb-ft__logo" href="{U()}"><img src="{logo}" alt="Lobo Tailors" width="772" height="920" loading="lazy"></a>
+   <p class="lb-ft__about">Exclusively-designed uniforms and bespoke suits for the United Arab Emirates&rsquo; leading brands.</p>
+   <div class="lb-ft__soc"><a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{ICON['ig']}</a><a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook">{ICON['fb']}</a></div></div>
+  <div><h4>Explore</h4><nav class="lb-ft__nav" aria-label="Footer">{nav}</nav></div>
+  <div><h4>Visit Us</h4>
+   <div class="lb-ft__loc">{ICON['store']}<div><strong>Bur Dubai Showroom</strong>Al Fahidi, Bur Dubai, Dubai<br><a class="lb-ft__dir" href="{dirs('Lobo Tailors, Al Fahidi, Bur Dubai, Dubai')}" target="_blank" rel="noopener">Get directions</a></div></div>
+   <div class="lb-ft__loc">{ICON['factory']}<div><strong>Main Factory</strong>Al Serkal Warehouse, Industrial Area 1, Al Quoz, Dubai<br><a class="lb-ft__dir" href="{dirs('Al Serkal Warehouse, Al Quoz Industrial Area 1, Dubai')}" target="_blank" rel="noopener">Get directions</a></div></div></div>
+  <div><h4>Get in Touch</h4>
+   <div class="lb-ft__line">{ICON['phone']}<div><a href="{tel(SHOWROOM_TEL)}">{SHOWROOM_TEL}</a> <small>(Showroom)</small><br><a href="{tel(FACTORY_TEL)}">{FACTORY_TEL}</a> <small>(Factory)</small></div></div>
+   <div class="lb-ft__line">{ICON['mail']}<div><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="mailto:{EMAIL2}">{EMAIL2}</a></div></div></div>
+ </div>
+ <div class="lb-ft__mark" aria-hidden="true"><div>{words}{words}</div></div>
+ <div class="lb-ft__bar"><div class="lb-ft__wrap"><span>&copy; <span class="lb-year">2026</span> Lobo Tailors. All rights reserved.</span><span>Bespoke Suits &middot; Corporate Uniforms &middot; Dubai</span></div></div>
 </footer>
 <button class="lb-top" aria-label="Back to top">{ICON['up']}</button>
 <script>document.querySelectorAll('.lb-year').forEach(function(e){{e.textContent=new Date().getFullYear()}});</script>'''
@@ -221,7 +241,10 @@ STEPS = [("Enquiry / Initial Meeting", ""), ("Designs Proposal", "If required"),
 
 
 def process(eb='How We Work', ttl='From First Meeting to Final Fitting'):
-    steps = [con('lb-step lb-rv', con('lb-step-no', h('%02d' % (i + 1), 'span')), h(t, 'h3', 'lb-step-t'), p(n, 'lb-step-n') if n else None)
+    steps = [con('lb-step lb-rv',
+                 con('lb-step-head', h('%02d' % (i + 1), 'span', 'lb-step-big'), p('Step', 'lb-step-k')),
+                 h(t, 'h3', 'lb-step-t'), p(n, 'lb-step-n') if n else None,
+                 html('<span class="lb-step-arrow" aria-hidden="true">%s</span>' % ICON['arrow']))
              for i, (t, n) in enumerate(STEPS)]
     return con('lb-process lb-sec lb-center',
                con('lb-wrap', eyebrow(eb, 'lb-rv'), title(ttl),
@@ -256,8 +279,11 @@ def form_section(eb='Contact Us', ttl='Ready to Work With Us?'):
 
 
 def values():
-    return con('lb-values lb-wrap', *[con('lb-value lb-rv', html('<div class="lb-value-ico">%s</div>' % svg), h(name, 'h3'))
-                                      for name, svg in VALUE_ICONS.items()], tag='section')
+    def item(name, svg, line):
+        icon = ('<div class="lb-vi"><svg class="lb-vi__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg>'
+                '<svg class="lb-vi__ico" viewBox="0 0 48 48" aria-hidden="true">%s</svg></div>' % svg)
+        return con('lb-value lb-rv', html(icon), h(name, 'h3', 'lb-value-t'), p(line, 'lb-value-d'))
+    return con('lb-values-sec', con('lb-values lb-wrap', *[item(n, s, l) for n, (s, l) in VALUE_ICONS.items()]), tag='section')
 
 
 def page(*sections):
@@ -343,8 +369,8 @@ def home():
         split('accessories', 'One Stop Solution', 'Complete Uniform Programmes',
               '<p>From the first sketch to the final fitting, we deliver complete uniform programmes &mdash; including accessories such as belts, buckles, badges, cuff links, caps, epaulets, scarves and tie pins.</p><p>One partner, one standard of quality, every piece your team wears.</p>',
               ('Explore services', U('services'))),
-        cta(),
         form_section(),
+        cta(),
         values(),
     )
 
@@ -393,8 +419,8 @@ def about():
               '<p>' + WHY_1 + '</p><p>' + WHY_2 + '</p><p>' + WHY_3 + '</p>', ('Talk to the expert', U('contact-us')), rev=True),
         film,
         clients(),
-        cta('pdf-measure'),
         form_section(),
+        cta('pdf-measure'),
         values(),
     )
 
@@ -415,8 +441,8 @@ def services():
         con('lb-split lb-rev', img('accessories', 'lb-img lb-breathe'), acc_panel, tag='section'),
         words_band(['Corporate', 'Hospitality', 'Aviation', 'Healthcare', 'Education', 'Security', 'Sports']),
         process(),
-        cta('fabric-swatches'),
         form_section(),
+        cta('fabric-swatches'),
         values(),
     )
 
