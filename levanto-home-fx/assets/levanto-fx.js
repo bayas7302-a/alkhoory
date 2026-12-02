@@ -333,6 +333,12 @@
 		marks.forEach(function (m) { m.classList.add('lv-outlined'); });
 	}
 
+	/* ---------- 9d. Sheen mask for the footer wordmark artwork ---------- */
+	$$('.lv-wordmark-img').forEach(function (el) {
+		var bg = getComputedStyle(el).backgroundImage;
+		if (bg && bg !== 'none') { el.style.setProperty('--lv-wm', bg); }
+	});
+
 	/* ---------- 10. Parallax on decorative patterns ---------- */
 	if (!reduceMotion) {
 		var decos = $$('.lv-rings, .lv-glow, .lv-dots, .lv-flow').filter(function (d) { return !d.classList.contains('lv-cta-ring'); });

@@ -183,14 +183,14 @@ body { background-color: #faf6f0; }
 /* laptop widths: keep logo, links and the quote button from colliding */
 .elementor .lv-nav-pill { gap: 24px; }
 @media (min-width: 1025px) and (max-width: 1440px) {
-	.elementor .lv-nav-pill > :first-child { width: 186px !important; max-width: 186px; flex-shrink: 0; }
+	.elementor .lv-nav-pill > :first-child { width: 200px !important; max-width: 200px; flex-shrink: 0; }
 	.elementor .lv-nav-pill .lv-navlinks { gap: 20px !important; }
 }
 @media (min-width: 1025px) and (max-width: 1320px) {
 	.elementor .lv-nav-pill .lv-navlinks { gap: 16px !important; }
 	.elementor .lv-nav-pill .lv-navlink { font-size: 13.5px !important; }
 }
-@media (min-width: 1025px) and (max-width: 1199px) {
+@media (min-width: 1025px) and (max-width: 1239px) {
 	.elementor .lv-nav-pill .lv-navlinks { display: none !important; }
 	.lv-burger { display: inline-flex; }
 }
@@ -355,6 +355,20 @@ body { background-color: #faf6f0; }
 	animation: lv-sheen 9s ease-in-out infinite;
 }
 @keyframes lv-sheen { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+
+/* Footer wordmark artwork (new logo lettering): a burnt-orange sheen travels
+   along the outline only, masked to the artwork set on the element. */
+.elementor .lv-wordmark-img { position: relative; }
+.elementor .lv-wordmark-img::after {
+	content: ''; position: absolute; inset: 0; pointer-events: none;
+	-webkit-mask-image: var(--lv-wm); mask-image: var(--lv-wm);
+	-webkit-mask-size: 100% auto; mask-size: 100% auto;
+	-webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+	-webkit-mask-position: 0 0; mask-position: 0 0;
+	background-image: linear-gradient(100deg, transparent 0%, transparent 40%, #b9612f 46%, #e09a63 50%, #b9612f 54%, transparent 60%, transparent 100%);
+	background-size: 260% 100%;
+	animation: lv-sheen 9s ease-in-out infinite;
+}
 
 /* ------------------------------------------------ reduced motion */
 @media (prefers-reduced-motion: reduce) {
