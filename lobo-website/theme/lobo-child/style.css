@@ -1,0 +1,12 @@
+/*
+Theme Name:   Lobo Tailors
+Theme URI:    https://www.lobotailor.ae
+Description:  Child theme of Hello Elementor for Lobo Tailors. Provides the global header (with Services mega menu and full-screen mobile menu) and footer, and loads the site-wide styles and motion. Page content is built with Elementor using the "Elementor Full Width" template.
+Author:       Lobo Tailors
+Template:     hello-elementor
+Version:      1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+Text Domain:  lobo-child
+*/
+/* All styles live in assets/lobo.css (enqueued by functions.php). */

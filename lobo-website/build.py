@@ -129,68 +129,68 @@ VALUE_ICONS = {  # name -> (svg body, short line). Paths use pathLength="1" so C
 
 
 # ---------------------------------------------------------------- shared blocks
+THEME_DIR = os.path.join(HERE, 'theme', 'lobo-child')
+THEME_ACTIVE = False   # set in __main__: True when the "lobo-child" theme is active on the site
+
+
 def styles_widget():
+    """Only used until the child theme is active (the theme enqueues the same CSS/JS itself)."""
     css = open(os.path.join(HERE, 'assets', 'lobo.css')).read()
     js = open(os.path.join(HERE, 'assets', 'lobo.js')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     css = re.sub(r'\s*\n\s*', '\n', css)
     code = ('<script>document.documentElement.classList.add("lb-js");</script>\n'
-            # fonts (Cinzel, Be Vietnam Pro) are loaded by the Elementor kit's global typography
             '<style id="lobo-site-css">\n' + css + '\n</style>\n<script id="lobo-site-js">\n' + js + '\n</script>')
     return html(code, 'lb-assets')
 
 
+def render_part(which):
+    """Render the child theme's header/footer part with PHP (same markup the theme outputs)."""
+    import subprocess
+    return subprocess.run(['php', os.path.join(HERE, 'theme', 'render.php'), which, SITE, media('logo-white')['url']],
+                          check=True, capture_output=True, text=True).stdout
+
+
 def header_widget():
-    logo = media('logo-white')['url']
-    nav = ''.join('<a href="%s">%s</a>' % (U(slug), name) for key, (name, slug) in PAGES.items())
-    code = f'''<header class="lb-hd" id="top">
- <div class="lb-hd__top"><div class="lb-hd__in">
-  <a class="lb-hd__loc" href="{U('showroom')}"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span class="lb-hide-s">Visit our Showroom:&nbsp;</span>Al Fahidi, Bur Dubai, Dubai</a>
-  <div class="lb-hd__soc"><a href="mailto:{EMAIL}" class="lb-hide-m" style="margin-right:6px">{EMAIL}</a><a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{ICON['ig']}</a><a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook">{ICON['fb']}</a></div>
- </div></div>
- <div class="lb-hd__bar"><div class="lb-hd__in">
-  <a class="lb-hd__logo" href="{U()}" aria-label="Lobo Tailors home"><img src="{logo}" alt="Lobo Tailors" width="772" height="920"></a>
-  <nav class="lb-hd__nav" aria-label="Main">{nav}</nav>
-  <div class="lb-hd__cta"><span class="lb-hd__sep"></span><a class="lb-hd__phone" href="{tel(SHOWROOM_TEL)}">{ICON['phone']}<span>{SHOWROOM_TEL}</span></a>
-  <button class="lb-hd__burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
- </div></div>
-</header>'''
-    return html(code, 'lb-header-w')
+    return html(render_part('header'), 'lb-header-w')
 
 
 def footer_widget():
-    logo = media('logo-white')['url']
-    nav = ''.join('<a href="%s">%s</a>' % (U(slug), name) for key, (name, slug) in PAGES.items())
-    dirs = lambda q: 'https://www.google.com/maps/dir/?api=1&destination=' + q.replace(' ', '+').replace(',', '%2C')
-    words = ''.join('<span>Lobo Tailors</span><span>Since 1978</span>' for _ in range(3))
-    code = f'''<footer class="lb-ft">
- <div class="lb-ft__wrap lb-ft__top">
-  <div><p class="lb-ft__eyebrow">Let&rsquo;s tailor something together</p>
-   <h3 class="lb-ft__big">Dressing people <em>since</em> 1978.</h3></div>
-  <div class="lb-ft__actions">
-   <a class="lb-ft__btn" href="{tel(SHOWROOM_TEL)}"><small>Call the showroom</small><b>{SHOWROOM_TEL}</b></a>
-   <a class="lb-ft__btn lb-ft__btn--solid" href="{U('contact-us')}#enquiry"><small>Uniforms &amp; bespoke</small><b>Request a quote &rarr;</b></a>
-  </div>
- </div>
- <div class="lb-ft__stitch" aria-hidden="true"></div>
- <div class="lb-ft__wrap lb-ft__cols">
-  <div><a class="lb-ft__logo" href="{U()}"><img src="{logo}" alt="Lobo Tailors" width="772" height="920" loading="lazy"></a>
-   <p class="lb-ft__about">Exclusively-designed uniforms and bespoke suits for the United Arab Emirates&rsquo; leading brands.</p>
-   <div class="lb-ft__soc"><a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{ICON['ig']}</a><a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook">{ICON['fb']}</a></div></div>
-  <div><h4>Explore</h4><nav class="lb-ft__nav" aria-label="Footer">{nav}</nav></div>
-  <div><h4>Visit Us</h4>
-   <div class="lb-ft__loc">{ICON['store']}<div><strong>Bur Dubai Showroom</strong>Al Fahidi, Bur Dubai, Dubai<br><a class="lb-ft__dir" href="{dirs('Lobo Tailors, Al Fahidi, Bur Dubai, Dubai')}" target="_blank" rel="noopener">Get directions</a></div></div>
-   <div class="lb-ft__loc">{ICON['factory']}<div><strong>Main Factory</strong>Al Serkal Warehouse, Industrial Area 1, Al Quoz, Dubai<br><a class="lb-ft__dir" href="{dirs('Al Serkal Warehouse, Al Quoz Industrial Area 1, Dubai')}" target="_blank" rel="noopener">Get directions</a></div></div></div>
-  <div><h4>Get in Touch</h4>
-   <div class="lb-ft__line">{ICON['phone']}<div><a href="{tel(SHOWROOM_TEL)}">{SHOWROOM_TEL}</a> <small>(Showroom)</small><br><a href="{tel(FACTORY_TEL)}">{FACTORY_TEL}</a> <small>(Factory)</small></div></div>
-   <div class="lb-ft__line">{ICON['mail']}<div><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="mailto:{EMAIL2}">{EMAIL2}</a></div></div></div>
- </div>
- <div class="lb-ft__mark" aria-hidden="true"><div>{words}{words}</div></div>
- <div class="lb-ft__bar"><div class="lb-ft__wrap"><span>&copy; <span class="lb-year">2026</span> Lobo Tailors. All rights reserved.</span><span>Bespoke Suits &middot; Corporate Uniforms &middot; Dubai</span></div></div>
-</footer>
-<button class="lb-top" aria-label="Back to top">{ICON['up']}</button>
-<script>document.querySelectorAll('.lb-year').forEach(function(e){{e.textContent=new Date().getFullYear()}});</script>'''
-    return html(code, 'lb-footer-w')
+    return html(render_part('footer'), 'lb-footer-w')
+
+
+def php_str(s):
+    return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
+
+
+def make_theme():
+    """Refresh theme assets + data and zip the child theme to dist/lobo-child.zip."""
+    import html as H, shutil, zipfile
+    os.makedirs(os.path.join(THEME_DIR, 'assets'), exist_ok=True)
+    for f in ('lobo.css', 'lobo.js'):
+        shutil.copy(os.path.join(HERE, 'assets', f), os.path.join(THEME_DIR, 'assets', f))
+    loc = {L['type'].lower() if L['type'] == 'Showroom' else 'factory': L for L in LOCATIONS}
+    def place(key, name, short):
+        L = loc[key]
+        return ("\t\t'%s' => array( 'name' => %s, 'short' => %s, 'address' => %s, 'tel' => %s, 'map' => %s ),\n"
+                % (key, php_str(name), php_str(short), php_str(L['address'].replace(', United Arab Emirates', '')), php_str(L['phone']), php_str(L['map'])))
+    svc = ''.join("\t\t\tarray( 'title' => %s, 'anchor' => %s, 'image' => %s ),\n" % (php_str(H.unescape(t)), php_str(s), php_str(media(s)['url']))
+                  for s, t, c, d in SERVICES)
+    data = ("<?php\n/**\n * Lobo Tailors site data used by the header and footer. Generated by build.py; safe to edit by hand.\n */\n"
+            "defined( 'ABSPATH' ) || exit;\n\nfunction lobo_site_data() {\n\treturn array(\n"
+            + place('showroom', 'Bur Dubai Showroom', 'Al Fahidi, Bur Dubai')
+            + place('factory', 'Main Factory', 'Al Quoz, Dubai')
+            + "\t\t'email'     => %s,\n\t\t'email2'    => %s,\n\t\t'instagram' => %s,\n\t\t'facebook'  => %s,\n" % (php_str(EMAIL), php_str(EMAIL2), php_str(INSTAGRAM), php_str(FACEBOOK))
+            + "\t\t'services'  => array(\n" + svc + "\t\t),\n\t);\n}\n")
+    open(os.path.join(THEME_DIR, 'inc', 'data.php'), 'w').write(data)
+    os.makedirs(os.path.join(HERE, 'dist'), exist_ok=True)
+    out = os.path.join(HERE, 'dist', 'lobo-child.zip')
+    with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
+        for root, _, files in os.walk(THEME_DIR):
+            for f in files:
+                full = os.path.join(root, f)
+                z.write(full, os.path.join('lobo-child', os.path.relpath(full, THEME_DIR)))
+    print('theme zip ->', out)
 
 
 def shapes():
@@ -287,6 +287,8 @@ def values():
 
 
 def page(*sections):
+    if THEME_ACTIVE:   # header, footer and site CSS/JS come from the child theme
+        return [con('lb-site', *sections)]
     return [con('lb-site', styles_widget(), header_widget(), *sections, footer_widget())]
 
 
@@ -379,7 +381,7 @@ def about():
     leader = lambda portrait, eb, t, body, name, role, rev=False: con(
         'lb-sec' + (' lb-paper-bg' if rev else ''),
         con('lb-leader lb-wrap' + (' lb-rev' if rev else ''),
-            con('lb-portrait-w lb-rv' + ('-r' if rev else '-l'), img(portrait, 'lb-img lb-portrait' + (' lb-pos-bottom' if portrait == 'pdf-ceo' else ''))),
+            con('lb-portrait-w lb-rv' + ('-r' if rev else '-l'), img(portrait, 'lb-img lb-portrait')),
             con('lb-leader-txt', eyebrow(eb, 'lb-rv'), title(t, rule=True), p(body, 'lb-quote lb-rv'),
                 h(name, 'h3', 'lb-sign lb-rv'), p(role, 'lb-sign-role lb-rv'))), tag='section')
     band = con('lb-band lb-sec lb-pattern',
@@ -426,15 +428,34 @@ def about():
 
 
 def services():
-    filt = html('<div class="lb-filter" role="tablist">' + ''.join('<button data-f="%s" class="%s">%s</button>' % (k, 'is-on' if k == 'all' else '', t) for k, t in FILTERS) + '</div>', 'lb-rv')
-    grid = con('lb-svc-grid', *[card(s, t, d, cat=c, tag=dict(FILTERS)[c]) for s, t, c, d in SERVICES])
+    cats = dict(FILTERS)
+    tabs = html('<div class="lb-tabs" role="tablist" aria-label="Filter services">' + ''.join(
+        '<button type="button" role="tab" data-f="%s" class="%s">%s<sup>%02d</sup></button>' % (
+            k, 'is-on' if k == 'all' else '', t, len(SERVICES) if k == 'all' else sum(1 for x in SERVICES if x[2] == k))
+        for k, t in FILTERS) + '</div>', 'lb-rv')
+    preview = con('lb-svx-preview lb-rv-l', *[img(s, 'lb-svx-pic' + (' is-on' if i == 0 else '')) for i, (s, t, c, d) in enumerate(SERVICES)],
+                  html('<div class="lb-svx-cap"><span class="lb-svx-cur">01</span><span class="lb-svx-tot"> / %02d</span><p class="lb-svx-name">%s</p></div>' % (len(SERVICES), SERVICES[0][1])))
+    rows = []
+    for i, (s, t, c, d) in enumerate(SERVICES):
+        r = con('lb-svx-row lb-cat-' + c,
+                img(s, 'lb-svx-thumb'),
+                p('%02d' % (i + 1), 'lb-svx-num'),
+                con('lb-svx-main', h(t, 'h3', 'lb-svx-title'), p(d, 'lb-svx-text')),
+                p(cats[c], 'lb-svx-cat'),
+                html('<span class="lb-svx-go" aria-hidden="true">%s</span>' % ICON['arrow']))
+        r['settings']['_element_id'] = s
+        rows.append(r)
     acc = con('lb-acc-list', *[con('lb-acc-item', p(a)) for a in ACCESSORIES])
     acc_panel = con('lb-split-panel lb-pattern lb-pattern-dark lb-rv-l', eyebrow('Uniform Accessories'), title('The Finishing Touches', rule=True),
                     p('<p>Every uniform programme can be completed with matching accessories, made and sourced to the same standard.</p>', 'lb-body lb-rv'), acc,
                     btn('Request a quote', U('contact-us') + '#enquiry'))
     return page(
         banner('Services', 'Services', 'Exclusively-designed uniforms and bespoke suits around the UAE.', 'hero-2'),
-        con('lb-sec', con('lb-wrap lb-center', eyebrow('What We Do', 'lb-rv'), title('Uniforms &amp; Bespoke Tailoring'), p(SERVICES_INTRO, 'lb-lead lb-rv'), filt, grid), tag='section'),
+        con('lb-sec lb-svx-sec', con('lb-wrap',
+            con('lb-svx-head', con('lb-svx-head-l', eyebrow('What We Do', 'lb-rv'), title('Uniforms for Twelve Industries')),
+                p(SERVICES_INTRO, 'lb-svx-intro lb-rv')),
+            tabs,
+            con('lb-svx', preview, con('lb-svx-list', *rows))), tag='section'),
         split('consult', 'Bespoke Tailoring', 'Bespoke Suits',
               '<p>Alongside our uniform programmes, our master cutters create bespoke suits for individuals who expect the very best. Every suit begins with a consultation and precise measurements, is cut by hand from fabrics sourced from the finest mills, and is refined through fittings until it is perfect.</p>',
               ('Book a fitting', U('contact-us') + '#enquiry')),
@@ -459,56 +480,41 @@ LOCATIONS = [
 
 def locator_html():
     data = json.dumps(LOCATIONS, ensure_ascii=False)
-    return '''<div class="lb-loc" id="lb-locator">
+    return r"""<div class="lb-loc" id="lb-locator">
 <!-- EDIT LOCATIONS HERE: one object per showroom / factory -->
-<script type="application/json" class="lb-loc-data">''' + data + '''</script>
-<div class="lb-loc__bar">
- <div class="lb-loc__sel"><select class="lb-loc-em" aria-label="Emirate"><option value="">All Emirates</option></select></div>
- <div class="lb-loc__sel"><select class="lb-loc-area" aria-label="Area"><option value="">All Areas</option></select></div>
- <div class="lb-loc__sel"><select class="lb-loc-type" aria-label="Location type"><option value="">Showroom &amp; Factory</option><option>Showroom</option><option>Factory</option></select></div>
- <button class="lb-loc__apply" type="button">Apply</button><button class="lb-loc__reset" type="button">Reset</button>
-</div>
-<div class="lb-loc__body"><div class="lb-loc__list"><div class="lb-loc__count"></div><div class="lb-loc__items"></div></div>
-<div class="lb-loc__map"><div class="lb-loc__pin"></div><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe></div></div>
+<script type="application/json" class="lb-loc-data">""" + data + r"""</script>
+<div class="lb-loc__body"><div class="lb-loc__list"></div>
+<div class="lb-loc__map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe></div></div>
 </div>
 <script>
 (function(){
  var root=document.getElementById('lb-locator'); if(!root||root.dataset.ok) return; root.dataset.ok=1;
- var L=JSON.parse(root.querySelector('.lb-loc-data').textContent);
- var EM=['Abu Dhabi','Dubai','Sharjah','Ajman','Umm Al Quwain','Ras Al Khaimah','Fujairah'];
- var em=root.querySelector('.lb-loc-em'), ar=root.querySelector('.lb-loc-area'), ty=root.querySelector('.lb-loc-type');
- var list=root.querySelector('.lb-loc__items'), cnt=root.querySelector('.lb-loc__count'), map=root.querySelector('iframe'), pin=root.querySelector('.lb-loc__pin');
+ var L=JSON.parse(root.querySelector('.lb-loc-data').textContent), list=root.querySelector('.lb-loc__list'), map=root.querySelector('iframe');
  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
  var q=function(s){return 'https://maps.google.com/maps?q='+encodeURIComponent(s)+'&z=15&output=embed';};
  var dir=function(s){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s);};
- EM.forEach(function(e){var n=L.filter(function(x){return x.emirate===e;}).length; var o=document.createElement('option'); o.value=e; o.textContent=e+(n?' ('+n+')':''); if(!n)o.disabled=true; em.appendChild(o);});
- function areas(){var e=em.value; var a=[]; L.forEach(function(x){if((!e||x.emirate===e)&&a.indexOf(x.area)<0)a.push(x.area);});
-  ar.innerHTML='<option value="">All Areas</option>'+a.map(function(x){return '<option>'+esc(x)+'</option>';}).join('');}
- function focus(x,el){[].forEach.call(list.children,function(c){c.classList.toggle('is-on',c===el);});
-  map.src=q(x.map||x.address); pin.innerHTML='<b>'+esc(x.name)+'</b>'+esc(x.address)+'<br><a href="'+dir(x.map||x.address)+'" target="_blank" rel="noopener">Open in Maps</a>';}
- function render(){var e=em.value,a=ar.value,t=ty.value;
-  var r=L.filter(function(x){return (!e||x.emirate===e)&&(!a||x.area===a)&&(!t||x.type===t);});
-  cnt.textContent=r.length+(r.length===1?' location':' locations')+' found';
-  list.innerHTML=r.length?'':'<div class="lb-loc__empty">No locations match your selection yet.<br>Please contact us and we will be happy to help.</div>';
-  r.forEach(function(x,i){var d=document.createElement('div'); d.className='lb-loc__item'; d.style.animationDelay=(i*.08)+'s';
-   d.innerHTML='<div class="lb-loc__type">'+esc(x.type)+' &middot; '+esc(x.emirate)+'</div><div class="lb-loc__name">'+esc(x.name)+'</div><div class="lb-loc__addr">'+esc(x.address)+(x.note?'<br><em>'+esc(x.note)+'</em>':'')+'</div>'+
-   '<div class="lb-loc__meta"><a href="tel:'+x.phone.replace(/[^\\d+]/g,'')+'"><svg viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4-2 1.3a11 11 0 0 0 5.4 5.4l1.3-2 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5C9.6 19 5 14.4 4.5 6.2A2.5 2.5 0 0 1 5 3.5Z"/></svg>'+esc(x.phone)+'</a>'+
-   (x.email?'<a href="mailto:'+esc(x.email)+'"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Email</a>':'')+
-   '<a href="'+dir(x.map||x.address)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Directions</a></div>';
-   d.addEventListener('click',function(ev){if(ev.target.closest('a'))return; focus(x,d);}); list.appendChild(d);});
-  if(r.length) focus(r[0],list.firstChild); }
- em.addEventListener('change',areas); root.querySelector('.lb-loc__apply').addEventListener('click',render);
- root.querySelector('.lb-loc__reset').addEventListener('click',function(){em.value='';areas();ty.value='';render();});
- areas(); render();
+ var I={tel:'<svg viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4-2 1.3a11 11 0 0 0 5.4 5.4l1.3-2 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5C9.6 19 5 14.4 4.5 6.2A2.5 2.5 0 0 1 5 3.5Z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+  pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>'};
+ function focus(x,el){[].forEach.call(list.children,function(c){c.classList.toggle('is-on',c===el);c.setAttribute('aria-pressed',c===el?'true':'false');}); map.src=q(x.map||x.address);}
+ L.forEach(function(x,i){var d=document.createElement('div'); d.className='lb-loc__item'; d.tabIndex=0; d.setAttribute('role','button');
+  d.innerHTML='<span class="lb-loc__no">'+('0'+(i+1)).slice(-2)+'</span><div class="lb-loc__body2"><div class="lb-loc__type">'+esc(x.type)+' &middot; '+esc(x.emirate)+'</div><div class="lb-loc__name">'+esc(x.name)+'</div>'+
+  '<div class="lb-loc__addr">'+esc(x.address)+(x.note?'<br><em>'+esc(x.note)+'</em>':'')+'</div>'+
+  '<div class="lb-loc__meta"><a href="tel:'+x.phone.replace(/[^\d+]/g,'')+'">'+I.tel+esc(x.phone)+'</a>'+(x.email?'<a href="mailto:'+esc(x.email)+'">'+I.mail+'Email</a>':'')+
+  '<a href="'+dir(x.map||x.address)+'" target="_blank" rel="noopener">'+I.pin+'Directions</a></div></div><span class="lb-loc__live">'+I.pin+'<b>On the map</b></span>';
+  d.addEventListener('click',function(ev){if(ev.target.closest('a'))return; focus(x,d);});
+  d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();focus(x,d);}});
+  list.appendChild(d);});
+ if(L.length) focus(L[0],list.firstChild);
 })();
-</script>'''
+</script>"""
 
 
 def showroom():
     return page(
         banner('Showroom', 'Showroom', 'Visit us in Bur Dubai, or at our main factory in Al Quoz.', 'showroom'),
         con('lb-sec', con('lb-wrap lb-center', eyebrow('Where to Find Us', 'lb-rv'), title('Find Lobo Tailors Near You'),
-                          p('Choose an emirate and area, then press Apply to see our locations on the map.', 'lb-lead lb-rv'),
+                          p('Select a location to see it on the map, call us or get directions.', 'lb-lead lb-rv'),
                           html(locator_html(), 'lb-rv')), tag='section'),
         split('consult', 'The Showroom Experience', 'Your Fitting, Your Way',
               '<p>Our Bur Dubai showroom is where every bespoke suit and uniform programme begins. Browse our fabric collections, meet our designers and master cutters, and have your measurements taken in a relaxed, private setting.</p>'
@@ -560,7 +566,7 @@ def api(method, path, data=None):
 def push(key, tree):
     name, slug = PAGES[key]
     ids = json.load(open(os.path.join(HERE, 'pages.json'))) if os.path.exists(os.path.join(HERE, 'pages.json')) else {}
-    body = {'title': name if key != 'home' else 'Home', 'slug': slug or 'home', 'status': 'publish', 'template': 'elementor_canvas',
+    body = {'title': name if key != 'home' else 'Home', 'slug': slug or 'home', 'status': 'publish', 'template': 'elementor_header_footer' if THEME_ACTIVE else 'elementor_canvas',
             'meta': {'_elementor_edit_mode': 'builder', '_elementor_template_type': 'wp-page', '_elementor_version': '4.4.2',
                      '_elementor_data': json.dumps(tree)}}
     if key in ids:
@@ -588,6 +594,10 @@ def clear_cache():
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry' in sys.argv
+    make_theme()
+    if not dry and PASS:
+        THEME_ACTIVE = any(t.get('stylesheet') == 'lobo-child' and t.get('status') == 'active' for t in api('GET', '/wp/v2/themes'))
+    print('child theme active:', THEME_ACTIVE)
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
     for key in (args or BUILDERS):
         tree = BUILDERS[key]()
