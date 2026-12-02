@@ -18,6 +18,7 @@ Five pages built in Elementor (free) on the Hello Elementor theme, laid out afte
 - `assets/lobo.css` and `assets/lobo.js` hold all design and motion. They are injected into every page through the first HTML widget ("lb-assets"). Header and footer are HTML widgets too, because Elementor's Theme Builder needs Pro.
 - Motion: hero slider with Ken Burns zoom and progress dots, a rotating 1978 seal, drifting chevron patterns (taken from the profile's triangles), floating diagonal shapes, diagonal image-reveal wipes with a slow continuous zoom, two-way client-logo marquees, an outline text marquee, a workshop film strip, counters, a self-stitching process line, parallax and hover states. All of it is disabled for users who ask for reduced motion.
 - Showroom: a store locator modelled on the Kress Kleen "Where to buy" page (Emirate / Area / Type filters, Apply, list and Google map). Locations are JSON at the top of the HTML widget on the Showroom page (`LOCATIONS` in `build.py`).
+- Brand colours (Navy, Maroon, Text, Cream, Blush) and fonts (Cinzel headings, Be Vietnam Pro text) are also set in the Elementor kit (Site Settings → Global Colors / Global Fonts), so they appear in the editor's colour and font pickers.
 - Forms: Elementor Forms needs Pro, so Submit opens the visitor's email app with a pre-filled message to info@lobotailor.ae.
 
 ```

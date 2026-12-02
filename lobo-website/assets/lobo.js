@@ -38,6 +38,8 @@
     /* ---------- marquees: duplicate the track content for a seamless loop ---------- */
     $$('.lb-site .lb-track').forEach(function (t) {
       if (t.dataset.dup) return; t.dataset.dup = 1;
+      // marquee items start off-screen sideways, so lazy-loading would make them pop in late
+      t.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
       var kids = Array.prototype.slice.call(t.children);
       var w = 0; kids.forEach(function (k) { w += k.getBoundingClientRect().width; });
       var reps = Math.max(1, Math.ceil((window.innerWidth * 1.2) / Math.max(w, 1)));
@@ -77,20 +79,35 @@
       counters.forEach(function (c) { co.observe(c); });
     }
 
-    /* ---------- parallax ---------- */
-    var px = $$('.lb-site [class*="lb-parallax"]');
-    if (px.length && !reduce) {
-      var tick = false;
-      var upd = function () {
-        px.forEach(function (el) {
-          var r = el.parentElement.getBoundingClientRect(), vh = window.innerHeight;
-          if (r.bottom < 0 || r.top > vh) return;
-          var p = (r.top + r.height / 2 - vh / 2) / vh;
-          var k = el.classList.contains('lb-parallax-s') ? 40 : 90;
-          el.style.transform = 'translate3d(0,' + (p * -k).toFixed(1) + 'px,0)';
-        }); tick = false;
+    /* ---------- parallax (eased, and never moves an image further than its own overflow) ---------- */
+    var px = $$('.lb-site .lb-parallax img, .lb-site .lb-parallax-s img').map(function (im) {
+      return { im: im, box: im.closest('.lb-cta, .lb-banner, .e-con') || im.parentElement, cur: 0, tgt: 0 };
+    });
+    if (px.length && !reduce && !editor) {
+      var running = false;
+      var measure = function () {
+        var vh = window.innerHeight;
+        px.forEach(function (o) {
+          var r = o.box.getBoundingClientRect();
+          var room = Math.max(0, (o.im.offsetHeight - o.box.offsetHeight) / 2) - 2;
+          var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+          p = Math.max(-1, Math.min(1, p));
+          o.tgt = -p * room;
+        });
       };
-      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+      var frame = function () {
+        var moving = false;
+        px.forEach(function (o) {
+          var d = o.tgt - o.cur;
+          if (Math.abs(d) > 0.1) { o.cur += d * 0.09; moving = true; } else o.cur = o.tgt;
+          o.im.style.transform = 'translate3d(0,' + o.cur.toFixed(2) + 'px,0)';
+        });
+        if (moving) requestAnimationFrame(frame); else running = false;
+      };
+      var kick = function () { measure(); if (!running) { running = true; requestAnimationFrame(frame); } };
+      window.addEventListener('scroll', kick, { passive: true });
+      window.addEventListener('resize', kick);
+      measure(); px.forEach(function (o) { o.cur = o.tgt; }); kick();
     }
 
     /* ---------- hero slider ---------- */

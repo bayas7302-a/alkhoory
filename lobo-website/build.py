@@ -128,8 +128,7 @@ def styles_widget():
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     css = re.sub(r'\s*\n\s*', '\n', css)
     code = ('<script>document.documentElement.classList.add("lb-js");</script>\n'
-            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-            '<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">\n'
+            # fonts (Cinzel, Be Vietnam Pro) are loaded by the Elementor kit's global typography
             '<style id="lobo-site-css">\n' + css + '\n</style>\n<script id="lobo-site-js">\n' + js + '\n</script>')
     return html(code, 'lb-assets')
 
@@ -353,7 +352,7 @@ def about():
     leader = lambda portrait, eb, t, body, name, role, rev=False: con(
         'lb-sec' + (' lb-paper-bg' if rev else ''),
         con('lb-leader lb-wrap' + (' lb-rev' if rev else ''),
-            con('lb-portrait-w lb-rv' + ('-r' if rev else '-l'), img(portrait, 'lb-img lb-portrait')),
+            con('lb-portrait-w lb-rv' + ('-r' if rev else '-l'), img(portrait, 'lb-img lb-portrait' + (' lb-pos-bottom' if portrait == 'pdf-ceo' else ''))),
             con('lb-leader-txt', eyebrow(eb, 'lb-rv'), title(t, rule=True), p(body, 'lb-quote lb-rv'),
                 h(name, 'h3', 'lb-sign lb-rv'), p(role, 'lb-sign-role lb-rv'))), tag='section')
     band = con('lb-band lb-sec lb-pattern',
