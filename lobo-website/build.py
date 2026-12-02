@@ -318,7 +318,8 @@ def home():
                 card('svc-aviation', 'Aviation Uniforms', 'Cabin crew, pilot and ground-staff uniforms for the region&rsquo;s airlines.', link=U('services')),
                 card('consult', 'Bespoke Suits', 'Hand-cut suits, made to your measure by our master cutters.', link=U('services')))
     stats = con('lb-stats',
-                img('pdf-collage', 'lb-img lb-breathe'),
+                con('lb-mosaic', img('pdf-cutting-hands', 'lb-img lb-on-dark lb-breathe lb-tile-a'),
+                    img('pdf-workshop-cutting', 'lb-img lb-on-dark lb-tile-b'), img('pdf-workshop-machine', 'lb-img lb-on-dark lb-tile-c')),
                 con('lb-stats-panel lb-pattern lb-pattern-dark',
                     eyebrow('Lobo in Numbers', 'lb-rv'), title('Dressing the UAE&rsquo;s Finest', rule=True),
                     con('lb-stat-grid', *[con('lb-stat lb-rv', h(n, 'p', 'lb-num lb-count'), p(l, 'lb-lbl')) for n, l in

@@ -567,3 +567,13 @@ body.elementor-template-canvas{background:#fff;margin:0;}
 /* Elementor makes container ::before absolute (background overlay); bullets must stay in the row */
 .lb-site .lb-acc-item::before{position:static;inset:auto;margin-top:0;}
 .lb-site .lb-acc-item{align-items:center;}
+
+/* text band: no inherited marquee top margin, so the words sit centred */
+.lb-site .lb-words .lb-marquee{margin-top:0;}
+/* stats: clean mosaic of three workshop photos (replaces the pre-made collage) */
+.lb-site .lb-mosaic{display:grid !important;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:6px !important;background:var(--lb-navy);min-height:560px;}
+.lb-site .lb-mosaic .lb-img{height:100%;min-height:0;}
+.lb-site .lb-mosaic .lb-tile-a{grid-row:1 / span 2;}
+.lb-site .lb-mosaic .lb-tile-a img{object-position:60% 50%;}
+@media (max-width:900px){.lb-site .lb-mosaic{min-height:420px;}}
+@media (max-width:560px){.lb-site .lb-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:240px 160px;min-height:0;} .lb-site .lb-mosaic .lb-tile-a{grid-row:auto;grid-column:1 / span 2;}}

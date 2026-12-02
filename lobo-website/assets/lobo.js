@@ -51,10 +51,11 @@
     /* ---------- scroll reveal ---------- */
     var rv = $$('.lb-site .lb-rv, .lb-site .lb-rv-l, .lb-site .lb-rv-r, .lb-site .lb-img, .lb-site .lb-stitch, .lb-site .lb-steps, .lb-site .lb-title-rule, .lb-site .lb-eyebrow');
     // stagger children of groups
-    $$('.lb-site [data-stagger], .lb-site .lb-cards, .lb-site .lb-svc-grid, .lb-site .lb-stat-grid, .lb-site .lb-band-grid, .lb-site .lb-steps, .lb-site .lb-mvv, .lb-site .lb-values').forEach(function (g) {
+    $$('.lb-site [data-stagger], .lb-site .lb-cards, .lb-site .lb-svc-grid, .lb-site .lb-stat-grid, .lb-site .lb-band-grid, .lb-site .lb-steps, .lb-site .lb-mvv, .lb-site .lb-values, .lb-site .lb-mosaic').forEach(function (g) {
       Array.prototype.slice.call(g.children).forEach(function (c, i) {
-        c.style.setProperty('--d', (i * 0.09).toFixed(2) + 's');
-        c.querySelectorAll('.lb-img').forEach(function (im) { im.style.setProperty('--d', (i * 0.09).toFixed(2) + 's'); });
+        var step = g.classList.contains('lb-mosaic') ? 0.22 : 0.09;
+        c.style.setProperty('--d', (i * step).toFixed(2) + 's');
+        c.querySelectorAll('.lb-img').forEach(function (im) { im.style.setProperty('--d', (i * step).toFixed(2) + 's'); });
       });
     });
     if ('IntersectionObserver' in window && !reduce && !editor) {
