@@ -519,6 +519,143 @@
 	} );
 
 	/* ------------------------------------------------------------------
+	 * Video lightbox: any link to a video file (.mp4/.webm/.mov) opens a
+	 * player in a pop-up. Arrows move between the videos on the page.
+	 * ------------------------------------------------------------------ */
+	var VIDEO_RE = /\.(mp4|webm|m4v|mov)(\?.*)?$/i;
+	var lightbox = null;
+
+	function videoLinks() {
+		return Array.prototype.filter.call( doc.querySelectorAll( 'a[href]' ), function ( a ) {
+			return VIDEO_RE.test( a.getAttribute( 'href' ) ) && a.offsetParent !== null;
+		} );
+	}
+
+	function posterFor( link ) {
+		var img = link.querySelector( 'img' );
+		return img ? ( img.currentSrc || img.src ) : '';
+	}
+
+	function buildLightbox() {
+		var box = doc.createElement( 'div' );
+		box.className = 'aa-video-lightbox';
+		box.setAttribute( 'role', 'dialog' );
+		box.setAttribute( 'aria-modal', 'true' );
+		box.setAttribute( 'aria-label', 'Video player' );
+		box.hidden = true;
+		box.innerHTML =
+			'<div class="aa-video-lightbox__backdrop" data-aa-vclose></div>' +
+			'<div class="aa-video-lightbox__frame">' +
+			'<video class="aa-video-lightbox__video" controls playsinline preload="auto"></video>' +
+			'</div>' +
+			'<button type="button" class="aa-video-lightbox__btn aa-video-lightbox__close" data-aa-vclose aria-label="Close video">&times;</button>' +
+			'<button type="button" class="aa-video-lightbox__btn aa-video-lightbox__prev" aria-label="Previous video">&#8249;</button>' +
+			'<button type="button" class="aa-video-lightbox__btn aa-video-lightbox__next" aria-label="Next video">&#8250;</button>';
+		doc.body.appendChild( box );
+		var state = { box: box, video: box.querySelector( 'video' ), list: [], index: 0, opener: null };
+
+		box.addEventListener( 'click', function ( e ) {
+			if ( e.target.closest( '[data-aa-vclose]' ) ) {
+				closeVideo();
+			} else if ( e.target.closest( '.aa-video-lightbox__prev' ) ) {
+				stepVideo( -1 );
+			} else if ( e.target.closest( '.aa-video-lightbox__next' ) ) {
+				stepVideo( 1 );
+			}
+		} );
+		doc.addEventListener( 'keydown', function ( e ) {
+			if ( box.hidden ) {
+				return;
+			}
+			if ( 'Escape' === e.key ) {
+				closeVideo();
+			} else if ( 'ArrowRight' === e.key ) {
+				stepVideo( 1 );
+			} else if ( 'ArrowLeft' === e.key ) {
+				stepVideo( -1 );
+			}
+		} );
+		return state;
+	}
+
+	function loadVideo( i ) {
+		var lb = lightbox;
+		lb.index = ( i + lb.list.length ) % lb.list.length;
+		var link = lb.list[ lb.index ];
+		lb.video.pause();
+		lb.video.poster = posterFor( link );
+		lb.video.src = link.getAttribute( 'href' );
+		var multi = lb.list.length > 1;
+		lb.box.classList.toggle( 'has-nav', multi );
+		var play = lb.video.play();
+		if ( play && play.catch ) {
+			play.catch( function () {} ); // Autoplay refused: the controls are there.
+		}
+	}
+
+	function openVideo( link ) {
+		lightbox = lightbox || buildLightbox();
+		var list = videoLinks();
+		var seen = {};
+		// One entry per video file (the same clip can appear in several tabs).
+		lightbox.list = list.filter( function ( a ) {
+			var h = a.getAttribute( 'href' );
+			if ( seen[ h ] ) {
+				return false;
+			}
+			seen[ h ] = true;
+			return true;
+		} );
+		var at = lightbox.list.map( function ( a ) {
+			return a.getAttribute( 'href' );
+		} ).indexOf( link.getAttribute( 'href' ) );
+		if ( at < 0 ) {
+			lightbox.list.unshift( link );
+			at = 0;
+		}
+		lightbox.opener = link;
+		lightbox.box.hidden = false;
+		doc.body.classList.add( 'aa-video-open' );
+		requestAnimationFrame( function () {
+			lightbox.box.classList.add( 'is-open' );
+		} );
+		loadVideo( at );
+		lightbox.box.querySelector( '.aa-video-lightbox__close' ).focus( { preventScroll: true } );
+	}
+
+	function stepVideo( dir ) {
+		if ( lightbox && lightbox.list.length > 1 ) {
+			loadVideo( lightbox.index + dir );
+		}
+	}
+
+	function closeVideo() {
+		if ( ! lightbox ) {
+			return;
+		}
+		lightbox.video.pause();
+		lightbox.video.removeAttribute( 'src' );
+		lightbox.video.load();
+		lightbox.box.classList.remove( 'is-open' );
+		lightbox.box.hidden = true;
+		doc.body.classList.remove( 'aa-video-open' );
+		if ( lightbox.opener ) {
+			lightbox.opener.focus( { preventScroll: true } );
+		}
+	}
+
+	doc.addEventListener( 'click', function ( e ) {
+		if ( e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || inEditor() ) {
+			return;
+		}
+		var link = e.target.closest && e.target.closest( 'a[href]' );
+		if ( link && VIDEO_RE.test( link.getAttribute( 'href' ) ) ) {
+			e.preventDefault();
+			openVideo( link );
+		}
+	} );
+
+	/* ------------------------------------------------------------------
 	 * Boot
 	 * ------------------------------------------------------------------ */
 	onReady( function () {
