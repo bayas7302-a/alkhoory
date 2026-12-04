@@ -228,3 +228,46 @@ function aa_nav_markup( $args = array() ) {
 	<?php
 	return ob_get_clean();
 }
+
+/**
+ * Reading time, e.g. "5 min read".
+ *
+ * @param int|null $post_id Post.
+ */
+function aa_reading_time( $post_id = null ) {
+	$words   = str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $post_id ? $post_id : get_the_ID() ) ) );
+	$minutes = max( 1, (int) ceil( $words / 200 ) );
+	/* translators: %d: minutes. */
+	return sprintf( _n( '%d min read', '%d min read', $minutes, 'al-aseel' ), $minutes );
+}
+
+/**
+ * Articles: give each H2 an id and insert an "In this article" list before the first one.
+ */
+add_filter(
+	'the_content',
+	static function ( $content ) {
+		if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+			return $content;
+		}
+		if ( preg_match_all( '/<h2([^>]*)>(.*?)<\/h2>/is', $content, $m, PREG_SET_ORDER ) < 2 ) {
+			return $content;
+		}
+		$items = '';
+		$used  = array();
+		foreach ( $m as $i => $h ) {
+			$text = wp_strip_all_tags( $h[2] );
+			$id   = sanitize_title( $text );
+			$id   = isset( $used[ $id ] ) ? $id . '-' . $i : $id;
+			$used[ $id ] = true;
+			if ( false === strpos( $h[1], 'id=' ) ) {
+				$content = preg_replace( '/' . preg_quote( $h[0], '/' ) . '/', '<h2' . $h[1] . ' id="' . esc_attr( $id ) . '">' . $h[2] . '</h2>', $content, 1 );
+			}
+			$items .= '<li><a href="#' . esc_attr( $id ) . '">' . esc_html( ( $i + 1 ) . '. ' . $text ) . '</a></li>';
+		}
+		$toc = '<nav class="aa-toc" aria-label="' . esc_attr__( 'In this article', 'al-aseel' ) . '"><p class="aa-toc__title">' . esc_html__( 'In this article', 'al-aseel' ) . '</p><ol>' . $items . '</ol></nav>';
+		$pos = strpos( $content, '<h2' );
+		return substr( $content, 0, $pos ) . $toc . substr( $content, $pos );
+	},
+	20
+);

@@ -1,3 +1,4 @@
+import os
 from mcp import *
 import json
 ids = json.load(open("icon_ids.json"))
@@ -17,6 +18,9 @@ groups = [
    ("How do I get a quotation?", "Send us photos or a short video on WhatsApp, or book a free inspection. You receive a written quotation, and work only starts after you approve it."),
    ("What payment methods do you accept?", "Our team will confirm the available payment options with your quotation.")]),
 ]
+if os.environ.get("FAQ_GROUPS"):
+    keep = os.environ["FAQ_GROUPS"].split(",")
+    groups = [g for g in groups if g[0] in keep]
 CHEV = {"value": "fa-solid fa-chevron-down", "library": "fa-solid"}
 cols = ""
 for gi, (p, title, icon, qs) in enumerate(groups):
@@ -67,5 +71,5 @@ xml = c.el("e-flexbox", "FAQ",
         classes=["aa-wrap"], style="display: flex; flex-direction: column; gap: 56px; @media(--mobile) { gap: 32px; }"),
     config={"tag": "section"}, classes=["aa-section"],
     style="background-color: var(--aa-white); padding: 130px 20px; @media(--tablet) { padding: 90px 24px; } @media(--mobile) { padding: 64px 20px; }")
-r = c.build(55, xml)
+r = c.build(int(os.environ.get("PID", "55")), xml)
 print(r.get("success"), r.get("root_element_ids"), r.get("warnings"))

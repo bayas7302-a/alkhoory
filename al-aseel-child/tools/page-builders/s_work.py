@@ -1,3 +1,4 @@
+import os
 from mcp import *
 c = Comp()
 GALLERY = "/alaseel/gallery/"
@@ -106,5 +107,5 @@ xml = c.el("e-flexbox", "Our work",
     c.el("e-flexbox", "Work inner", head + net_block + sp_block + cta, classes=["aa-wrap"], style="display: flex; flex-direction: column; gap: 80px; @media(--mobile) { gap: 48px; }"),
     config={"tag": "section"}, classes=["aa-section"],
     style="background-color: var(--aa-light); padding: 130px 20px; @media(--tablet) { padding: 90px 24px; } @media(--mobile) { padding: 64px 20px; }")
-r = c.build(55, xml)
+r = c.build(int(os.environ.get("PID", "55")), xml)
 print(r.get("success"), r.get("root_element_ids"), r.get("warnings"))

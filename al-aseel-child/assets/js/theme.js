@@ -487,6 +487,26 @@
 		window.open( 'https://wa.me/' + form.getAttribute( 'data-wa' ) + '?text=' + encodeURIComponent( lines.join( '\n' ) ), '_blank', 'noopener' );
 	} );
 
+	/* Copy-link button on articles */
+	doc.addEventListener( 'click', function ( e ) {
+		var b = e.target.closest && e.target.closest( '[data-aa-copy]' );
+		if ( ! b ) {
+			return;
+		}
+		var done = function () {
+			var old = b.textContent;
+			b.textContent = 'Copied!';
+			window.setTimeout( function () {
+				b.textContent = old;
+			}, 1800 );
+		};
+		if ( navigator.clipboard ) {
+			navigator.clipboard.writeText( b.getAttribute( 'data-aa-copy' ) ).then( done );
+		} else {
+			window.prompt( 'Copy this link:', b.getAttribute( 'data-aa-copy' ) );
+		}
+	} );
+
 	/* ------------------------------------------------------------------
 	 * Boot
 	 * ------------------------------------------------------------------ */

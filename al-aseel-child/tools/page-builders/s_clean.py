@@ -1,3 +1,4 @@
+import os
 from mcp import *
 c = Comp()
 steps = [("Remove", "Old nests, feathers and droppings are cleared safely."),
@@ -49,5 +50,5 @@ xml = c.el("e-flexbox", "Clean before install",
          style="display: flex; flex-direction: row; align-items: center; gap: 90px; @media(--tablet) { flex-direction: column; align-items: flex-start; gap: 56px; }"),
     config={"tag": "section"}, classes=["aa-section"],
     style="background-color: var(--aa-white); padding: 130px 20px; @media(--tablet) { padding: 90px 24px; } @media(--mobile) { padding: 64px 20px; }")
-r = c.build(55, xml)
+r = c.build(int(os.environ.get("PID", "55")), xml)
 print(r.get("success"), r.get("root_element_ids"), r.get("warnings"))

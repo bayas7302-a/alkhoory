@@ -1,6 +1,6 @@
-# Home page build scripts
+# Page build scripts
 
-These scripts built sections of the Home page (page ID 55) through the WordPress MCP adapter
+These scripts built the site pages (Home = page 55, About, services, Gallery, Contact, Products, Privacy, blog posts) through the WordPress MCP adapter
 (Elementor's atomic editor: e-flexbox, e-heading, …). Keep them for reference or to rebuild a section on another site.
 The Hero, Stats, About, Services and Netting-vs-Spikes sections were built directly through the MCP tools with the same approach.
 

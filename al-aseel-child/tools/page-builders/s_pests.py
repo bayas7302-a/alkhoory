@@ -1,3 +1,4 @@
+import os
 from mcp import *
 import json
 ids = json.load(open("icon_ids.json"))
@@ -41,5 +42,5 @@ xml = c.el("e-flexbox", "Pests we treat",
         classes=["aa-wrap"], style="position: relative; z-index: 1; display: flex; flex-direction: row; align-items: center; gap: 80px; @media(--tablet) { flex-direction: column; align-items: flex-start; gap: 48px; }"),
     config={"tag": "section"}, classes=["aa-section"],
     style="position: relative; overflow: hidden; background-color: var(--aa-navy); padding: 130px 20px; @media(--tablet) { padding: 90px 24px; } @media(--mobile) { padding: 64px 20px; }")
-r = c.build(55, xml)
+r = c.build(int(os.environ.get("PID", "55")), xml)
 print(r.get("success"), r.get("root_element_ids"), r.get("warnings"))

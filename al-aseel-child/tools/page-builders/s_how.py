@@ -1,3 +1,4 @@
+import os
 from mcp import *
 c = Comp()
 steps = [("01", "Contact us", "Call or WhatsApp us. Photos or videos of the problem help us respond faster."),
@@ -35,5 +36,5 @@ xml = c.el("e-flexbox", "How it works",
         classes=["aa-wrap"], style="display: flex; flex-direction: column; gap: 56px; @media(--mobile) { gap: 36px; }"),
     config={"tag": "section"}, classes=["aa-section"],
     style="background-color: var(--aa-white); padding: 130px 20px; @media(--tablet) { padding: 90px 24px; } @media(--mobile) { padding: 64px 20px; }")
-r = c.build(55, xml)
+r = c.build(int(os.environ.get("PID", "55")), xml)
 print(r.get("success"), r.get("root_element_ids"), r.get("warnings"))

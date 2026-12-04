@@ -77,6 +77,16 @@ Add these in Advanced → CSS Classes:
 
 Every effect is switched off for visitors who set *reduce motion* in their system.
 
+## Blog, articles and 404 (theme templates)
+
+These list WordPress posts, so they are theme templates (Elementor Pro's Theme Builder would be needed to design them in Elementor):
+
+- `home.php`: the Blog page (Settings → Reading → Posts page). It shows category chips, search, a featured latest post, a 3-column grid, pagination and a CTA band. `archive.php` (category pages) and `search.php` reuse it.
+- `single.php`: the article page. It has a dark hero with category and reading time, a featured image, and an automatic "In this article" list built from the H2 headings. The sidebar holds a sticky inspection card, bird-control service links and related articles. There are share buttons (WhatsApp, Facebook, LinkedIn, copy link) and a CTA band.
+- `404.php`: the "page has flown away" page.
+
+To add an orange tip box in an article, give a paragraph the CSS class `aa-tip` (Block → Advanced → Additional CSS class).
+
 ## Inspection request form
 
 Put `[aa_inspection_form]` in any Elementor text or paragraph element. The Home page's Contact section already has it.
@@ -109,7 +119,7 @@ inc/widgets/class-nav-menu-widget.php
 template-parts/fallback-*.php    coded header/footer, used if Elementor is off
 data/header.json, footer.json    Elementor layouts built from Figma
 tools/build-seeds.py             regenerates data/*.json (not shipped in the zip)
-tools/home-page/                 scripts that built the Home page sections (not shipped)
+tools/page-builders/             scripts that built the Elementor pages and blog posts (not shipped)
 assets/css/theme.css, assets/js/theme.js, assets/img/logo.png
 ```
 
