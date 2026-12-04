@@ -88,11 +88,17 @@ ul, ol { list-style: none; }
 /* ---------- Header ---------- */
 .header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background-color .5s var(--ease), backdrop-filter .5s; }
 .header__inner { height: 110px; display: flex; align-items: center; justify-content: space-between; transition: height .5s var(--ease); }
-.header__logo img { width: 94px; height: 74px; transition: width .5s var(--ease), height .5s var(--ease); }
+/* Logo: stacked at the top, [mark][two-line wordmark] once the header is sticky */
+.header__logo { position: relative; display: block; flex: none; width: 94px; height: 74px; transition: width .7s var(--ease), height .7s var(--ease), margin .7s var(--ease); }
+.header__logo img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; transition: transform .7s var(--ease); }
+.header__mark { width: 72px; height: 49px; transform: translate(8.5px, 0); }
+.header__word { width: 94px; height: 16px; transform: translate(0, 58.5px); }
 .header__line { max-width: var(--container); margin: 0 auto; height: 1px; background: var(--c-line); transform-origin: left; transition: opacity .5s; }
 .header.is-scrolled { background: rgba(6, 17, 10, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .header.is-scrolled .header__inner { height: 80px; }
-.header.is-scrolled .header__logo img { width: 66px; height: 52px; }
+.header.is-scrolled .header__logo { width: 188px; height: 40px; margin-right: -94px; } /* keep the nav from shifting */
+.header.is-scrolled .header__mark { transform: translate(0, 0) scale(.816); }
+.header.is-scrolled .header__word { transform: translate(71px, 10px) scale(1.25); }
 .header.is-scrolled .header__line { opacity: 0; }
 .header.is-hidden { transform: translateY(-100%); }
 .header { transition: transform .5s var(--ease), background-color .5s var(--ease); }
@@ -499,7 +505,12 @@ ul, ol { list-style: none; }
 @media (max-width: 760px) {
   .body { font-size: 16px; line-height: 28px; }
   .header__inner { height: 84px; }
-  .header__logo img { width: 70px; height: 55px; }
+  .header__logo { width: 70px; height: 55px; }
+  .header__mark { transform: translate(6.3px, 0) scale(.745); }
+  .header__word { transform: translate(0, 43.6px) scale(.745); }
+  .header.is-scrolled .header__logo { width: 152px; height: 32px; margin-right: -82px; }
+  .header.is-scrolled .header__mark { transform: translate(0, 0) scale(.653); }
+  .header.is-scrolled .header__word { transform: translate(58px, 8px) scale(1); }
   .hero { min-height: 0; }
   .hero__inner { padding-top: 130px; padding-bottom: 80px; }
   .hero__lead { font-size: 16px; line-height: 28px; }

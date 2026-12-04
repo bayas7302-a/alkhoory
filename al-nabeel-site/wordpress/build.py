@@ -29,7 +29,7 @@ def data_uri(rel):
 body = html[html.index('<body>') + len('<body>'):html.index('<script')]
 body = re.sub(r'<!--(?!\s*/?wp:).*?-->', '', body, flags=re.S)  # drop dev comments
 body = re.sub(r'src="assets/img/([\w-]+\.webp)"', lambda m: f'src="{UPLOADS}{m.group(1)}"', body)
-body = re.sub(r'src="(assets/(?:icons/[\w-]+|logo)\.svg)"', lambda m: f'src="{data_uri(m.group(1))}"', body)
+body = re.sub(r'src="(assets/(?:icons/)?[\w-]+\.svg)"', lambda m: f'src="{data_uri(m.group(1))}"', body)
 
 form_html = f'''<div class="form reveal" style="--d:.1s">
           <h3 class="form__title">SEND AN ENQUIRY</h3>
