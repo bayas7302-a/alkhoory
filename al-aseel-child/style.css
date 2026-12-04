@@ -1,0 +1,16 @@
+/*
+Theme Name:   Al Aseel Child
+Theme URI:    https://soharon.co.uk/alaseel/
+Description:  Child theme of Hello Elementor for Al Aseel Services. The header and footer are global and edited in Elementor (Appearance → Header & Footer), and it adds entrance and hover animations to Elementor.
+Author:       Soharon Infotech
+Author URI:   https://soharon.co.uk/
+Template:     hello-elementor
+Version:      1.0.0
+Requires at least: 6.4
+Requires PHP: 7.4
+License:      GNU General Public License v2 or later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  al-aseel
+*/
+
+/* Styles live in assets/css/theme.css (enqueued by functions.php). */

@@ -1,0 +1,1155 @@
+[
+ {
+  "id": "c003900",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "boxed",
+   "flex_direction": "column",
+   "boxed_width": {
+    "unit": "px",
+    "size": 1200,
+    "sizes": []
+   },
+   "flex_gap": {
+    "unit": "px",
+    "size": 56,
+    "column": "56",
+    "row": "56",
+    "isLinked": true
+   },
+   "flex_gap_mobile": {
+    "unit": "px",
+    "size": 28,
+    "column": "28",
+    "row": "28",
+    "isLinked": true
+   },
+   "padding": {
+    "unit": "px",
+    "top": "80",
+    "right": "20",
+    "bottom": "36",
+    "left": "20",
+    "isLinked": false
+   },
+   "padding_mobile": {
+    "unit": "px",
+    "top": "40",
+    "right": "20",
+    "bottom": "28",
+    "left": "20",
+    "isLinked": false
+   },
+   "background_background": "classic",
+   "background_color": "#00212F",
+   "__globals__": {
+    "background_color": "globals/colors?id=accent"
+   },
+   "css_classes": "aa-footer-part"
+  },
+  "elements": [
+   {
+    "id": "c003500",
+    "elType": "container",
+    "isInner": true,
+    "settings": {
+     "content_width": "full",
+     "flex_direction": "row",
+     "flex_direction_tablet": "row",
+     "flex_direction_mobile": "column",
+     "flex_wrap_tablet": "wrap",
+     "flex_gap": {
+      "unit": "px",
+      "size": 48,
+      "column": "48",
+      "row": "48",
+      "isLinked": true
+     },
+     "flex_gap_tablet": {
+      "unit": "px",
+      "size": 36,
+      "column": "36",
+      "row": "36",
+      "isLinked": true
+     },
+     "flex_gap_mobile": {
+      "unit": "px",
+      "size": 24,
+      "column": "24",
+      "row": "24",
+      "isLinked": true
+     },
+     "padding": {
+      "unit": "px",
+      "top": "0",
+      "right": "0",
+      "bottom": "0",
+      "left": "0",
+      "isLinked": false
+     },
+     "css_classes": "aa-footer-cols"
+    },
+    "elements": [
+     {
+      "id": "c001100",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "flex_gap": {
+        "unit": "px",
+        "size": 20,
+        "column": "20",
+        "row": "20",
+        "isLinked": true
+       },
+       "width": {
+        "unit": "px",
+        "size": 300,
+        "sizes": []
+       },
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "_flex_size": "none",
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": false
+       },
+       "animation": "aaFadeUp"
+      },
+      "elements": [
+       {
+        "id": "w000f00",
+        "elType": "widget",
+        "widgetType": "image",
+        "isInner": false,
+        "settings": {
+         "image": {
+          "url": "{{LOGO_URL}}",
+          "id": "{{LOGO_ID}}",
+          "size": "",
+          "alt": "Al Aseel Services",
+          "source": "library"
+         },
+         "image_size": "full",
+         "width": {
+          "unit": "px",
+          "size": 123,
+          "sizes": []
+         },
+         "width_mobile": {
+          "unit": "px",
+          "size": 90,
+          "sizes": []
+         },
+         "align": "left",
+         "link_to": "custom",
+         "link": {
+          "url": "{{HOME}}/",
+          "is_external": "",
+          "nofollow": "",
+          "custom_attributes": ""
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "w001000",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "isInner": false,
+        "settings": {
+         "editor": "<p>Bird control and pest control specialists serving homes and businesses in Dubai since 2012.</p>",
+         "text_color": "rgba(255,255,255,0.65)",
+         "typography_typography": "custom",
+         "typography_font_family": "Barlow",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 16,
+          "sizes": []
+         },
+         "typography_font_weight": "400",
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.65,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 15,
+          "sizes": []
+         }
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "c001a00",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "flex_gap": {
+        "unit": "px",
+        "size": 14,
+        "column": "14",
+        "row": "14",
+        "isLinked": true
+       },
+       "_flex_size": "grow",
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": false
+       },
+       "animation": "aaFadeUp",
+       "animation_delay": 100,
+       "hide_mobile": "hidden-mobile"
+      },
+      "elements": [
+       {
+        "id": "w001200",
+        "elType": "widget",
+        "widgetType": "heading",
+        "isInner": false,
+        "settings": {
+         "title": "Quick links",
+         "header_size": "h2",
+         "title_color": "#FF5E13",
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         },
+         "typography_typography": "custom",
+         "typography_font_family": "Barlow",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_font_weight": "700",
+         "typography_text_transform": "uppercase",
+         "typography_letter_spacing": {
+          "unit": "px",
+          "size": 0.56,
+          "sizes": []
+         },
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.2,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "w001900",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "isInner": false,
+        "settings": {
+         "view": "traditional",
+         "icon_list": [
+          {
+           "_id": "i001300",
+           "text": "Home",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i001400",
+           "text": "About Us",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/about-us/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i001500",
+           "text": "Products",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/products/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i001600",
+           "text": "Gallery",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/gallery/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i001700",
+           "text": "Blog",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/blog/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i001800",
+           "text": "Contact Us",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/contact-us/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          }
+         ],
+         "space_between": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "text_color": "rgba(255,255,255,0.78)",
+         "text_color_hover": "#FF5E13",
+         "icon_typography_typography": "custom",
+         "icon_typography_font_family": "Barlow",
+         "icon_typography_font_size": {
+          "unit": "px",
+          "size": 15,
+          "sizes": []
+         },
+         "icon_typography_font_weight": "500",
+         "_css_classes": "aa-footer-links"
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "c002300",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "flex_gap": {
+        "unit": "px",
+        "size": 14,
+        "column": "14",
+        "row": "14",
+        "isLinked": true
+       },
+       "_flex_size": "grow",
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": false
+       },
+       "animation": "aaFadeUp",
+       "animation_delay": 200
+      },
+      "elements": [
+       {
+        "id": "w001b00",
+        "elType": "widget",
+        "widgetType": "heading",
+        "isInner": false,
+        "settings": {
+         "title": "Our services",
+         "header_size": "h2",
+         "title_color": "#FF5E13",
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         },
+         "typography_typography": "custom",
+         "typography_font_family": "Barlow",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_font_weight": "700",
+         "typography_text_transform": "uppercase",
+         "typography_letter_spacing": {
+          "unit": "px",
+          "size": 0.56,
+          "sizes": []
+         },
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.2,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "w002200",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "isInner": false,
+        "settings": {
+         "view": "traditional",
+         "icon_list": [
+          {
+           "_id": "i001c00",
+           "text": "Bird Net Installation",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/bird-net-installation/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i001d00",
+           "text": "Bird Spikes Installation",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/bird-spikes-installation/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i001e00",
+           "text": "Bird Repellent Gel",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/bird-repellent-gel/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i001f00",
+           "text": "Bird Wire System",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/bird-wire-system/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i002000",
+           "text": "General Pest Control",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/pest-control/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i002100",
+           "text": "Anti-Termite Treatment",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/anti-termite-treatment/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          }
+         ],
+         "space_between": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "text_color": "rgba(255,255,255,0.78)",
+         "text_color_hover": "#FF5E13",
+         "icon_typography_typography": "custom",
+         "icon_typography_font_family": "Barlow",
+         "icon_typography_font_size": {
+          "unit": "px",
+          "size": 15,
+          "sizes": []
+         },
+         "icon_typography_font_weight": "500",
+         "_css_classes": "aa-footer-links aa-inline-mobile"
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "c002c00",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "flex_gap": {
+        "unit": "px",
+        "size": 14,
+        "column": "14",
+        "row": "14",
+        "isLinked": true
+       },
+       "_flex_size": "grow",
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": false
+       },
+       "animation": "aaFadeUp",
+       "animation_delay": 300,
+       "hide_mobile": "hidden-mobile"
+      },
+      "elements": [
+       {
+        "id": "w002400",
+        "elType": "widget",
+        "widgetType": "heading",
+        "isInner": false,
+        "settings": {
+         "title": "Best services",
+         "header_size": "h2",
+         "title_color": "#FF5E13",
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         },
+         "typography_typography": "custom",
+         "typography_font_family": "Barlow",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_font_weight": "700",
+         "typography_text_transform": "uppercase",
+         "typography_letter_spacing": {
+          "unit": "px",
+          "size": 0.56,
+          "sizes": []
+         },
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.2,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "w002b00",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "isInner": false,
+        "settings": {
+         "view": "traditional",
+         "icon_list": [
+          {
+           "_id": "i002500",
+           "text": "Birds",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/birds/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i002600",
+           "text": "Rodents",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/pest-control/#rodents",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i002700",
+           "text": "Bed Bugs",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/pest-control/#bed-bugs",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i002800",
+           "text": "Mosquitoes",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/pest-control/#mosquitoes",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i002900",
+           "text": "Cockroaches",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/cockroach-control/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i002a00",
+           "text": "Termites",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/anti-termite-treatment/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          }
+         ],
+         "space_between": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "text_color": "rgba(255,255,255,0.78)",
+         "text_color_hover": "#FF5E13",
+         "icon_typography_typography": "custom",
+         "icon_typography_font_family": "Barlow",
+         "icon_typography_font_size": {
+          "unit": "px",
+          "size": 15,
+          "sizes": []
+         },
+         "icon_typography_font_weight": "500",
+         "_css_classes": "aa-footer-links"
+        },
+        "elements": []
+       }
+      ]
+     },
+     {
+      "id": "c003400",
+      "elType": "container",
+      "isInner": true,
+      "settings": {
+       "content_width": "full",
+       "flex_direction": "column",
+       "flex_gap": {
+        "unit": "px",
+        "size": 14,
+        "column": "14",
+        "row": "14",
+        "isLinked": true
+       },
+       "_flex_size": "grow",
+       "width_mobile": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": false
+       },
+       "animation": "aaFadeUp",
+       "animation_delay": 400
+      },
+      "elements": [
+       {
+        "id": "w002d00",
+        "elType": "widget",
+        "widgetType": "heading",
+        "isInner": false,
+        "settings": {
+         "title": "Contact",
+         "header_size": "h2",
+         "title_color": "#FF5E13",
+         "__globals__": {
+          "title_color": "globals/colors?id=primary"
+         },
+         "typography_typography": "custom",
+         "typography_font_family": "Barlow",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "typography_font_weight": "700",
+         "typography_text_transform": "uppercase",
+         "typography_letter_spacing": {
+          "unit": "px",
+          "size": 0.56,
+          "sizes": []
+         },
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.2,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "w003300",
+        "elType": "widget",
+        "widgetType": "icon-list",
+        "isInner": false,
+        "settings": {
+         "view": "traditional",
+         "icon_list": [
+          {
+           "_id": "i002e00",
+           "text": "+971 52 777 3198",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "tel:+971527773198",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i002f00",
+           "text": "+971 4 273 7473",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "tel:+97142737473",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i003000",
+           "text": "alaseelservicesuae@gmail.com",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "mailto:alaseelservicesuae@gmail.com",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i003100",
+           "text": "Umm Ramool, Dubai, UAE",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "i003200",
+           "text": "P.O. Box 440575",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          }
+         ],
+         "space_between": {
+          "unit": "px",
+          "size": 14,
+          "sizes": []
+         },
+         "text_color": "rgba(255,255,255,0.78)",
+         "text_color_hover": "#FF5E13",
+         "icon_typography_typography": "custom",
+         "icon_typography_font_family": "Barlow",
+         "icon_typography_font_size": {
+          "unit": "px",
+          "size": 15,
+          "sizes": []
+         },
+         "icon_typography_font_weight": "500",
+         "_css_classes": "aa-footer-links aa-inline-mobile"
+        },
+        "elements": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c003800",
+    "elType": "container",
+    "isInner": true,
+    "settings": {
+     "content_width": "full",
+     "flex_direction": "row",
+     "flex_direction_mobile": "row",
+     "flex_wrap_mobile": "wrap",
+     "flex_justify_content": "space-between",
+     "flex_justify_content_mobile": "flex-start",
+     "flex_gap": {
+      "unit": "px",
+      "size": 12,
+      "column": "12",
+      "row": "12",
+      "isLinked": true
+     },
+     "flex_gap_mobile": {
+      "unit": "px",
+      "size": 4,
+      "column": "4",
+      "row": "4",
+      "isLinked": true
+     },
+     "padding": {
+      "unit": "px",
+      "top": "24",
+      "right": "0",
+      "bottom": "0",
+      "left": "0",
+      "isLinked": false
+     },
+     "border_border": "solid",
+     "border_width": {
+      "unit": "px",
+      "top": "1",
+      "right": "0",
+      "bottom": "0",
+      "left": "0",
+      "isLinked": false
+     },
+     "border_color": "rgba(255,255,255,0.1)",
+     "css_classes": "aa-footer-bottom"
+    },
+    "elements": [
+     {
+      "id": "w003600",
+      "elType": "widget",
+      "widgetType": "text-editor",
+      "isInner": false,
+      "settings": {
+       "editor": "<p>© [aa_year] Al Aseel Services. All rights reserved.</p>",
+       "text_color": "rgba(255,255,255,0.5)",
+       "typography_typography": "custom",
+       "typography_font_family": "Barlow",
+       "typography_font_size": {
+        "unit": "px",
+        "size": 14,
+        "sizes": []
+       },
+       "typography_font_weight": "400",
+       "typography_line_height": {
+        "unit": "em",
+        "size": 1.4,
+        "sizes": []
+       },
+       "typography_font_size_mobile": {
+        "unit": "px",
+        "size": 13,
+        "sizes": []
+       }
+      },
+      "elements": []
+     },
+     {
+      "id": "w003700",
+      "elType": "widget",
+      "widgetType": "text-editor",
+      "isInner": false,
+      "settings": {
+       "editor": "<p>Website by Soharon Infotech</p>",
+       "text_color": "rgba(255,255,255,0.5)",
+       "typography_typography": "custom",
+       "typography_font_family": "Barlow",
+       "typography_font_size": {
+        "unit": "px",
+        "size": 14,
+        "sizes": []
+       },
+       "typography_font_weight": "400",
+       "typography_line_height": {
+        "unit": "em",
+        "size": 1.4,
+        "sizes": []
+       },
+       "typography_font_size_mobile": {
+        "unit": "px",
+        "size": 13,
+        "sizes": []
+       }
+      },
+      "elements": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c003c00",
+  "elType": "container",
+  "isInner": false,
+  "settings": {
+   "content_width": "full",
+   "flex_direction": "row",
+   "flex_gap": {
+    "unit": "px",
+    "size": 10,
+    "column": "10",
+    "row": "10",
+    "isLinked": true
+   },
+   "padding": {
+    "unit": "px",
+    "top": "12",
+    "right": "16",
+    "bottom": "12",
+    "left": "16",
+    "isLinked": false
+   },
+   "background_background": "classic",
+   "background_color": "#FFFFFF",
+   "css_classes": "aa-mobile-bar",
+   "hide_desktop": "hidden-desktop",
+   "hide_tablet": "hidden-tablet"
+  },
+  "elements": [
+   {
+    "id": "w003a00",
+    "elType": "widget",
+    "widgetType": "button",
+    "isInner": false,
+    "settings": {
+     "text": "Call now",
+     "link": {
+      "url": "tel:+971527773198",
+      "is_external": "",
+      "nofollow": "",
+      "custom_attributes": ""
+     },
+     "selected_icon": {
+      "value": "fas fa-phone-alt",
+      "library": "fa-solid"
+     },
+     "icon_align": "left",
+     "icon_indent": {
+      "unit": "px",
+      "size": 8,
+      "sizes": []
+     },
+     "typography_typography": "custom",
+     "typography_font_family": "Barlow",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 15,
+      "sizes": []
+     },
+     "typography_font_weight": "700",
+     "button_text_color": "#FFFFFF",
+     "background_background": "classic",
+     "background_color": "#013148",
+     "border_radius": {
+      "unit": "px",
+      "top": "6",
+      "right": "6",
+      "bottom": "6",
+      "left": "6",
+      "isLinked": false
+     },
+     "text_padding": {
+      "unit": "px",
+      "top": "15",
+      "right": "20",
+      "bottom": "15",
+      "left": "20",
+      "isLinked": false
+     },
+     "align": "justify",
+     "_flex_size": "grow"
+    },
+    "elements": []
+   },
+   {
+    "id": "w003b00",
+    "elType": "widget",
+    "widgetType": "button",
+    "isInner": false,
+    "settings": {
+     "text": "WhatsApp",
+     "link": {
+      "url": "https://wa.me/971527773198",
+      "is_external": "",
+      "nofollow": "",
+      "custom_attributes": ""
+     },
+     "selected_icon": {
+      "value": "fab fa-whatsapp",
+      "library": "fa-brands"
+     },
+     "icon_align": "left",
+     "icon_indent": {
+      "unit": "px",
+      "size": 8,
+      "sizes": []
+     },
+     "typography_typography": "custom",
+     "typography_font_family": "Barlow",
+     "typography_font_size": {
+      "unit": "px",
+      "size": 15,
+      "sizes": []
+     },
+     "typography_font_weight": "700",
+     "button_text_color": "#FFFFFF",
+     "background_background": "classic",
+     "background_color": "#25D366",
+     "border_radius": {
+      "unit": "px",
+      "top": "6",
+      "right": "6",
+      "bottom": "6",
+      "left": "6",
+      "isLinked": false
+     },
+     "text_padding": {
+      "unit": "px",
+      "top": "15",
+      "right": "20",
+      "bottom": "15",
+      "left": "20",
+      "isLinked": false
+     },
+     "align": "justify",
+     "_flex_size": "grow"
+    },
+    "elements": []
+   }
+  ]
+ }
+]
