@@ -30,14 +30,8 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		wp_enqueue_style(
-			'aa-fonts',
-			'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap',
-			array(),
-			null
-		);
-
-		wp_enqueue_style( 'aa-theme', aa_asset( 'css/theme.css' ), array( 'aa-fonts' ), AA_THEME_VERSION );
+		// Fonts are self-hosted and preloaded by AA_Performance (inc/class-performance.php).
+		wp_enqueue_style( 'aa-theme', aa_asset( 'css/theme.css' ), array(), AA_THEME_VERSION );
 		wp_enqueue_script( 'aa-theme', aa_asset( 'js/theme.js' ), array(), AA_THEME_VERSION, true );
 		wp_localize_script(
 			'aa-theme',
@@ -51,13 +45,6 @@ add_action(
 	20
 );
 
-add_action(
-	'wp_head',
-	static function () {
-		echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
-	},
-	1
-);
 
 /**
  * Header style for the current request: 'overlay' (transparent over the page hero) or 'solid'.

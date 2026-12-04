@@ -16,6 +16,14 @@
 
 	root.classList.add( 'aa-js' );
 
+	// The <head> adds "aa-preload" so animated elements wait for Elementor; release it once
+	// everything has loaded (Elementor has initialised its interactions by then).
+	window.addEventListener( 'load', function () {
+		window.setTimeout( function () {
+			root.classList.remove( 'aa-preload' );
+		}, 50 );
+	} );
+
 	/* ------------------------------------------------------------------
 	 * Helpers
 	 * ------------------------------------------------------------------ */
@@ -88,6 +96,9 @@
 		measure();
 		window.addEventListener( 'load', measure );
 		window.addEventListener( 'resize', measure );
+		if ( doc.fonts && doc.fonts.ready ) {
+			doc.fonts.ready.then( measure );
+		}
 
 		if ( ! cfg.sticky ) {
 			return;

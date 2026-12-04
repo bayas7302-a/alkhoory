@@ -19,6 +19,13 @@ final class AA_Site_Parts {
 	const OPTION    = 'aa_site_parts';
 
 	/**
+	 * Header/footer HTML rendered early (in <head>) so their widget CSS is printed in <head> too.
+	 *
+	 * @var array
+	 */
+	private static $rendered = array();
+
+	/**
 	 * Instance.
 	 *
 	 * @var AA_Site_Parts|null
@@ -165,8 +172,12 @@ final class AA_Site_Parts {
 	public static function render( $location ) {
 		$post_id = self::get_active( $location );
 
+		if ( isset( self::$rendered[ $location ] ) ) {
+			echo self::$rendered[ $location ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			return;
+		}
+
 		if ( self::is_built( $post_id ) ) {
-			// CSS for the part is enqueued in <head> by enqueue_part_assets().
 			echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $post_id, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			return;
 		}
@@ -195,6 +206,16 @@ final class AA_Site_Parts {
 			if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
 				$css = \Elementor\Core\Files\CSS\Post::create( $id );
 				$css->enqueue();
+			}
+		}
+
+		// Render the parts now, while styles can still be enqueued: Elementor enqueues each
+		// widget's CSS (icon list, image, heading…) when the widget renders. Rendered later in
+		// <body>, that CSS would be printed in the footer and the header would flash unstyled.
+		foreach ( array( 'header', 'footer' ) as $location ) {
+			$id = self::get_active( $location );
+			if ( self::is_built( $id ) ) {
+				self::$rendered[ $location ] = $elementor->frontend->get_builder_content_for_display( $id, false );
 			}
 		}
 	}
