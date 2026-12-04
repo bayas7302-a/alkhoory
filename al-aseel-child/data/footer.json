@@ -207,7 +207,9 @@
         "row": "14",
         "isLinked": true
        },
-       "_flex_size": "grow",
+       "_flex_size": "custom",
+       "_flex_grow": 1,
+       "_flex_shrink": 1,
        "width_mobile": {
         "unit": "%",
         "size": 100,
@@ -388,7 +390,9 @@
         "row": "14",
         "isLinked": true
        },
-       "_flex_size": "grow",
+       "_flex_size": "custom",
+       "_flex_grow": 1,
+       "_flex_shrink": 1,
        "width_mobile": {
         "unit": "%",
         "size": 100,
@@ -568,7 +572,9 @@
         "row": "14",
         "isLinked": true
        },
-       "_flex_size": "grow",
+       "_flex_size": "custom",
+       "_flex_grow": 1,
+       "_flex_shrink": 1,
        "width_mobile": {
         "unit": "%",
         "size": 100,
@@ -749,7 +755,9 @@
         "row": "14",
         "isLinked": true
        },
-       "_flex_size": "grow",
+       "_flex_size": "custom",
+       "_flex_grow": 1,
+       "_flex_shrink": 1,
        "width_mobile": {
         "unit": "%",
         "size": 100,

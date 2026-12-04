@@ -4,6 +4,7 @@ Child theme of **Hello Elementor** for Al Aseel Services, built from the Figma f
 
 - **Global header and footer, edited in Elementor.** This works with free Elementor; Elementor Pro's Theme Builder is not needed.
 - **Animations and effects** for every Elementor widget and container.
+- **Free-inspection request form** (`[aa_inspection_form]`) that works without Elementor Pro.
 - **Brand colours and fonts** are set up in Elementor Site Settings: Orange `#FF5E13`, Navy `#013148`, Deep navy `#00212F`, Ink `#0B1B24`, with Barlow Condensed and Barlow.
 
 ## Install
@@ -76,6 +77,24 @@ Add these in Advanced → CSS Classes:
 
 Every effect is switched off for visitors who set *reduce motion* in their system.
 
+## Inspection request form
+
+Put `[aa_inspection_form]` in any Elementor text or paragraph element. The Home page's Contact section already has it.
+
+- It has fields for name, phone/WhatsApp, service, location and message, plus spam protection.
+- Each request is emailed to the admin email, or to the address set in **Settings → General → Inspection requests**.
+- Each request is also saved under **Enquiries** in the admin, so nothing is lost if an email fails to arrive.
+- Visitors can choose **or send it on WhatsApp** instead. That opens WhatsApp with the message already filled in.
+- In the Elementor editor the form shows as `[aa_inspection_form]`; it renders on the live page.
+
+## Home page
+
+The Home page (page ID 55, set as the front page) is built with Elementor's newer editor elements.
+Brand colours and fonts are **global variables** (`aa-orange`, `aa-navy`, `aa-font-display` …) and shared styles are **global classes** (`aa-section`, `aa-wrap`, `aa-h2`, `aa-btn`, `aa-btn-orange`, `aa-card` …). Change one in the editor and every element using it updates.
+Entrance animations are Elementor **Interactions**: select an element, then open its **Interactions** panel.
+
+Two-colour headings: add the global class `aa-accent-span` to a heading and wrap words in `<span>…</span>`; those words turn orange.
+
 ## Files
 
 ```
@@ -85,10 +104,12 @@ inc/class-site-parts.php         header/footer post type, admin screen, renderin
 inc/class-seeder.php             first-run setup (logo, menu, kit, parts)
 inc/class-effects.php            animations + "Al Aseel Effects" controls
 inc/class-elementor.php          widget category + widget registration
+inc/class-inspection-form.php    [aa_inspection_form] shortcode, Enquiries admin
 inc/widgets/class-nav-menu-widget.php
 template-parts/fallback-*.php    coded header/footer, used if Elementor is off
 data/header.json, footer.json    Elementor layouts built from Figma
 tools/build-seeds.py             regenerates data/*.json (not shipped in the zip)
+tools/home-page/                 scripts that built the Home page sections (not shipped)
 assets/css/theme.css, assets/js/theme.js, assets/img/logo.png
 ```
 

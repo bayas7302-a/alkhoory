@@ -286,7 +286,9 @@ def footer_col(title, items, delay, extra=None, inline_mobile=False):
     s = {
         "flex_direction": "column",
         "flex_gap": gap(14),
-        "_flex_size": "grow",
+        "_flex_size": "custom",
+        "_flex_grow": 1,
+        "_flex_shrink": 1,
         "width_mobile": {"unit": "%", "size": 100, "sizes": []},
         "padding": box(0, 0, 0, 0),
         "animation": "aaFadeUp",

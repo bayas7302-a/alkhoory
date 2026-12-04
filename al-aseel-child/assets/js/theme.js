@@ -462,6 +462,32 @@
 	}
 
 	/* ------------------------------------------------------------------
+	 * Inspection form: "send it on WhatsApp" builds a message from the fields
+	 * ------------------------------------------------------------------ */
+	doc.addEventListener( 'click', function ( e ) {
+		var btn = e.target.closest && e.target.closest( '[data-aa-wa-send]' );
+		if ( ! btn ) {
+			return;
+		}
+		var form = btn.closest( 'form' );
+		if ( ! form ) {
+			return;
+		}
+		var val = function ( name ) {
+			var f = form.querySelector( '[name="' + name + '"]' );
+			return f ? f.value.trim() : '';
+		};
+		var lines = [ 'Hello Al Aseel, I would like a free inspection.' ];
+		[ [ 'Name', 'aa_name' ], [ 'Phone', 'aa_phone' ], [ 'Service', 'aa_service' ], [ 'Location', 'aa_location' ], [ 'Details', 'aa_message' ] ].forEach( function ( p ) {
+			var v = val( p[ 1 ] );
+			if ( v ) {
+				lines.push( p[ 0 ] + ': ' + v );
+			}
+		} );
+		window.open( 'https://wa.me/' + form.getAttribute( 'data-wa' ) + '?text=' + encodeURIComponent( lines.join( '\n' ) ), '_blank', 'noopener' );
+	} );
+
+	/* ------------------------------------------------------------------
 	 * Boot
 	 * ------------------------------------------------------------------ */
 	onReady( function () {
