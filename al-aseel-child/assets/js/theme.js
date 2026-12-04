@@ -519,48 +519,81 @@
 	} );
 
 	/* ------------------------------------------------------------------
-	 * Video lightbox: any link to a video file (.mp4/.webm/.mov) opens a
-	 * player in a pop-up. Arrows move between the videos on the page.
+	 * Media lightbox: links to a video (.mp4/.webm/.mov) or an image file
+	 * (.jpg/.png/.webp…) open in a pop-up. Arrows, keys and swipes move
+	 * between the media links visible on the page.
 	 * ------------------------------------------------------------------ */
 	var VIDEO_RE = /\.(mp4|webm|m4v|mov)(\?.*)?$/i;
+	var IMAGE_RE = /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i;
 	var lightbox = null;
 
-	function videoLinks() {
+	function mediaHref( a ) {
+		var h = a && a.getAttribute( 'href' );
+		return h && ( VIDEO_RE.test( h ) || IMAGE_RE.test( h ) ) ? h : '';
+	}
+
+	function mediaLinks() {
 		return Array.prototype.filter.call( doc.querySelectorAll( 'a[href]' ), function ( a ) {
-			return VIDEO_RE.test( a.getAttribute( 'href' ) ) && a.offsetParent !== null;
+			// Skip links inside the WordPress admin bar, the lightbox itself and hidden tabs.
+			return mediaHref( a ) && a.offsetParent !== null && ! a.closest( '#wpadminbar, .aa-lightbox' );
 		} );
 	}
 
-	function posterFor( link ) {
+	function thumbFor( link ) {
 		var img = link.querySelector( 'img' );
 		return img ? ( img.currentSrc || img.src ) : '';
 	}
 
+	function captionFor( link ) {
+		var img = link.querySelector( 'img' );
+		var label = link.getAttribute( 'aria-label' ) || link.getAttribute( 'title' ) || '';
+		if ( ! label ) {
+			var p = link.querySelectorAll( 'p' );
+			label = p.length ? p[ p.length - 1 ].textContent : '';
+		}
+		label = ( label || ( img && img.alt ) || '' ).replace( /^\s*▶?\s*\d+:\d\d\s*$/, '' );
+		return label.trim();
+	}
+
 	function buildLightbox() {
 		var box = doc.createElement( 'div' );
-		box.className = 'aa-video-lightbox';
+		box.className = 'aa-lightbox aa-video-lightbox';
 		box.setAttribute( 'role', 'dialog' );
 		box.setAttribute( 'aria-modal', 'true' );
-		box.setAttribute( 'aria-label', 'Video player' );
+		box.setAttribute( 'aria-label', 'Media viewer' );
 		box.hidden = true;
 		box.innerHTML =
 			'<div class="aa-video-lightbox__backdrop" data-aa-vclose></div>' +
-			'<div class="aa-video-lightbox__frame">' +
+			'<figure class="aa-video-lightbox__frame">' +
 			'<video class="aa-video-lightbox__video" controls playsinline preload="auto"></video>' +
-			'</div>' +
-			'<button type="button" class="aa-video-lightbox__btn aa-video-lightbox__close" data-aa-vclose aria-label="Close video">&times;</button>' +
-			'<button type="button" class="aa-video-lightbox__btn aa-video-lightbox__prev" aria-label="Previous video">&#8249;</button>' +
-			'<button type="button" class="aa-video-lightbox__btn aa-video-lightbox__next" aria-label="Next video">&#8250;</button>';
+			'<img class="aa-lightbox__image" alt="" decoding="async">' +
+			'<figcaption class="aa-lightbox__caption"></figcaption>' +
+			'</figure>' +
+			'<span class="aa-lightbox__count" aria-live="polite"></span>' +
+			'<button type="button" class="aa-video-lightbox__btn aa-video-lightbox__close" data-aa-vclose aria-label="Close">&times;</button>' +
+			'<button type="button" class="aa-video-lightbox__btn aa-video-lightbox__prev" aria-label="Previous">&#8249;</button>' +
+			'<button type="button" class="aa-video-lightbox__btn aa-video-lightbox__next" aria-label="Next">&#8250;</button>';
 		doc.body.appendChild( box );
-		var state = { box: box, video: box.querySelector( 'video' ), list: [], index: 0, opener: null };
+		var state = {
+			box: box,
+			video: box.querySelector( 'video' ),
+			image: box.querySelector( 'img' ),
+			caption: box.querySelector( 'figcaption' ),
+			count: box.querySelector( '.aa-lightbox__count' ),
+			list: [],
+			index: 0,
+			opener: null
+		};
 
 		box.addEventListener( 'click', function ( e ) {
 			if ( e.target.closest( '[data-aa-vclose]' ) ) {
-				closeVideo();
+				closeMedia();
 			} else if ( e.target.closest( '.aa-video-lightbox__prev' ) ) {
-				stepVideo( -1 );
+				stepMedia( -1 );
 			} else if ( e.target.closest( '.aa-video-lightbox__next' ) ) {
-				stepVideo( 1 );
+				stepMedia( 1 );
+			} else if ( e.target === box || e.target.classList.contains( 'aa-video-lightbox__frame' ) ) {
+				closeMedia();
 			}
 		} );
 		doc.addEventListener( 'keydown', function ( e ) {
@@ -568,47 +601,88 @@
 				return;
 			}
 			if ( 'Escape' === e.key ) {
-				closeVideo();
+				closeMedia();
 			} else if ( 'ArrowRight' === e.key ) {
-				stepVideo( 1 );
+				stepMedia( 1 );
 			} else if ( 'ArrowLeft' === e.key ) {
-				stepVideo( -1 );
+				stepMedia( -1 );
 			}
 		} );
+		// Swipe left/right on touch screens.
+		var x0 = null;
+		box.addEventListener( 'touchstart', function ( e ) {
+			x0 = e.touches.length === 1 ? e.touches[ 0 ].clientX : null;
+		}, { passive: true } );
+		box.addEventListener( 'touchend', function ( e ) {
+			if ( null === x0 || ! e.changedTouches.length ) {
+				return;
+			}
+			var dx = e.changedTouches[ 0 ].clientX - x0;
+			x0 = null;
+			if ( Math.abs( dx ) > 50 && ! e.target.closest( 'video' ) ) {
+				stepMedia( dx < 0 ? 1 : -1 );
+			}
+		}, { passive: true } );
 		return state;
 	}
 
-	function loadVideo( i ) {
+	function loadMedia( i ) {
 		var lb = lightbox;
 		lb.index = ( i + lb.list.length ) % lb.list.length;
 		var link = lb.list[ lb.index ];
+		var href = mediaHref( link );
+		var isVideo = VIDEO_RE.test( href );
+
 		lb.video.pause();
-		lb.video.poster = posterFor( link );
-		lb.video.src = link.getAttribute( 'href' );
-		var multi = lb.list.length > 1;
-		lb.box.classList.toggle( 'has-nav', multi );
-		var play = lb.video.play();
-		if ( play && play.catch ) {
-			play.catch( function () {} ); // Autoplay refused: the controls are there.
+		lb.box.classList.toggle( 'is-video', isVideo );
+		lb.box.classList.toggle( 'is-image', ! isVideo );
+		if ( isVideo ) {
+			lb.image.removeAttribute( 'src' );
+			lb.video.poster = thumbFor( link );
+			lb.video.src = href;
+			var play = lb.video.play();
+			if ( play && play.catch ) {
+				play.catch( function () {} ); // Autoplay refused: the controls are there.
+			}
+		} else {
+			lb.video.removeAttribute( 'src' );
+			lb.video.load();
+			lb.image.classList.add( 'is-loading' );
+			lb.image.onload = function () {
+				lb.image.classList.remove( 'is-loading' );
+			};
+			lb.image.alt = captionFor( link );
+			lb.image.src = href;
 		}
+		var cap = captionFor( link );
+		lb.caption.textContent = cap;
+		lb.caption.hidden = ! cap;
+		lb.count.textContent = lb.list.length > 1 ? ( lb.index + 1 ) + ' / ' + lb.list.length : '';
+		lb.box.classList.toggle( 'has-nav', lb.list.length > 1 );
+
+		// Preload the neighbouring photos so arrows feel instant.
+		[ 1, -1 ].forEach( function ( d ) {
+			var n = lb.list[ ( lb.index + d + lb.list.length ) % lb.list.length ];
+			var h = mediaHref( n );
+			if ( h && IMAGE_RE.test( h ) ) {
+				( new Image() ).src = h;
+			}
+		} );
 	}
 
-	function openVideo( link ) {
+	function openMedia( link ) {
 		lightbox = lightbox || buildLightbox();
-		var list = videoLinks();
 		var seen = {};
-		// One entry per video file (the same clip can appear in several tabs).
-		lightbox.list = list.filter( function ( a ) {
-			var h = a.getAttribute( 'href' );
+		// One entry per file (the same photo can appear in several gallery tabs).
+		lightbox.list = mediaLinks().filter( function ( a ) {
+			var h = mediaHref( a );
 			if ( seen[ h ] ) {
 				return false;
 			}
 			seen[ h ] = true;
 			return true;
 		} );
-		var at = lightbox.list.map( function ( a ) {
-			return a.getAttribute( 'href' );
-		} ).indexOf( link.getAttribute( 'href' ) );
+		var at = lightbox.list.map( mediaHref ).indexOf( mediaHref( link ) );
 		if ( at < 0 ) {
 			lightbox.list.unshift( link );
 			at = 0;
@@ -619,17 +693,17 @@
 		requestAnimationFrame( function () {
 			lightbox.box.classList.add( 'is-open' );
 		} );
-		loadVideo( at );
+		loadMedia( at );
 		lightbox.box.querySelector( '.aa-video-lightbox__close' ).focus( { preventScroll: true } );
 	}
 
-	function stepVideo( dir ) {
+	function stepMedia( dir ) {
 		if ( lightbox && lightbox.list.length > 1 ) {
-			loadVideo( lightbox.index + dir );
+			loadMedia( lightbox.index + dir );
 		}
 	}
 
-	function closeVideo() {
+	function closeMedia() {
 		if ( ! lightbox ) {
 			return;
 		}
@@ -644,16 +718,19 @@
 		}
 	}
 
-	doc.addEventListener( 'click', function ( e ) {
+	// Capture phase, so Elementor's own image lightbox does not open as well.
+	window.addEventListener( 'click', function ( e ) {
 		if ( e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || inEditor() ) {
 			return;
 		}
 		var link = e.target.closest && e.target.closest( 'a[href]' );
-		if ( link && VIDEO_RE.test( link.getAttribute( 'href' ) ) ) {
-			e.preventDefault();
-			openVideo( link );
+		if ( ! link || ! mediaHref( link ) || link.closest( '#wpadminbar, .aa-lightbox' ) || 'no' === link.getAttribute( 'data-aa-lightbox' ) ) {
+			return;
 		}
-	} );
+		e.preventDefault();
+		e.stopPropagation();
+		openMedia( link );
+	}, true );
 
 	/* ------------------------------------------------------------------
 	 * Boot

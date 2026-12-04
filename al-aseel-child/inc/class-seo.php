@@ -78,15 +78,13 @@ final class AA_SEO {
 			add_action( 'save_post', array( $this, 'save_meta_box' ), 10, 2 );
 		}
 
-		if ( self::plugin_active() ) {
-			return; // An SEO plugin handles titles, descriptions and schema.
-		}
+		// Head output: only while no SEO plugin is actually printing its own tags (checked per request).
 		add_filter( 'pre_get_document_title', array( $this, 'document_title' ), 20 );
 		add_filter( 'document_title_separator', array( $this, 'separator' ) );
 		add_filter( 'wp_robots', array( $this, 'robots' ), 20 );
 		add_action( 'wp_head', array( $this, 'print_head' ), 1 );
 
-		// Hello Elementor prints its own description tag; ours replaces it.
+		// Hello Elementor prints its own description tag; ours (or the plugin's) replaces it.
 		add_action(
 			'wp',
 			static function () {
@@ -100,6 +98,25 @@ final class AA_SEO {
 	 */
 	public static function plugin_active() {
 		return defined( 'RANK_MATH_VERSION' ) || defined( 'WPSEO_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' );
+	}
+
+	/**
+	 * Is an SEO plugin printing the head tags on this request?
+	 *
+	 * Rank Math only prints once its setup is complete and its front end has loaded; until then
+	 * (or if it is switched off) the theme keeps printing the tags, so there is never a gap.
+	 */
+	public static function plugin_handles_head() {
+		static $handles = null;
+		if ( null === $handles ) {
+			if ( defined( 'RANK_MATH_VERSION' ) ) {
+				$handles = (bool) has_action( 'rank_math/head' );
+			} else {
+				$handles = self::plugin_active();
+			}
+			$handles = (bool) apply_filters( 'aa_seo_plugin_handles_head', $handles );
+		}
+		return $handles;
 	}
 
 	/**
@@ -368,8 +385,8 @@ final class AA_SEO {
 	/**
 	 * Separator.
 	 */
-	public function separator() {
-		return '-';
+	public function separator( $sep = '-' ) {
+		return self::plugin_handles_head() ? $sep : '-';
 	}
 
 	/**
@@ -378,6 +395,9 @@ final class AA_SEO {
 	 * @param string $title Title.
 	 */
 	public function document_title( $title ) {
+		if ( self::plugin_handles_head() ) {
+			return $title;
+		}
 		$post_id = self::current_post_id();
 		if ( $post_id ) {
 			$custom = (string) get_post_meta( $post_id, 'rank_math_title', true );
@@ -394,7 +414,7 @@ final class AA_SEO {
 	 * @param array $robots Robots.
 	 */
 	public function robots( $robots ) {
-		if ( ! get_option( 'blog_public' ) ) {
+		if ( self::plugin_handles_head() || ! get_option( 'blog_public' ) ) {
 			return $robots; // WordPress already sends noindex.
 		}
 		$post_id = self::current_post_id();
@@ -482,6 +502,9 @@ final class AA_SEO {
 	 * Description, canonical, Open Graph, Twitter and JSON-LD.
 	 */
 	public function print_head() {
+		if ( self::plugin_handles_head() ) {
+			return;
+		}
 		$desc    = self::description();
 		$title   = wp_get_document_title();
 		$is_post = is_singular( 'post' );

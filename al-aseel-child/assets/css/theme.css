@@ -1289,3 +1289,41 @@ body.aa-video-open { overflow: hidden; }
 	html body .aa-video-lightbox__prev { left: calc(50% - 58px); }
 	html body .aa-video-lightbox__next { right: calc(50% - 58px); }
 }
+
+/* Photos in the lightbox */
+html body .aa-video-lightbox__frame { flex-direction: column; align-items: center; margin: 0; }
+html body .aa-lightbox.is-video .aa-lightbox__image,
+html body .aa-lightbox.is-image .aa-video-lightbox__video { display: none; }
+html body .aa-lightbox__image {
+	display: block;
+	max-width: 100%;
+	max-height: calc(100vh - 150px);
+	max-height: calc(100dvh - 150px);
+	width: auto;
+	height: auto;
+	border-radius: 10px;
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+	transition: opacity 0.25s ease;
+	user-select: none;
+}
+html body .aa-lightbox__image.is-loading { opacity: 0.25; }
+html body .aa-lightbox__caption {
+	margin: 14px 0 0;
+	font-style: normal;
+	color: #fff;
+	font-family: var(--aa-font, sans-serif);
+	font-size: 16px;
+	font-weight: 600;
+	text-align: center;
+}
+html body .aa-lightbox__count {
+	position: absolute;
+	top: 26px;
+	left: 24px;
+	z-index: 2;
+	color: rgba(255, 255, 255, 0.75);
+	font-family: var(--aa-font, sans-serif);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
