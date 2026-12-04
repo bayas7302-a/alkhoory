@@ -13,18 +13,9 @@
   <link rel="preload" as="image" href="assets/img/hero-diamond.webp">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="is-loading">
+<body>
 
-  <!-- Preloader -->
-  <div class="preloader" aria-hidden="true">
-    <svg class="preloader__gem" viewBox="0 0 26 26" width="64" height="64" fill="none">
-      <path d="M6.5 3.25H19.5L23.8333 9.75L13 22.75L2.16667 9.75L6.5 3.25Z" stroke="#C1AD60" stroke-width="1" stroke-linejoin="round"/>
-      <path d="M2.16667 9.75H23.8333M13 9.75L9.75 3.25M13 9.75L16.25 3.25M13 9.75V22.75" stroke="#C1AD60" stroke-width="1"/>
-    </svg>
-    <span class="preloader__bar"><span></span></span>
-  </div>
 
-  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Header -->
@@ -44,7 +35,7 @@
         </ul>
         <span class="nav__indicator" aria-hidden="true"></span>
       </nav>
-      <a href="#contact" class="btn btn--outline header__cta magnetic">BOOK A TEST</a>
+      <a href="#contact" class="btn btn--outline header__cta">BOOK A TEST</a>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
     <div class="header__line"></div>
@@ -65,19 +56,18 @@
   <main>
     <!-- HERO -->
     <section class="hero" id="home">
-      <div class="hero__glow" data-parallax-mouse="-30"></div>
-      <canvas class="hero__sparkles" aria-hidden="true"></canvas>
+      <div class="hero__glow"></div>
       <div class="hero__inner container">
         <div class="hero__copy">
           <div class="eyebrow hero-anim" style="--d:.15s"><span class="eyebrow__bar"></span>NATURAL DIAMONDS · TESTING LABORATORY</div>
           <h1 class="hero__title">
             <span class="line"><span class="line__inner">NATURE'S RAREST.</span></span>
-            <span class="line"><span class="line__inner gold shimmer">PROVEN GENUINE.</span></span>
+            <span class="line"><span class="line__inner gold">PROVEN GENUINE.</span></span>
           </h1>
           <p class="hero__lead hero-anim" style="--d:.75s">We trade natural diamonds and test every stone in our own gemological laboratory — natural or CVD, graded with care — so you get the best value for money.</p>
           <div class="hero__actions hero-anim" style="--d:.9s">
-            <a href="#contact" class="btn btn--gold magnetic">BOOK A LABORATORY TEST</a>
-            <a href="#gallery" class="btn btn--outline magnetic">VIEW OUR STONES</a>
+            <a href="#contact" class="btn btn--gold">BOOK A LABORATORY TEST</a>
+            <a href="#gallery" class="btn btn--outline">VIEW OUR STONES</a>
           </div>
           <ul class="hero__features hero-anim" style="--d:1.05s">
             <li><img src="assets/icons/diamond.svg" alt="" width="26" height="26">Natural diamond trade</li>
@@ -87,12 +77,11 @@
         </div>
 
         <div class="hero__visual">
-          <div class="hero__outline" data-parallax-mouse="18"></div>
-          <div class="hero__image" data-parallax-mouse="-10">
+          <div class="hero__outline"></div>
+          <div class="hero__image">
             <img src="assets/img/hero-diamond.webp" alt="A brilliant-cut natural diamond resting on dark rock, scattering spectral light" width="1400" height="788">
-            <span class="hero__shine" aria-hidden="true"></span>
           </div>
-          <div class="float-card" data-parallax-mouse="-24">
+          <div class="float-card">
             <img src="assets/img/fancy-rough.webp" alt="Natural fancy rough diamond" width="64" height="64">
             <div>
               <p class="float-card__kicker">FROM OUR LAB</p>
@@ -145,7 +134,7 @@
             <li class="pillar reveal" style="--d:.36s"><img src="assets/icons/search.svg" alt="" width="30" height="30"><strong>TESTING</strong><span>Natural vs CVD</span></li>
             <li class="pillar reveal" style="--d:.44s"><img src="assets/icons/doc.svg" alt="" width="30" height="30"><strong>GRADING</strong><span>Quality parameters</span></li>
           </ul>
-          <a href="#contact" class="btn btn--outline magnetic reveal" style="--d:.5s">BOOK A LABORATORY TEST</a>
+          <a href="#contact" class="btn btn--outline reveal" style="--d:.5s">BOOK A LABORATORY TEST</a>
         </div>
       </div>
     </section>
@@ -193,10 +182,10 @@
             <div class="eyebrow"><span class="eyebrow__bar"></span>OUR SERVICES</div>
             <h2 class="h-lg">WHAT <span class="gold">WE DO.</span></h2>
           </div>
-          <a href="#contact" class="btn btn--outline magnetic reveal" style="--d:.1s">TALK TO OUR TEAM</a>
+          <a href="#contact" class="btn btn--outline reveal" style="--d:.1s">TALK TO OUR TEAM</a>
         </div>
         <div class="cards">
-          <article class="card tilt reveal" style="--d:0s">
+          <article class="card reveal" style="--d:0s">
             <div class="card__media"><img src="assets/img/service-trading.webp" alt="Natural rough diamond embedded in kimberlite rock" width="1400" height="788" loading="lazy" class="card__img--trading"></div>
             <div class="card__body">
               <h3><img src="assets/icons/svc-box.svg" alt="" width="24" height="24">DIAMOND TRADING</h3>
@@ -204,7 +193,7 @@
               <a href="#contact" class="card__link" data-service="Trading">ENQUIRE NOW <span>→</span></a>
             </div>
           </article>
-          <article class="card tilt reveal" style="--d:.12s">
+          <article class="card reveal" style="--d:.12s">
             <div class="card__media"><img src="assets/img/service-testing.webp" alt="Gemologist inspecting a diamond with a loupe in the laboratory" width="1120" height="1400" loading="lazy"></div>
             <div class="card__body">
               <h3><img src="assets/icons/svc-search.svg" alt="" width="24" height="24">DIAMOND TESTING</h3>
@@ -212,7 +201,7 @@
               <a href="#contact" class="card__link" data-service="Testing">ENQUIRE NOW <span>→</span></a>
             </div>
           </article>
-          <article class="card tilt reveal" style="--d:.24s">
+          <article class="card reveal" style="--d:.24s">
             <div class="card__media"><img src="assets/img/service-grading.webp" alt="Round brilliant diamond held in tweezers for grading" width="1120" height="1400" loading="lazy"></div>
             <div class="card__body">
               <h3><img src="assets/icons/svc-doc.svg" alt="" width="24" height="24">GRADING &amp; VALUATION</h3>

@@ -20,22 +20,23 @@ Run locally: `python3 -m http.server` inside this folder, then open http://local
 Hero · Explore by stone · About · Laboratory (carousel + 4-step process) · Services · Gallery · Principle band · Contact · Footer
 
 ## Animation & interaction
-- Preloader that draws the diamond outline, then a staged hero intro: headline lines slide up, the arched hero image wipes open, the outline arch and floating card slide in
-- Hero: mouse parallax on the glow, arch, image and card; gold sparkle particles (canvas); slow Ken Burns zoom and a light sweep over the diamond; shimmer on "PROVEN GENUINE."
-- Sticky header that turns solid on scroll and hides while scrolling down; a sliding nav indicator with scrollspy; a scroll-progress bar
-- Scroll reveals with staggered delays; a curtain-wipe and zoom-out reveal on images; scroll parallax on the About and Principle images
-- Stones: a dashed gold ring spins and the image tilts and zooms on hover
-- "100%" badge counts up; the About cards lift on hover
-- Laboratory coverflow carousel (sizes from Figma): arrows, dots, click a side stone, swipe/drag, ← → keys, autoplay that pauses on hover or off-screen
-- Process steps: a gold divider draws in
-- Service cards: 3D tilt, image zoom and light sweep; "Enquire now" pre-selects the service in the form
-- Gallery masonry: hover zoom, then a lightbox with prev/next, ← → and Esc
-- Principle quote words light up as you scroll
-- Form: inline validation with a shake on errors, and an animated thank-you state
-- Custom gold cursor and magnetic buttons (mouse only)
-- Fully responsive (mobile menu with circular reveal); respects `prefers-reduced-motion`
+Kept deliberately calm — slow easing, short distances, no gimmicks:
+- Staged hero intro: headline lines rise from a mask, the arched image opens, the outline and lab card settle in; a very slow zoom on the diamond
+- Sticky header that turns solid on scroll and hides while scrolling down; sliding nav indicator with scrollspy; thin scroll-progress line
+- Scroll reveals (soft fade + 22px rise, staggered); curtain-wipe reveal on large images; gentle scroll parallax on the About and Principle images
+- Quiet hovers: stone ring fades in, cards lift 4px, images zoom 4%
+- "100%" badge counts up; Principle quote words light up as you scroll
+- Laboratory coverflow carousel: arrows, dots, swipe, ← → keys, autoplay that pauses on hover or off-screen
+- Gallery lightbox with prev/next, ← → and Esc
+- Fully responsive; respects `prefers-reduced-motion`
+
+## WordPress
+`wordpress/build.py` turns this site into one Custom HTML block for a WordPress page
+(`wordpress/page-content.html`): images point at the Media Library, icons are inlined,
+CSS is scoped under `#nb` so theme/Elementor styles can't override it, and the enquiry
+form is Contact Form 7 (form ID 59). The page uses the *Elementor Canvas* template.
 
 ## To do before launch
-- **Contact form** — it only shows a thank-you on the page and sends nothing yet. Connect it to a form handler (see the `TODO` in `js/main.js`).
+- **Contact form** — the static `index.html` only shows a thank-you; the WordPress page sends real enquiries through Contact Form 7.
 - Phone number `+971 00 000 0000` is the placeholder from the design.
 - The lab carousel captions all read "NATURAL ROUGH", because the design only gave a caption for the featured stone.

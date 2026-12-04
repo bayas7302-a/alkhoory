@@ -5,21 +5,18 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const lerp = (a, b, t) => a + (b - a) * t;
 
-  /* ---------- Preloader → hero intro ---------- */
+  /* ---------- Hero intro (starts once the hero image is ready) ---------- */
+  let started = false;
   const start = () => {
-    document.body.classList.remove('is-loading');
+    if (started) return;
+    started = true;
     requestAnimationFrame(() => document.body.classList.add('is-ready'));
   };
   const heroImg = $('.hero__image img');
-  const minDelay = new Promise(r => setTimeout(r, reduceMotion ? 0 : 900));
-  const imgReady = new Promise(r => {
-    if (heroImg.complete) r(); else { heroImg.addEventListener('load', r, { once: true }); heroImg.addEventListener('error', r, { once: true }); }
-  });
-  Promise.all([minDelay, imgReady]).then(start);
-  setTimeout(start, 4000); // safety net
+  if (!heroImg || heroImg.complete) start();
+  else { heroImg.addEventListener('load', start, { once: true }); heroImg.addEventListener('error', start, { once: true }); }
+  setTimeout(start, 1500); // never hold the intro back for long
 
   /* ---------- Header: scrolled state, hide on scroll down ---------- */
   const header = $('.header');
@@ -146,110 +143,6 @@
     scrollFx();
   }
 
-  /* ---------- Hero: mouse parallax ---------- */
-  const hero = $('.hero');
-  const mouseEls = $$('[data-parallax-mouse]');
-  if (finePointer && !reduceMotion) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
-    const loop = () => {
-      cx = lerp(cx, tx, 0.07); cy = lerp(cy, ty, 0.07);
-      mouseEls.forEach(el => {
-        const k = parseFloat(el.dataset.parallaxMouse);
-        el.style.transform = `translate3d(${(cx * k).toFixed(2)}px, ${(cy * k).toFixed(2)}px, 0)`;
-      });
-      if (Math.abs(cx - tx) > 0.001 || Math.abs(cy - ty) > 0.001) requestAnimationFrame(loop); else running = false;
-    };
-    hero.addEventListener('mousemove', (e) => {
-      const r = hero.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width - 0.5;
-      ty = (e.clientY - r.top) / r.height - 0.5;
-      if (!running) { running = true; requestAnimationFrame(loop); }
-    });
-    hero.addEventListener('mouseleave', () => { tx = 0; ty = 0; if (!running) { running = true; requestAnimationFrame(loop); } });
-  }
-
-  /* ---------- Hero: sparkle particles ---------- */
-  const canvas = $('.hero__sparkles');
-  if (canvas && !reduceMotion) {
-    const ctx = canvas.getContext('2d');
-    let w, h, dpr, parts = [], visible = true;
-    const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
-      w = canvas.clientWidth; h = canvas.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(70, w / 20));
-      parts = Array.from({ length: count }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        r: Math.random() * 1.4 + 0.3, vy: -(Math.random() * 0.25 + 0.05), vx: (Math.random() - 0.5) * 0.1,
-        p: Math.random() * Math.PI * 2, s: Math.random() * 0.02 + 0.008, star: Math.random() < 0.12
-      }));
-    };
-    const draw = () => {
-      if (!visible) return;
-      ctx.clearRect(0, 0, w, h);
-      parts.forEach(pt => {
-        pt.x += pt.vx; pt.y += pt.vy; pt.p += pt.s;
-        if (pt.y < -10) { pt.y = h + 10; pt.x = Math.random() * w; }
-        const a = (Math.sin(pt.p) + 1) / 2 * 0.7 + 0.05;
-        ctx.fillStyle = `rgba(222, 205, 140, ${a})`;
-        if (pt.star && a > 0.45) {
-          const L = pt.r * 4 * a;
-          ctx.fillRect(pt.x - L, pt.y - 0.35, L * 2, 0.7);
-          ctx.fillRect(pt.x - 0.35, pt.y - L, 0.7, L * 2);
-        }
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
-      });
-      requestAnimationFrame(draw);
-    };
-    resize();
-    addEventListener('resize', resize);
-    new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) draw(); }).observe(canvas);
-    draw();
-  }
-
-  /* ---------- Custom cursor + magnetic buttons ---------- */
-  if (finePointer && !reduceMotion) {
-    const cursor = $('.cursor'), dot = $('.cursor__dot'), ring = $('.cursor__ring');
-    let mx = -100, my = -100, rx = -100, ry = -100;
-    addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px, ${my}px)`; });
-    document.addEventListener('mouseleave', () => cursor.classList.add('is-hidden'));
-    document.addEventListener('mouseenter', () => cursor.classList.remove('is-hidden'));
-    const ringLoop = () => {
-      rx = lerp(rx, mx, 0.18); ry = lerp(ry, my, 0.18);
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      requestAnimationFrame(ringLoop);
-    };
-    ringLoop();
-    document.addEventListener('mouseover', (e) => {
-      cursor.classList.toggle('is-hover', !!e.target.closest('a, button, .slide, input, select, textarea, label'));
-    });
-
-    $$('.magnetic').forEach(el => {
-      el.addEventListener('mousemove', (e) => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-        el.style.translate = `${(x * 0.18).toFixed(1)}px ${(y * 0.3).toFixed(1)}px`;
-      });
-      el.addEventListener('mouseleave', () => { el.style.translate = ''; });
-    });
-
-    /* 3D tilt on service cards */
-    $$('.tilt').forEach(card => {
-      card.addEventListener('transitionend', (e) => {
-        if (e.propertyName === 'opacity' && card.classList.contains('is-in')) card.classList.add('tilt-ready');
-      });
-      card.addEventListener('mousemove', (e) => {
-        if (!card.classList.contains('tilt-ready')) return;
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        card.classList.add('is-tilting');
-        card.style.transform = `rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg) translateY(-6px)`;
-      });
-      card.addEventListener('mouseleave', () => { card.classList.remove('is-tilting'); card.style.transform = ''; });
-    });
-  }
-
   /* ---------- Laboratory coverflow carousel ---------- */
   const carousel = $('.carousel');
   if (carousel) {
@@ -299,7 +192,7 @@
     const prev = () => go(active - 1);
     const restart = () => {
       clearInterval(timer);
-      if (!reduceMotion) timer = setInterval(() => { active = (active + 1) % n; render(); }, 5000);
+      if (!reduceMotion) timer = setInterval(() => { active = (active + 1) % n; render(); }, 6000);
     };
 
     $('.carousel__btn--next', carousel).addEventListener('click', next);
