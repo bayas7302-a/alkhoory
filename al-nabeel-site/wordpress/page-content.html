@@ -188,7 +188,8 @@ body.is-ready #nb .float-card {opacity: 1; translate: 0 0; }
 #nb .about__inner {display: flex; align-items: center; gap: 100px; }
 #nb .about__visual {position: relative; flex: none; width: 600px; height: 700px; }
 #nb .about__image {width: 560px; height: 700px; }
-#nb .about__image img {width: 100%; height: 115%; object-fit: cover; margin-top: -7.5%; }
+#nb .about__image {position: relative; overflow: hidden; }
+#nb .about__image img {position: absolute; left: 0; top: -8%; width: 100%; height: 116%; max-width: none; object-fit: cover; }
 #nb .badge {position: absolute; left: 440px; top: 560px; padding: 22px 28px; background: var(--c-gold); color: var(--c-ink);
   display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 20px 50px -15px rgba(0, 0, 0, .55); }
 #nb .badge__num {font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -304,8 +305,8 @@ body.is-ready #nb .float-card {opacity: 1; translate: 0 0; }
 #nb .tile:hover img {transform: scale(1.04); filter: brightness(1.05); }
 #nb .tile:hover .tile__zoom, #nb .tile:focus-visible .tile__zoom {opacity: 1; }
 #nb .principle {position: relative; min-height: 560px; display: flex; align-items: center; overflow: hidden; }
-#nb .principle__bg {position: absolute; inset: 0; }
-#nb .principle__bg img {width: 100%; height: 130%; object-fit: cover; object-position: 80% 50%; margin-top: -15%; }
+#nb .principle__bg {position: absolute; inset: 0; overflow: hidden; }
+#nb .principle__bg img {position: absolute; left: 0; top: -15%; width: 100%; height: 130%; max-width: none; object-fit: cover; object-position: 80% 50%; }
 #nb .principle__overlay {position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 34, 20, .97) 0%, rgba(12, 34, 20, .85) 60%, rgba(12, 34, 20, .35) 100%); }
 #nb .principle__inner {position: relative; padding-top: 130px; padding-bottom: 130px; display: flex; flex-direction: column; gap: 28px; }
 #nb .principle__quote {display: flex; flex-direction: column; gap: 28px; }
@@ -706,7 +707,7 @@ body {margin: 0 !important; padding: 0 !important; }
       </div>
     </section>
     <section class="principle" aria-label="Our principle">
-      <div class="principle__bg"><img src="https://soharon.co.uk/nabeel/wp-content/uploads/2026/12/nabeel-service-trading.webp" alt="" width="1400" height="788" loading="lazy" data-parallax="0.18"></div>
+      <div class="principle__bg"><img src="https://soharon.co.uk/nabeel/wp-content/uploads/2026/12/nabeel-service-trading.webp" alt="" width="1400" height="788" loading="lazy" data-parallax="0.12"></div>
       <div class="principle__overlay"></div>
       <div class="container principle__inner">
         <div class="eyebrow reveal"><span class="eyebrow__bar"></span>OUR PRINCIPLE</div>
@@ -895,7 +896,10 @@ body {margin: 0 !important; padding: 0 !important; }
       const r = el.parentElement.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
       const center = r.top + r.height / 2 - vh / 2;
-      el.style.translate = `0 ${(-center * parseFloat(el.dataset.parallax)).toFixed(1)}px`;
+      // never move further than the image's spare height, so no edge can show
+      const spare = Math.max(0, (el.offsetHeight - r.height) / 2 - 1);
+      const shift = Math.max(-spare, Math.min(spare, -center * parseFloat(el.dataset.parallax)));
+      el.style.translate = `0 ${shift.toFixed(1)}px`;
     });
     if (wordEls.length) {
       const r = words.getBoundingClientRect();

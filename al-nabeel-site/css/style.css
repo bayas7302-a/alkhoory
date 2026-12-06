@@ -248,7 +248,8 @@ ul, ol { list-style: none; }
 .about__inner { display: flex; align-items: center; gap: 100px; }
 .about__visual { position: relative; flex: none; width: 600px; height: 700px; }
 .about__image { width: 560px; height: 700px; }
-.about__image img { width: 100%; height: 115%; object-fit: cover; margin-top: -7.5%; }
+.about__image { position: relative; overflow: hidden; }
+.about__image img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; max-width: none; object-fit: cover; }
 .badge {
   position: absolute; left: 440px; top: 560px; padding: 22px 28px; background: var(--c-gold); color: var(--c-ink);
   display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 20px 50px -15px rgba(0, 0, 0, .55);
@@ -401,8 +402,8 @@ ul, ol { list-style: none; }
 
 /* ---------- Principle band ---------- */
 .principle { position: relative; min-height: 560px; display: flex; align-items: center; overflow: hidden; }
-.principle__bg { position: absolute; inset: 0; }
-.principle__bg img { width: 100%; height: 130%; object-fit: cover; object-position: 80% 50%; margin-top: -15%; }
+.principle__bg { position: absolute; inset: 0; overflow: hidden; }
+.principle__bg img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; max-width: none; object-fit: cover; object-position: 80% 50%; }
 .principle__overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 34, 20, .97) 0%, rgba(12, 34, 20, .85) 60%, rgba(12, 34, 20, .35) 100%); }
 .principle__inner { position: relative; padding-top: 130px; padding-bottom: 130px; display: flex; flex-direction: column; gap: 28px; }
 .principle__quote { display: flex; flex-direction: column; gap: 28px; }

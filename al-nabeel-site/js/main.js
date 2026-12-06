@@ -126,7 +126,10 @@
       const r = el.parentElement.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
       const center = r.top + r.height / 2 - vh / 2;
-      el.style.translate = `0 ${(-center * parseFloat(el.dataset.parallax)).toFixed(1)}px`;
+      // never move further than the image's spare height, so no edge can show
+      const spare = Math.max(0, (el.offsetHeight - r.height) / 2 - 1);
+      const shift = Math.max(-spare, Math.min(spare, -center * parseFloat(el.dataset.parallax)));
+      el.style.translate = `0 ${shift.toFixed(1)}px`;
     });
     if (wordEls.length) {
       const r = words.getBoundingClientRect();
