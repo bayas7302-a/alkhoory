@@ -207,6 +207,22 @@ body.is-ready #nb .float-card {opacity: 1; translate: 0 0; }
 #nb .pillar span {font-size: 13px; font-weight: 300; color: var(--c-sage); white-space: nowrap; }
 #nb .pillar:hover {border-color: var(--c-gold); background: rgba(193, 173, 96, .05); }
 #nb .pillar:hover::after {transform: scaleX(1); }
+#nb .founder {font-size: 14px; line-height: 24px; font-weight: 300; color: var(--c-sage); }
+#nb .founder strong {font-weight: 500; color: var(--c-cream); }
+#nb .journey {display: flex; flex-direction: column; gap: 44px; margin-top: clamp(80px, 8vw, 120px); }
+#nb .journey__list.reveal {opacity: 1; transform: none; }
+#nb .journey__list {position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-top: 40px; }
+#nb .journey__list::before {content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--c-gold-line);
+  transform: scaleX(0); transform-origin: left; transition: transform 2s var(--ease-in-out) .1s; }
+#nb .journey__list.is-in::before {transform: scaleX(1); }
+#nb .journey__list li {position: relative; display: flex; flex-direction: column; gap: 12px;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); transition-delay: calc(.5s + var(--i) * .3s); }
+#nb .journey__list.is-in li {opacity: 1; transform: none; }
+#nb .journey__list li::before {content: ""; position: absolute; left: 0; top: -40px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--c-gold); box-shadow: 0 0 0 6px var(--c-forest); }
+#nb .journey__year {font-size: 34px; font-weight: 700; letter-spacing: .02em; color: var(--c-gold); }
+#nb .journey__list p {max-width: 260px; font-size: 15px; line-height: 25px; font-weight: 300; color: var(--c-sage); }
 #nb .lab {padding: var(--section-y) 0; background: var(--c-ink); overflow: hidden; }
 #nb .lab .section-head {margin-bottom: 60px; }
 #nb .carousel {--scale: 1; position: relative; }
@@ -389,6 +405,10 @@ body.is-ready #nb .float-card {opacity: 1; translate: 0 0; }
 #nb .step:nth-child(3) {padding-left: 0; border-left: 0; }
 #nb .step:nth-child(3)::before {display: none; }
 #nb .contact__inner {flex-direction: column; align-items: stretch; gap: 60px; }
+#nb .journey__list {grid-template-columns: 1fr; gap: 36px; padding: 0 0 0 34px; }
+#nb .journey__list::before {left: 4px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; transform: scaleY(0); transform-origin: top; }
+#nb .journey__list.is-in::before {transform: scaleY(1); }
+#nb .journey__list li::before {left: -34px; top: 14px; }
 #nb .principle__overlay {background: linear-gradient(90deg, rgba(12, 34, 20, .95), rgba(12, 34, 20, .75)); }
 }
 @media (max-width: 760px) {#nb .body {font-size: 16px; line-height: 28px; }
@@ -450,6 +470,8 @@ body.is-ready #nb .hero__image {clip-path: inset(0 0 0 0 round 180px 180px 0 0);
 #nb .hero__image {clip-path: none !important; }
 #nb .img-reveal::before {display: none; }
 #nb .words .w {opacity: 1; }
+#nb .journey__list li {opacity: 1; transform: none; }
+#nb .journey__list::before {transform: none; }
 }
 html {margin-top: 0 !important; }
 body {margin: 0 !important; padding: 0 !important; }
@@ -517,7 +539,7 @@ body {margin: 0 !important; padding: 0 !important; }
             <span class="line"><span class="line__inner">NATURE'S RAREST.</span></span>
             <span class="line"><span class="line__inner gold">PROVEN GENUINE.</span></span>
           </h1>
-          <p class="hero__lead hero-anim" style="--d:.75s">We trade natural diamonds and test every stone in our own gemological laboratory — natural or CVD, graded with care — so you get the best value for money.</p>
+          <p class="hero__lead hero-anim" style="--d:.75s">We trade natural diamonds and test every stone in our own gemological laboratory — natural, earth-mined and graded with care — so you get the best value for money.</p>
           <div class="hero__actions hero-anim" style="--d:.9s">
             <a href="#contact" class="btn btn--gold">BOOK A LABORATORY TEST</a>
             <a href="#gallery" class="btn btn--outline">VIEW OUR STONES</a>
@@ -525,7 +547,7 @@ body {margin: 0 !important; padding: 0 !important; }
           <ul class="hero__features hero-anim" style="--d:1.05s">
             <li><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiB2aWV3Qm94PSIwIDAgMjYgMjYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTYuNSAzLjI1SDE5LjVMMjMuODMzMyA5Ljc1TDEzIDIyLjc1TDIuMTY2NjcgOS43NUw2LjUgMy4yNVoiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNDN0Q4OTAiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMi4xNjY2NyA5Ljc1SDEzTTEzIDkuNzVIMjMuODMzM00xMyA5Ljc1TDkuNzUgMy4yNU0xMyA5Ljc1TDE2LjI1IDMuMjVNMTMgOS43NVYyMi43NSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZT0iI0M3RDg5MCIvPgo8L2c+Cjwvc3ZnPgo=" alt="" width="26" height="26">Natural diamond trade</li>
             <li><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiB2aWV3Qm94PSIwIDAgMjYgMjYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTE3LjMzMzMgMTAuODMzM0MxNy4zMzMzIDE0LjQyMzIgMTQuNDIzMiAxNy4zMzMzIDEwLjgzMzMgMTcuMzMzM0M3LjI0MzQ4IDE3LjMzMzMgNC4zMzMzMyAxNC40MjMyIDQuMzMzMzMgMTAuODMzM0M0LjMzMzMzIDcuMjQzNDggNy4yNDM0OCA0LjMzMzMzIDEwLjgzMzMgNC4zMzMzM0MxNC40MjMyIDQuMzMzMzMgMTcuMzMzMyA3LjI0MzQ4IDE3LjMzMzMgMTAuODMzM1oiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2U9IiNDN0Q4OTAiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMTUuNzA4MyAxNS43MDgzTDIyLjc1IDIyLjc1TTguMTI1IDEwLjgzMzNIMTMuNTQxN00xMC44MzMzIDguMTI1VjEzLjU0MTciIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZT0iI0M3RDg5MCIvPgo8L2c+Cjwvc3ZnPgo=" alt="" width="26" height="26">In-house laboratory</li>
-            <li><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiB2aWV3Qm94PSIwIDAgMjYgMjYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTEzIDMuMjVMMjEuNjY2NyA2LjVWMTNDMjEuNjY2NyAxOC40MTY3IDE3Ljg3NSAyMS42NjY3IDEzIDIyLjc1QzguMTI1IDIxLjY2NjcgNC4zMzMzMyAxOC40MTY3IDQuMzMzMzMgMTNWNi41TDEzIDMuMjVaIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjQzdEODkwIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTkuMjA4MzMgMTNMMTEuOTE2NyAxNS43MDgzTDE2Ljc5MTcgMTAuMjkxNyIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlPSIjQzdEODkwIi8+CjwvZz4KPC9zdmc+Cg==" alt="" width="26" height="26">Natural vs CVD screening</li>
+            <li><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiB2aWV3Qm94PSIwIDAgMjYgMjYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTEzIDMuMjVMMjEuNjY2NyA2LjVWMTNDMjEuNjY2NyAxOC40MTY3IDE3Ljg3NSAyMS42NjY3IDEzIDIyLjc1QzguMTI1IDIxLjY2NjcgNC4zMzMzMyAxOC40MTY3IDQuMzMzMzMgMTNWNi41TDEzIDMuMjVaIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjQzdEODkwIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTkuMjA4MzMgMTNMMTEuOTE2NyAxNS43MDgzTDE2Ljc5MTcgMTAuMjkxNyIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlPSIjQzdEODkwIi8+CjwvZz4KPC9zdmc+Cg==" alt="" width="26" height="26">Natural origin verified</li>
           </ul>
         </div>
         <div class="hero__visual">
@@ -568,22 +590,32 @@ body {margin: 0 !important; padding: 0 !important; }
             <img src="https://soharon.co.uk/nabeel/wp-content/uploads/2026/12/nabeel-about.webp" alt="Natural rough diamonds on dark green velvet" width="1120" height="1400" loading="lazy" data-parallax="0.08">
           </div>
           <div class="badge reveal" style="--d:.4s">
-            <p class="badge__num"><span data-count="100">0</span>%</p>
-            <p class="badge__label">LAB-SCREENED</p>
+            <p class="badge__num"><span data-count="30">0</span>+</p>
+            <p class="badge__label">YEARS OF TRUST</p>
           </div>
         </div>
         <div class="about__copy">
-          <div class="eyebrow reveal"><span class="eyebrow__bar"></span>ABOUT AL NABEEL GROUP</div>
+          <div class="eyebrow reveal"><span class="eyebrow__bar"></span>ABOUT US · SINCE 1996</div>
           <h2 class="h-lg reveal" style="--d:.08s">FROM THE SOURCE<br><span class="gold">TO CERTAINTY.</span></h2>
-          <p class="body reveal" style="--d:.16s">Al Nabeel Group of Companies aims to create a tsunami of awareness and faith in the people who are involved in the commercial trade of diamonds and gemstones — so that they invest their best.</p>
-          <p class="body reveal" style="--d:.22s">To keep that faith continuous, we analyse whether every diamond is natural or CVD-treated, and grade it carefully on its quality parameters.</p>
+          <p class="body reveal" style="--d:.16s">Established in 1996, Al Nabeel Group of Companies is a trusted name in mining and minerals trading. From our marble quarries in Oman and Africa to the natural diamonds we trade, every product meets international quality standards.</p>
+          <p class="body reveal" style="--d:.22s">We deal only in natural, earth-mined diamonds — never lab-grown. Our experts inspect every stone against well-defined quality parameters, and we also supply gold bars: Doré and bullion.</p>
           <ul class="pillars">
-            <li class="pillar reveal" style="--d:.28s"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiB2aWV3Qm94PSIwIDAgMzAgMzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTMuNzUgMTBMMTUgMy43NUwyNi4yNSAxMFYyMEwxNSAyNi4yNUwzLjc1IDIwVjEwWiIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iI0M3RDg5MCIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0zLjc1IDEwTDE1IDE2LjI1TTE1IDE2LjI1TDI2LjI1IDEwTTE1IDE2LjI1VjI2LjI1IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlPSIjQzdEODkwIi8+CjwvZz4KPC9zdmc+Cg==" alt="" width="30" height="30"><strong>TRADING</strong><span>Natural rough &amp; polished</span></li>
-            <li class="pillar reveal" style="--d:.36s"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiB2aWV3Qm94PSIwIDAgMzAgMzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTIwIDEyLjVDMjAgMTYuNjQyMSAxNi42NDIxIDIwIDEyLjUgMjBDOC4zNTc4NiAyMCA1IDE2LjY0MjEgNSAxMi41QzUgOC4zNTc4NiA4LjM1Nzg2IDUgMTIuNSA1QzE2LjY0MjEgNSAyMCA4LjM1Nzg2IDIwIDEyLjVaIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlPSIjQzdEODkwIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTE4LjEyNSAxOC4xMjVMMjYuMjUgMjYuMjVNOS4zNzUgMTIuNUgxNS42MjVNMTIuNSA5LjM3NVYxNS42MjUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZT0iI0M3RDg5MCIvPgo8L2c+Cjwvc3ZnPgo=" alt="" width="30" height="30"><strong>TESTING</strong><span>Natural vs CVD</span></li>
-            <li class="pillar reveal" style="--d:.44s"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiB2aWV3Qm94PSIwIDAgMzAgMzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTcuNSAzLjc1SDE4Ljc1TDIzLjc1IDguNzVWMjYuMjVINy41VjMuNzVaIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjQzdEODkwIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTExLjI1IDEzLjc1SDIwTTExLjI1IDE4Ljc1SDIwTTExLjI1IDguNzVIMTUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2U9IiNDN0Q4OTAiLz4KPC9nPgo8L3N2Zz4K" alt="" width="30" height="30"><strong>GRADING</strong><span>Quality parameters</span></li>
+            <li class="pillar reveal" style="--d:.28s"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI2IiBoZWlnaHQ9IjI2IiB2aWV3Qm94PSIwIDAgMjYgMjYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTYuNSAzLjI1SDE5LjVMMjMuODMzMyA5Ljc1TDEzIDIyLjc1TDIuMTY2NjcgOS43NUw2LjUgMy4yNVoiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNDN0Q4OTAiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMi4xNjY2NyA5Ljc1SDEzTTEzIDkuNzVIMjMuODMzM00xMyA5Ljc1TDkuNzUgMy4yNU0xMyA5Ljc1TDE2LjI1IDMuMjVNMTMgOS43NVYyMi43NSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZT0iI0M3RDg5MCIvPgo8L2c+Cjwvc3ZnPgo=" alt="" width="30" height="30"><strong>DIAMONDS</strong><span>Natural rough, graded</span></li>
+            <li class="pillar reveal" style="--d:.36s"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiB2aWV3Qm94PSIwIDAgMzAgMzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTMuNzUgMTBMMTUgMy43NUwyNi4yNSAxMFYyMEwxNSAyNi4yNUwzLjc1IDIwVjEwWiIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iI0M3RDg5MCIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0zLjc1IDEwTDE1IDE2LjI1TTE1IDE2LjI1TDI2LjI1IDEwTTE1IDE2LjI1VjI2LjI1IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlPSIjQzdEODkwIi8+CjwvZz4KPC9zdmc+Cg==" alt="" width="30" height="30"><strong>MARBLE</strong><span>Blocks &amp; quarries</span></li>
+            <li class="pillar reveal" style="--d:.44s"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiB2aWV3Qm94PSIwIDAgMzAgMzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIj4KPHBhdGggZD0iTTIuNSAyNUw0Ljc1IDE5SDEyLjI1TDE0LjUgMjVIMi41WiIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iI0M3RDg5MCIvPgo8cGF0aCBkPSJNMTUuNSAyNUwxNy43NSAxOUgyNS4yNUwyNy41IDI1SDE1LjVaIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjQzdEODkwIi8+CjxwYXRoIGQ9Ik05IDE3TDExLjI1IDExSDE4Ljc1TDIxIDE3SDlaIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjQzdEODkwIi8+CjxwYXRoIGQ9Ik0xNSA0LjVWNy41TTEwLjUgNkwxMiA4TTE5LjUgNkwxOCA4IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2U9IiNDN0Q4OTAiLz4KPC9nPgo8L3N2Zz4K" alt="" width="30" height="30"><strong>GOLD BARS</strong><span>Doré &amp; bullion</span></li>
           </ul>
+          <p class="founder reveal" style="--d:.48s">Guided by our founder, <strong>Mr. Nabil Mubarak Mohammed Al Junaibi</strong>.</p>
           <a href="#contact" class="btn btn--outline reveal" style="--d:.5s">BOOK A LABORATORY TEST</a>
         </div>
+      </div>
+      <div class="container journey">
+        <div class="eyebrow reveal"><span class="eyebrow__bar"></span>OUR JOURNEY</div>
+        <ol class="journey__list reveal">
+          <li style="--i:0"><span class="journey__year">1996</span><p>Founded in northern Oman with a single crusher.</p></li>
+          <li style="--i:1"><span class="journey__year">1999</span><p>Marble project in Ibri — marble blocks and limestone chips.</p></li>
+          <li style="--i:2"><span class="journey__year">2013</span><p>Expanded our mining and trading activity into Africa.</p></li>
+          <li style="--i:3"><span class="journey__year">2014</span><p>Launched our natural diamond business.</p></li>
+        </ol>
       </div>
     </section>
     <section class="lab" id="laboratory">
@@ -611,7 +643,7 @@ body {margin: 0 !important; padding: 0 !important; }
       <div class="container">
         <ol class="steps">
           <li class="step reveal" style="--d:0s"><span class="step__num">01</span><strong>SUBMIT</strong><p>Bring a single stone or a full parcel to our lab.</p></li>
-          <li class="step reveal" style="--d:.1s"><span class="step__num">02</span><strong>SCREEN</strong><p>We identify natural, CVD-grown or treated diamonds.</p></li>
+          <li class="step reveal" style="--d:.1s"><span class="step__num">02</span><strong>SCREEN</strong><p>We verify every stone is a natural, earth-mined diamond.</p></li>
           <li class="step reveal" style="--d:.2s"><span class="step__num">03</span><strong>GRADE</strong><p>Each stone is graded on its quality parameters.</p></li>
           <li class="step reveal" style="--d:.3s"><span class="step__num">04</span><strong>REPORT</strong><p>Clear results for confident trading and investing.</p></li>
         </ol>
@@ -639,7 +671,7 @@ body {margin: 0 !important; padding: 0 !important; }
             <div class="card__media"><img src="https://soharon.co.uk/nabeel/wp-content/uploads/2026/12/nabeel-service-testing.webp" alt="Gemologist inspecting a diamond with a loupe in the laboratory" width="1120" height="1400" loading="lazy"></div>
             <div class="card__body">
               <h3><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJY29uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTE2IDEwQzE2IDEzLjMxMzcgMTMuMzEzNyAxNiAxMCAxNkM2LjY4NjI5IDE2IDQgMTMuMzEzNyA0IDEwQzQgNi42ODYyOSA2LjY4NjI5IDQgMTAgNEMxMy4zMTM3IDQgMTYgNi42ODYyOSAxNiAxMFoiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2U9IiNDMUFENjAiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMTQuNSAxNC41TDIxIDIxTTcuNSAxMEgxMi41TTEwIDcuNVYxMi41IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2U9IiNDMUFENjAiLz4KPC9nPgo8L3N2Zz4K" alt="" width="24" height="24">DIAMOND TESTING</h3>
-              <p>Analysis that confirms whether a diamond is natural or CVD-treated.</p>
+              <p>Analysis that confirms every diamond is natural and earth-mined.</p>
               <a href="#contact" class="card__link" data-service="Testing">ENQUIRE NOW <span>→</span></a>
             </div>
           </article>
@@ -719,7 +751,7 @@ body {margin: 0 !important; padding: 0 !important; }
       <div class="footer__line"></div>
       <div class="footer__bottom">
         <p>© 2026 Al Nabeel Group of Companies. All rights reserved.</p>
-        <p>We also buy and sell Doré &amp; bullion bars.</p>
+        <p>We also supply gold bars — Doré &amp; bullion.</p>
       </div>
     </div>
     <a href="#home" class="to-top" aria-label="Back to top">↑</a>
