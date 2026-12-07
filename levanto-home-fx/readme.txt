@@ -1,5 +1,5 @@
 === Levanto Home FX ===
-Version: 1.2.5
+Version: 1.3.0
 
 Motion layer for the Levanto Elementor home page (Elementor 4 / V4 atomic widgets).
 
@@ -22,6 +22,7 @@ Install: WP Admin > Plugins > Add New > Upload Plugin > levanto-home-fx.zip > Ac
 No settings. Deactivating it leaves the page static but intact.
 
 == Changelog ==
+1.3.0 - Contact Form 7 forms for Contact and Careers: created automatically on the next wp-admin visit, placed via [levanto_form contact|careers], styled to match the site.
 1.2.5 - New logo: sheen on the new footer wordmark artwork; header spacing tuned for the wider logo.
 1.2.4 - Header fits laptop widths: compact logo/links up to 1440px, menu button below 1200px.
 1.2.3 - Mobile header: no quote button, neutral burger button, solid menu panel.
