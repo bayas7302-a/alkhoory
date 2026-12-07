@@ -48,13 +48,26 @@ body = re.sub(r'\n\s*\n', '\n', body).strip()
 # ---- CSS: scope every rule under #nb ------------------------------------
 def scope_selector(sel):
     sel = sel.strip()
-    if not sel or sel.startswith(('html', 'body', ':root')):
+    if not sel or sel.startswith(('html', 'body', ':root', '#nb')):  # already scoped / global
         return sel
     for bc in BODY_CLASSES:
         if sel.startswith(bc):  # body state class → keep it on <body>
             head, _, rest = sel.partition(' ')
             return f'body{head} #nb {rest}' if rest else f'body{head} #nb'
     return f'#nb {sel}'
+
+
+def split_top(selector_list):
+    """Split a selector list on commas that are not inside (...)."""
+    parts, depth, cur = [], 0, ''
+    for ch in selector_list:
+        depth += ch == '('
+        depth -= ch == ')'
+        if ch == ',' and depth == 0:
+            parts.append(cur); cur = ''
+        else:
+            cur += ch
+    return parts + [cur]
 
 
 def scope_css(text):
@@ -71,7 +84,7 @@ def scope_css(text):
                 res.append(head + ' {')
             else:
                 stack.append('rule')
-                res.append(', '.join(scope_selector(s) for s in head.split(',')) + ' {')
+                res.append(', '.join(scope_selector(s) for s in split_top(head)) + ' {')
             buf = ''
         elif ch == '}':
             if stack and stack[-1] == 'rule':
@@ -89,9 +102,15 @@ wp_css = '''
 /* WordPress / Contact Form 7 integration */
 html { margin-top: 0 !important; }
 body { margin: 0 !important; padding: 0 !important; }
-#nb { font-family: var(--font); color: var(--c-cream); font-size: 16px; line-height: normal; letter-spacing: normal; text-align: left; }
-#nb h1, #nb h2, #nb h3, #nb h4 { font-family: var(--font); color: inherit; text-transform: none; margin: 0; }
-#nb a:hover, #nb a:focus { text-decoration: none; }
+#nb { font-family: var(--font); color: var(--c-cream); font-size: 16px; font-weight: 400; line-height: normal; letter-spacing: normal; text-align: left; }
+/* neutralise the theme's element defaults (Hello reset) — :where() keeps these weaker than the design's own class rules */
+#nb :where(h1, h2, h3, h4, h5, h6) { font-family: inherit; color: inherit; font-weight: 700; line-height: normal; margin: 0; }
+#nb :where(a, a:hover, a:active, a:focus, a:visited) { color: inherit; text-decoration: none; background-color: transparent; }
+#nb :where(figcaption) { color: inherit; font-size: inherit; font-style: normal; font-weight: inherit; line-height: inherit; }
+#nb :where(strong, b) { font-weight: 700; }
+#nb :where(label) { display: revert; line-height: inherit; vertical-align: baseline; }
+#nb :where(button, [type=button], [type=submit]) { border-radius: 0; white-space: normal; text-align: inherit; }
+#nb :where(button:hover, button:focus, [type=submit]:hover, [type=submit]:focus) { background-color: transparent; color: inherit; }
 .form__cf7 { display: flex; flex-direction: column; gap: 20px; }
 .form__cf7 > p, .form__cf7 .field p, .form__row > p { display: contents; }
 .form__cf7 br { display: none; }
@@ -99,7 +118,7 @@ body { margin: 0 !important; padding: 0 !important; }
 .field .wpcf7-not-valid { border-color: #d27b6a; }
 .wpcf7-not-valid-tip { display: block; margin-top: 6px; font-size: 12px; font-weight: 400; color: #d27b6a; }
 .field--select::after { bottom: auto; top: 46px; }
-.form__cf7 .btn { width: 100%; border: 0; border-radius: 0; cursor: pointer; font-family: var(--font); appearance: none; -webkit-appearance: none;
+.form__cf7 .btn { width: 100%; text-align: center; border: 0; border-radius: 0; cursor: pointer; font-family: var(--font); appearance: none; -webkit-appearance: none;
   transition: background-color .5s var(--ease), color .5s var(--ease); }
 .form__cf7 .btn--gold:hover { background: var(--c-cream); color: var(--c-ink); }
 .form__cf7 .wpcf7-spinner { position: absolute; margin: 0; right: 14px; bottom: 14px; background-color: var(--c-gold); }

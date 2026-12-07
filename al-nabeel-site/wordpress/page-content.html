@@ -482,9 +482,14 @@ body.is-ready #nb .hero__image {clip-path: inset(0 0 0 0 round 180px 180px 0 0);
 }
 html {margin-top: 0 !important; }
 body {margin: 0 !important; padding: 0 !important; }
-#nb #nb {font-family: var(--font); color: var(--c-cream); font-size: 16px; line-height: normal; letter-spacing: normal; text-align: left; }
-#nb #nb h1, #nb #nb h2, #nb #nb h3, #nb #nb h4 {font-family: var(--font); color: inherit; text-transform: none; margin: 0; }
-#nb #nb a:hover, #nb #nb a:focus {text-decoration: none; }
+#nb {font-family: var(--font); color: var(--c-cream); font-size: 16px; font-weight: 400; line-height: normal; letter-spacing: normal; text-align: left; }
+#nb :where(h1, h2, h3, h4, h5, h6) {font-family: inherit; color: inherit; font-weight: 700; line-height: normal; margin: 0; }
+#nb :where(a, a:hover, a:active, a:focus, a:visited) {color: inherit; text-decoration: none; background-color: transparent; }
+#nb :where(figcaption) {color: inherit; font-size: inherit; font-style: normal; font-weight: inherit; line-height: inherit; }
+#nb :where(strong, b) {font-weight: 700; }
+#nb :where(label) {display: revert; line-height: inherit; vertical-align: baseline; }
+#nb :where(button, [type=button], [type=submit]) {border-radius: 0; white-space: normal; text-align: inherit; }
+#nb :where(button:hover, button:focus, [type=submit]:hover, [type=submit]:focus) {background-color: transparent; color: inherit; }
 #nb .form__cf7 {display: flex; flex-direction: column; gap: 20px; }
 #nb .form__cf7 > p, #nb .form__cf7 .field p, #nb .form__row > p {display: contents; }
 #nb .form__cf7 br {display: none; }
@@ -492,7 +497,7 @@ body {margin: 0 !important; padding: 0 !important; }
 #nb .field .wpcf7-not-valid {border-color: #d27b6a; }
 #nb .wpcf7-not-valid-tip {display: block; margin-top: 6px; font-size: 12px; font-weight: 400; color: #d27b6a; }
 #nb .field--select::after {bottom: auto; top: 46px; }
-#nb .form__cf7 .btn {width: 100%; border: 0; border-radius: 0; cursor: pointer; font-family: var(--font); appearance: none; -webkit-appearance: none;
+#nb .form__cf7 .btn {width: 100%; text-align: center; border: 0; border-radius: 0; cursor: pointer; font-family: var(--font); appearance: none; -webkit-appearance: none;
   transition: background-color .5s var(--ease), color .5s var(--ease); }
 #nb .form__cf7 .btn--gold:hover {background: var(--c-cream); color: var(--c-ink); }
 #nb .form__cf7 .wpcf7-spinner {position: absolute; margin: 0; right: 14px; bottom: 14px; background-color: var(--c-gold); }
