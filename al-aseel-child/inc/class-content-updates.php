@@ -1,0 +1,171 @@
+<?php
+/**
+ * One-time updates to content the theme created (the global header/footer site parts).
+ *
+ * The footer is built with classic Elementor widgets, so changes to its service lists are made
+ * here, once, the first time an administrator opens wp-admin after the theme is updated.
+ *
+ * Update 1 (Dec 2026):
+ * - Bird Repellent Gel is no longer offered: its links are removed.
+ * - Services moved back to the old site's URLs: /anti-termite-control-dubai/ and
+ *   /pigeon-net-for-balcony-in-dubai-uae/ ("Pigeon Net for Balcony").
+ * - Sanitization & Disinfectant is added to the "Our services" list.
+ *
+ * @package AlAseel
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Versioned content updates.
+ */
+final class AA_Content_Updates {
+
+	const VERSION = 1;
+	const OPTION  = 'aa_content_updates';
+
+	/**
+	 * Instance.
+	 *
+	 * @var AA_Content_Updates|null
+	 */
+	private static $instance = null;
+
+	/**
+	 * Singleton.
+	 */
+	public static function instance() {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	/**
+	 * Hooks.
+	 */
+	private function __construct() {
+		add_action( 'admin_init', array( $this, 'maybe_run' ), 20 );
+	}
+
+	/**
+	 * Run pending updates once.
+	 */
+	public function maybe_run() {
+		if ( (int) get_option( self::OPTION, 0 ) >= self::VERSION || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$parts = get_posts(
+			array(
+				'post_type'        => 'aa_site_part',
+				'post_status'      => 'any',
+				'numberposts'      => 20,
+				'fields'           => 'ids',
+				'suppress_filters' => true,
+			)
+		);
+		foreach ( $parts as $part_id ) {
+			$this->update_part( (int) $part_id );
+		}
+		if ( function_exists( 'aa_elementor_ready' ) && aa_elementor_ready() && isset( \Elementor\Plugin::instance()->files_manager ) ) {
+			\Elementor\Plugin::instance()->files_manager->clear_cache();
+		}
+		update_option( self::OPTION, self::VERSION );
+	}
+
+	/**
+	 * Update the link lists inside one site part.
+	 *
+	 * @param int $post_id Site part ID.
+	 */
+	private function update_part( $post_id ) {
+		$raw  = get_post_meta( $post_id, '_elementor_data', true );
+		$data = is_array( $raw ) ? $raw : json_decode( (string) $raw, true );
+		if ( ! is_array( $data ) ) {
+			return;
+		}
+		$changed = false;
+		$data    = $this->walk( $data, $changed );
+		if ( $changed ) {
+			update_post_meta( $post_id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+			delete_post_meta( $post_id, '_elementor_css' );
+		}
+	}
+
+	/**
+	 * Walk the element tree and fix every icon list.
+	 *
+	 * @param array $elements Elements.
+	 * @param bool  $changed  Set to true when something changed.
+	 */
+	private function walk( array $elements, &$changed ) {
+		foreach ( $elements as &$element ) {
+			if ( isset( $element['widgetType'] ) && 'icon-list' === $element['widgetType'] && ! empty( $element['settings']['icon_list'] ) ) {
+				$before                                = wp_json_encode( $element['settings']['icon_list'] );
+				$element['settings']['icon_list'] = $this->fix_list( $element['settings']['icon_list'] );
+				if ( wp_json_encode( $element['settings']['icon_list'] ) !== $before ) {
+					$changed = true;
+				}
+			}
+			if ( ! empty( $element['elements'] ) && is_array( $element['elements'] ) ) {
+				$element['elements'] = $this->walk( $element['elements'], $changed );
+			}
+		}
+		unset( $element );
+		return $elements;
+	}
+
+	/**
+	 * Remove Gel, update URLs and labels, add Sanitization & Disinfectant to the services list.
+	 *
+	 * @param array $items Icon list items.
+	 */
+	private function fix_list( array $items ) {
+		$url = static function ( $item ) {
+			return isset( $item['link']['url'] ) ? (string) $item['link']['url'] : '';
+		};
+		$items = array_values(
+			array_filter(
+				$items,
+				static function ( $item ) use ( $url ) {
+					return false === strpos( $url( $item ), 'bird-repellent-gel' );
+				}
+			)
+		);
+		$labels = array(
+			'Bird Net Installation'  => __( 'Pigeon Net for Balcony', 'al-aseel' ),
+			'Anti-Termite Treatment' => __( 'Anti Termite', 'al-aseel' ),
+		);
+		$has_pest = false;
+		$has_term = false;
+		$has_san  = false;
+		foreach ( $items as &$item ) {
+			if ( isset( $item['link']['url'] ) ) {
+				$item['link']['url'] = str_replace(
+					array( '/anti-termite-treatment/', '/bird-net-installation/' ),
+					array( '/anti-termite-control-dubai/', '/pigeon-net-for-balcony-in-dubai-uae/' ),
+					$item['link']['url']
+				);
+			}
+			if ( isset( $item['text'], $labels[ $item['text'] ] ) ) {
+				$item['text'] = $labels[ $item['text'] ];
+			}
+			$u        = $url( $item );
+			$has_pest = $has_pest || ( isset( $item['text'] ) && 'General Pest Control' === $item['text'] );
+			$has_term = $has_term || false !== strpos( $u, '/anti-termite-control-dubai/' );
+			$has_san  = $has_san || false !== strpos( $u, '/sanitization-and-disinfectant/' );
+		}
+		unset( $item );
+
+		// The "Our services" list is the one with General Pest Control and Anti Termite in it.
+		if ( $has_pest && $has_term && ! $has_san && $items ) {
+			$new                = $items[ count( $items ) - 1 ];
+			$new['_id']         = substr( md5( 'aa-sanitization' ), 0, 7 );
+			$new['text']        = __( 'Sanitization & Disinfectant', 'al-aseel' );
+			$new['link']        = isset( $new['link'] ) && is_array( $new['link'] ) ? $new['link'] : array();
+			$new['link']['url'] = home_url( '/sanitization-and-disinfectant/' );
+			$items[]            = $new;
+		}
+		return $items;
+	}
+}

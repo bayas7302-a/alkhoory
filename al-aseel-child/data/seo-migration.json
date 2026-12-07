@@ -1,5 +1,5 @@
 {
-	"version": 1,
+	"version": 2,
 	"meta": {
 		"post:understanding-bird-control-in-dubai-in-2024-strategies-for-urban-coexistence": {
 			"title": "Understanding Bird Control in Dubai in 2024: Strategies for Urban Coexistence - Al Aseel Services UAE",
@@ -113,14 +113,6 @@
 			"title": "Al Aseel Pest Control blogs - Al Aseel Services",
 			"description": "We are experienced in getting rid of all kinds of pests, You can check out our blogs and services to get the best services."
 		},
-		"page:bird-net-installation": {
-			"title": "Bird Net For Balcony in Dubai | Balcony Net Fixing Near Me",
-			"description": "Al Aseel Services UAE offer you the best Pigeon Net for Balcony Dubai. Balcony Safety Nets & Bird Netting service around UAE. Get Balcony Safety Nets Services now."
-		},
-		"page:anti-termite-treatment": {
-			"title": "Anti-Termite Treatment Company In Dubai - Anti Termite Treatment Control dubai",
-			"description": "Alaseel Services UAE is your trusted Provider of Anti-Termite Treatment Solutions in Dubai. Specializing in Effective and Environmentally Friendly Termite Control Measures to Safeguard Your Space from Infestations. Protect your property with our expert termite treatment services."
-		},
 		"page:cockroach-control": {
 			"title": "Cockroach Pest Control in Dubai - Best Cockroach Pest Control Company in Dubai",
 			"description": "Alaseel Services UAE is a reputable provider of Cockroach Pest Control solutions in Dubai. We specialize in offering effective Cockroach Extermination Services. Say Goodbye to Cockroach Infestations"
@@ -137,10 +129,6 @@
 			"title": "Bird Spikes Installation in Dubai | Pigeon Spikes - Al Aseel Services UAE",
 			"description": "Professional bird spikes installation in Dubai for ledges, parapets, window sills and signboards. Stop pigeons landing safely and humanely. Free inspection."
 		},
-		"page:bird-repellent-gel": {
-			"title": "Bird Repellent Gel in Dubai | Pigeon Gel Treatment - Al Aseel Services UAE",
-			"description": "Bird repellent gel for ledges, beams and pipes in Dubai. A discreet, humane way to stop pigeons perching. Book a free inspection with Al Aseel Services."
-		},
 		"page:bird-wire-system": {
 			"title": "Bird Wire System in Dubai | Anti-Perching Wire - Al Aseel Services UAE",
 			"description": "Low-profile bird wire systems for railings, parapets and ledges in Dubai. Keeps pigeons off without blocking the view. Free inspection and quotation."
@@ -152,19 +140,28 @@
 		"page:privacy-policy-2": {
 			"title": "Privacy Policy - Al Aseel Services UAE",
 			"description": "How Al Aseel Services UAE collects, uses and protects the information you share with us through this website."
+		},
+		"page:anti-termite-control-dubai": {
+			"title": "Anti-Termite Treatment Company In Dubai - Anti Termite Treatment Control dubai",
+			"description": "Alaseel Services UAE is your trusted Provider of Anti-Termite Treatment Solutions in Dubai. Specializing in Effective and Environmentally Friendly Termite Control Measures to Safeguard Your Space from Infestations. Protect your property with our expert termite treatment services."
+		},
+		"page:pigeon-net-for-balcony-in-dubai-uae": {
+			"title": "Bird Net For Balcony in Dubai | Balcony Net Fixing Near Me",
+			"description": "Al Aseel Services UAE offer you the best Pigeon Net for Balcony Dubai. Balcony Safety Nets & Bird Netting service around UAE. Get Balcony Safety Nets Services now."
+		},
+		"page:sanitization-and-disinfectant": {
+			"title": "Trusted Fumigation Services Company in UAE | Alaseel Services - Pest Control Experts",
+			"description": "Alaseel Services offers expert fumigation services in UAE, ensuring effective pest control solutions for residential and commercial properties."
 		}
 	},
 	"redirects": {
-		"/anti-termite-control-dubai/": "/anti-termite-treatment/",
-		"/termites/": "/anti-termite-treatment/",
-		"/pigeon-net-for-balcony-in-dubai-uae/": "/bird-net-installation/",
+		"/termites/": "/anti-termite-control-dubai/",
 		"/cockroaches/": "/cockroach-control/",
 		"/mosquitoes-control-dubai/": "/mosquito-pest-control/",
 		"/rodents/": "/rodent-control/",
 		"/bed-bugs/": "/bed-bug-pest-control-dubai/",
 		"/ants/": "/ant-pest-control-dubai/",
 		"/building-cleaning/": "/why-building-cleaning-is-important-in-uae/",
-		"/sanitization-and-disinfectant/": "/pest-control/",
 		"/flies/": "/pest-control/",
 		"/other-pests/": "/pest-control/",
 		"/venomous-pests/": "/pest-control/",
@@ -209,6 +206,10 @@
 		"/wp-content/uploads/2022/10/Post-pandemic-pest-management_pest-control_Feb_E.png": "/wp-content/uploads/2026/12/Post-pandemic-pest-management_pest-control_Feb_E.png",
 		"/wp-content/uploads/2022/01/96a7079d-1e2a-4ef9-8be4-b5fd55cd06b6.jpg": "/wp-content/uploads/2026/12/96a7079d-1e2a-4ef9-8be4-b5fd55cd06b6.jpg",
 		"/wp-content/uploads/2022/10/pest-control-dubai-jpg.webp": "/wp-content/uploads/2026/12/pest-control-dubai-jpg.webp",
-		"/wp-content/uploads/2022/11/Cockroach-pest-Control.webp": "/wp-content/uploads/2026/12/Cockroach-pest-Control.webp"
+		"/wp-content/uploads/2022/11/Cockroach-pest-Control.webp": "/wp-content/uploads/2026/12/Cockroach-pest-Control.webp",
+		"/anti-termite-treatment/": "/anti-termite-control-dubai/",
+		"/bird-net-installation/": "/pigeon-net-for-balcony-in-dubai-uae/",
+		"/bird-repellent-gel/": "/birds/",
+		"/bird-repellent-gel-dubai/": "/birds/"
 	}
 }

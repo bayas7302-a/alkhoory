@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class AA_SEO {
 
-	const MIGRATION_VERSION = 1;
+	const MIGRATION_VERSION = 2;
 	const LIVE_HOST         = 'alaseelservicesuae.com';
 
 	/**

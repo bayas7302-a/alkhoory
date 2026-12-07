@@ -11,10 +11,10 @@ get_header();
 
 $aa_links = array(
 	__( 'Bird Control', 'al-aseel' )          => '/birds/',
-	__( 'Bird Net Installation', 'al-aseel' ) => '/bird-net-installation/',
+	__( 'Pigeon Net for Balcony', 'al-aseel' ) => '/pigeon-net-for-balcony-in-dubai-uae/',
 	__( 'Bird Spikes', 'al-aseel' )           => '/bird-spikes-installation/',
 	__( 'Pest Control', 'al-aseel' )          => '/pest-control/',
-	__( 'Anti-Termite', 'al-aseel' )          => '/anti-termite-treatment/',
+	__( 'Anti Termite', 'al-aseel' )          => '/anti-termite-control-dubai/',
 	__( 'Contact Us', 'al-aseel' )            => '/contact-us/',
 );
 ?>

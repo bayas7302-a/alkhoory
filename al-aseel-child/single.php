@@ -70,9 +70,8 @@ while ( have_posts() ) :
 					<ul class="aa-side-links">
 						<?php
 						$aa_services = array(
-							__( 'Bird Net Installation', 'al-aseel' )    => '/bird-net-installation/',
+							__( 'Pigeon Net for Balcony', 'al-aseel' )   => '/pigeon-net-for-balcony-in-dubai-uae/',
 							__( 'Bird Spikes Installation', 'al-aseel' ) => '/bird-spikes-installation/',
-							__( 'Bird Repellent Gel', 'al-aseel' )       => '/bird-repellent-gel/',
 							__( 'Bird Wire System', 'al-aseel' )         => '/bird-wire-system/',
 						);
 						foreach ( $aa_services as $aa_label => $aa_path ) {

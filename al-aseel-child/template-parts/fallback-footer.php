@@ -24,12 +24,12 @@ $aa_columns = array(
 		'title' => __( 'Our services', 'al-aseel' ),
 		'class' => 'aa-inline-mobile',
 		'links' => array(
-			__( 'Bird Net Installation', 'al-aseel' )    => '/bird-net-installation/',
-			__( 'Bird Spikes Installation', 'al-aseel' ) => '/bird-spikes-installation/',
-			__( 'Bird Repellent Gel', 'al-aseel' )       => '/bird-repellent-gel/',
-			__( 'Bird Wire System', 'al-aseel' )         => '/bird-wire-system/',
-			__( 'General Pest Control', 'al-aseel' )     => '/pest-control/',
-			__( 'Anti-Termite Treatment', 'al-aseel' )   => '/anti-termite-treatment/',
+			__( 'Pigeon Net for Balcony', 'al-aseel' )         => '/pigeon-net-for-balcony-in-dubai-uae/',
+			__( 'Bird Spikes Installation', 'al-aseel' )       => '/bird-spikes-installation/',
+			__( 'Bird Wire System', 'al-aseel' )               => '/bird-wire-system/',
+			__( 'General Pest Control', 'al-aseel' )           => '/pest-control/',
+			__( 'Anti Termite', 'al-aseel' )                   => '/anti-termite-control-dubai/',
+			__( 'Sanitization & Disinfectant', 'al-aseel' )    => '/sanitization-and-disinfectant/',
 		),
 	),
 	array(
@@ -41,7 +41,7 @@ $aa_columns = array(
 			__( 'Bed Bugs', 'al-aseel' )    => '/pest-control/#bed-bugs',
 			__( 'Mosquitoes', 'al-aseel' )  => '/pest-control/#mosquitoes',
 			__( 'Cockroaches', 'al-aseel' ) => '/cockroach-control/',
-			__( 'Termites', 'al-aseel' )    => '/anti-termite-treatment/',
+			__( 'Termites', 'al-aseel' )    => '/anti-termite-control-dubai/',
 		),
 	),
 );

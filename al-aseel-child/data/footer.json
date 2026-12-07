@@ -454,13 +454,13 @@
          "icon_list": [
           {
            "_id": "i001c00",
-           "text": "Bird Net Installation",
+           "text": "Pigeon Net for Balcony",
            "selected_icon": {
             "value": "",
             "library": ""
            },
            "link": {
-            "url": "{{HOME}}/bird-net-installation/",
+            "url": "{{HOME}}/pigeon-net-for-balcony-in-dubai-uae/",
             "is_external": "",
             "nofollow": "",
             "custom_attributes": ""
@@ -475,20 +475,6 @@
            },
            "link": {
             "url": "{{HOME}}/bird-spikes-installation/",
-            "is_external": "",
-            "nofollow": "",
-            "custom_attributes": ""
-           }
-          },
-          {
-           "_id": "i001e00",
-           "text": "Bird Repellent Gel",
-           "selected_icon": {
-            "value": "",
-            "library": ""
-           },
-           "link": {
-            "url": "{{HOME}}/bird-repellent-gel/",
             "is_external": "",
             "nofollow": "",
             "custom_attributes": ""
@@ -524,13 +510,27 @@
           },
           {
            "_id": "i002100",
-           "text": "Anti-Termite Treatment",
+           "text": "Anti Termite",
            "selected_icon": {
             "value": "",
             "library": ""
            },
            "link": {
-            "url": "{{HOME}}/anti-termite-treatment/",
+            "url": "{{HOME}}/anti-termite-control-dubai/",
+            "is_external": "",
+            "nofollow": "",
+            "custom_attributes": ""
+           }
+          },
+          {
+           "_id": "sanit01",
+           "text": "Sanitization & Disinfectant",
+           "selected_icon": {
+            "value": "",
+            "library": ""
+           },
+           "link": {
+            "url": "{{HOME}}/sanitization-and-disinfectant/",
             "is_external": "",
             "nofollow": "",
             "custom_attributes": ""
@@ -713,7 +713,7 @@
             "library": ""
            },
            "link": {
-            "url": "{{HOME}}/anti-termite-treatment/",
+            "url": "{{HOME}}/anti-termite-control-dubai/",
             "is_external": "",
             "nofollow": "",
             "custom_attributes": ""

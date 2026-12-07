@@ -64,7 +64,6 @@ final class AA_Inspection_Form {
 				'bird' => array(
 					__( 'Bird net installation', 'al-aseel' ),
 					__( 'Bird spikes installation', 'al-aseel' ),
-					__( 'Bird repellent gel', 'al-aseel' ),
 					__( 'Bird wire system', 'al-aseel' ),
 					__( 'Bird net cleaning / repair', 'al-aseel' ),
 				),
@@ -75,7 +74,7 @@ final class AA_Inspection_Form {
 					__( 'Ant control', 'al-aseel' ),
 					__( 'Rodent control', 'al-aseel' ),
 					__( 'Mosquito / fly control', 'al-aseel' ),
-					__( 'Disinfection', 'al-aseel' ),
+					__( 'Sanitization & disinfection', 'al-aseel' ),
 					__( 'Anti-termite treatment', 'al-aseel' ),
 				),
 			)
@@ -104,8 +103,8 @@ final class AA_Inspection_Form {
 		foreach ( get_post_ancestors( $post ) as $ancestor ) {
 			$slugs[] = get_post_field( 'post_name', $ancestor );
 		}
-		$pest = array( 'pest-control', 'cockroach-control', 'anti-termite-treatment' );
-		$bird = array( 'birds', 'bird-net-installation', 'bird-spikes-installation', 'bird-repellent-gel', 'bird-wire-system' );
+		$pest = array( 'pest-control', 'cockroach-control', 'anti-termite-control-dubai', 'sanitization-and-disinfectant' );
+		$bird = array( 'birds', 'pigeon-net-for-balcony-in-dubai-uae', 'bird-spikes-installation', 'bird-wire-system' );
 		if ( array_intersect( $slugs, $pest ) ) {
 			return 'pest';
 		}
@@ -123,11 +122,11 @@ final class AA_Inspection_Form {
 		$map  = array(
 			'pest-control'            => __( 'General pest control', 'al-aseel' ),
 			'cockroach-control'       => __( 'Cockroach control', 'al-aseel' ),
-			'anti-termite-treatment'  => __( 'Anti-termite treatment', 'al-aseel' ),
-			'bird-net-installation'   => __( 'Bird net installation', 'al-aseel' ),
-			'bird-spikes-installation' => __( 'Bird spikes installation', 'al-aseel' ),
-			'bird-repellent-gel'      => __( 'Bird repellent gel', 'al-aseel' ),
-			'bird-wire-system'        => __( 'Bird wire system', 'al-aseel' ),
+			'anti-termite-control-dubai'          => __( 'Anti-termite treatment', 'al-aseel' ),
+			'sanitization-and-disinfectant'       => __( 'Sanitization & disinfection', 'al-aseel' ),
+			'pigeon-net-for-balcony-in-dubai-uae' => __( 'Bird net installation', 'al-aseel' ),
+			'bird-spikes-installation'            => __( 'Bird spikes installation', 'al-aseel' ),
+			'bird-wire-system'                    => __( 'Bird wire system', 'al-aseel' ),
 		);
 		return ( $post instanceof WP_Post && isset( $map[ $post->post_name ] ) ) ? $map[ $post->post_name ] : '';
 	}
@@ -252,7 +251,7 @@ final class AA_Inspection_Form {
 								$aa_placeholder = __( 'Pest control / anti-termite…', 'al-aseel' );
 								$aa_options     = $aa_groups['pest'];
 							} elseif ( 'bird' === $aa_context ) {
-								$aa_placeholder = __( 'Bird netting / spikes / gel / wire…', 'al-aseel' );
+								$aa_placeholder = __( 'Bird netting / spikes / wire…', 'al-aseel' );
 								$aa_options     = $aa_groups['bird'];
 							} else {
 								$aa_placeholder = __( 'Bird control / pest control / anti-termite…', 'al-aseel' );
