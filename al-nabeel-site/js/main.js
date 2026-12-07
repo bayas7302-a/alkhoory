@@ -56,7 +56,7 @@
   document.fonts && document.fonts.ready.then(() => moveIndicator($('.nav__link.is-active')));
   moveIndicator($('.nav__link.is-active'));
 
-  const spySections = ['home', 'about', 'laboratory', 'services', 'gallery', 'contact'].map(id => document.getElementById(id));
+  const spySections = ['home', 'about', 'marble', 'services', 'gallery', 'contact'].map(id => document.getElementById(id));
   const spy = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
   }, { rootMargin: '-45% 0px -50% 0px' });
@@ -144,86 +144,6 @@
       if (!ticking) { ticking = true; requestAnimationFrame(() => { scrollFx(); ticking = false; }); }
     }, { passive: true });
     scrollFx();
-  }
-
-  /* ---------- Laboratory coverflow carousel ---------- */
-  const carousel = $('.carousel');
-  if (carousel) {
-    const stage = $('.carousel__stage', carousel);
-    const slides = $$('.slide', carousel);
-    const dotsWrap = $('.carousel__dots', carousel);
-    const n = slides.length;
-    let active = 2, timer = null;
-    // layout per offset from active (from the Figma frame)
-    const layout = {
-      0: { w: 340, h: 460, x: 0, o: 1, z: 5 },
-      1: { w: 240, h: 330, x: 314, o: 0.6, z: 4 },
-      2: { w: 200, h: 270, x: 558, o: 0.35, z: 3 },
-    };
-    const dots = slides.map((_, i) => {
-      const b = document.createElement('button');
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-label', `Show stone ${i + 1}`);
-      b.addEventListener('click', () => go(i));
-      dotsWrap.appendChild(b);
-      return b;
-    });
-    const setScale = () => {
-      const avail = stage.clientWidth || innerWidth;
-      // narrow screens: keep the featured stone large and let the outer stones bleed off-screen
-      const virtualWidth = avail < 760 ? 620 : 1316;
-      carousel.style.setProperty('--scale', Math.min(1, avail / virtualWidth).toFixed(3));
-    };
-    const render = () => {
-      slides.forEach((s, i) => {
-        let off = ((i - active) % n + n) % n;
-        if (off > n / 2) off -= n;
-        const L = layout[Math.abs(off)] || { w: 160, h: 220, x: 700, o: 0, z: 1 };
-        s.style.setProperty('--w', `${L.w}px`);
-        s.style.setProperty('--h', `${L.h}px`);
-        s.style.setProperty('--x', `${Math.sign(off) * L.x}px`);
-        s.style.setProperty('--o', L.o);
-        s.style.setProperty('--z', L.z);
-        s.classList.toggle('is-active', off === 0);
-        s.setAttribute('aria-hidden', off !== 0);
-        s.dataset.off = off;
-      });
-      dots.forEach((d, i) => d.setAttribute('aria-selected', i === active));
-    };
-    const go = (i) => { active = (i + n) % n; render(); restart(); };
-    const next = () => go(active + 1);
-    const prev = () => go(active - 1);
-    const restart = () => {
-      clearInterval(timer);
-      if (!reduceMotion) timer = setInterval(() => { active = (active + 1) % n; render(); }, 6000);
-    };
-
-    $('.carousel__btn--next', carousel).addEventListener('click', next);
-    $('.carousel__btn--prev', carousel).addEventListener('click', prev);
-    slides.forEach((s, i) => s.addEventListener('click', () => { if (+s.dataset.off !== 0 && !dragMoved) go(i); }));
-    stage.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
-    });
-    carousel.addEventListener('mouseenter', () => clearInterval(timer));
-    carousel.addEventListener('mouseleave', restart);
-
-    // drag / swipe
-    let startX = null, dragMoved = false;
-    stage.addEventListener('pointerdown', (e) => { startX = e.clientX; dragMoved = false; stage.classList.add('is-dragging'); });
-    addEventListener('pointerup', (e) => {
-      if (startX === null) return;
-      const dx = e.clientX - startX;
-      stage.classList.remove('is-dragging');
-      if (Math.abs(dx) > 40) { dragMoved = true; dx < 0 ? next() : prev(); setTimeout(() => (dragMoved = false), 50); }
-      startX = null;
-    });
-
-    // pause when off-screen
-    new IntersectionObserver(([e]) => { e.isIntersecting ? restart() : clearInterval(timer); }).observe(carousel);
-    addEventListener('resize', setScale);
-    setScale();
-    render();
   }
 
   /* ---------- Gallery lightbox ---------- */

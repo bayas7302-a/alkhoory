@@ -23,14 +23,18 @@
   <!-- Header -->
   <header class="header" id="top">
     <div class="header__inner container">
-      <a href="#home" class="header__logo" aria-label="Al Nabeel Group — home">
-        <img class="header__mark" src="assets/logo-mark.svg" alt="" width="72" height="49"><img class="header__word" src="assets/logo-text.svg" alt="Al Nabeel Group — Natural Diamonds" width="94" height="16">
-      </a>
+      <div class="header__brand">
+        <a href="#home" class="header__logo" aria-label="Al Nabeel Group — home">
+          <img class="header__mark" src="assets/logo-mark.svg" alt="" width="72" height="49"><img class="header__word" src="assets/logo-text.svg" alt="Al Nabeel Group — Natural Diamonds" width="94" height="16">
+        </a>
+        <span class="header__sep" aria-hidden="true"></span>
+        <a href="https://i-diamonds.com" class="header__sub" target="_blank" rel="noopener" aria-label="i-diamonds — visit i-diamonds.com"><img src="assets/i-diamonds.png" alt="i-diamonds" width="760" height="114"></a>
+      </div>
       <nav class="nav" aria-label="Main">
         <ul class="nav__list">
           <li><a href="#home" class="nav__link is-active">HOME</a></li>
           <li><a href="#about" class="nav__link">ABOUT</a></li>
-          <li><a href="#laboratory" class="nav__link">LABORATORY</a></li>
+          <li><a href="#marble" class="nav__link">MARBLE</a></li>
           <li><a href="#services" class="nav__link">SERVICES</a></li>
           <li><a href="#gallery" class="nav__link">GALLERY</a></li>
           <li><a href="#contact" class="nav__link">CONTACT</a></li>
@@ -47,7 +51,7 @@
     <ul>
       <li><a href="#home">HOME</a></li>
       <li><a href="#about">ABOUT</a></li>
-      <li><a href="#laboratory">LABORATORY</a></li>
+      <li><a href="#marble">MARBLE</a></li>
       <li><a href="#services">SERVICES</a></li>
       <li><a href="#gallery">GALLERY</a></li>
       <li><a href="#contact">CONTACT</a></li>
@@ -151,38 +155,27 @@
       </div>
     </section>
 
-    <!-- LABORATORY -->
-    <section class="lab" id="laboratory">
+    <!-- MARBLE -->
+    <section class="marble" id="marble">
       <div class="container">
-        <div class="section-head section-head--center reveal">
-          <div class="eyebrow"><span class="eyebrow__bar"></span>DIAMOND TESTING SERVICES</div>
-          <h2 class="h-lg">EVERY STONE, ANALYSED.</h2>
-          <p class="body body--center">Our well-equipped lab is run by well-qualified gemologists with vast industry experience in diamond testing.</p>
+        <div class="section-head section-head--split">
+          <div class="reveal">
+            <div class="eyebrow"><span class="eyebrow__bar"></span>MARBLE &amp; LIMESTONE</div>
+            <h2 class="h-lg">QUARRIED BY US.<br><span class="gold">BLOCK BY BLOCK.</span></h2>
+          </div>
+          <p class="body marble__intro reveal" style="--d:.1s">Our marble journey began in 1999 with a project in Ibri, Oman. Today we work our own quarries in Oman and Africa, producing marble blocks and limestone chips to international quality standards.</p>
         </div>
-      </div>
-
-      <div class="carousel reveal" aria-roledescription="carousel" aria-label="Stones from our laboratory">
-        <div class="carousel__stage" tabindex="0">
-          <figure class="slide"><img src="assets/img/lab-1.webp" alt="Grey natural rough diamond on textured stone" width="699" height="937" loading="lazy"><figcaption><strong>NATURAL ROUGH</strong><span>Origin: natural · Lab verified</span></figcaption></figure>
-          <figure class="slide"><img src="assets/img/yellow-rough.webp" alt="Pale yellow natural rough diamond" width="1247" height="937" loading="lazy"><figcaption><strong>NATURAL ROUGH</strong><span>Origin: natural · Lab verified</span></figcaption></figure>
-          <figure class="slide"><img src="assets/img/fancy-rough.webp" alt="Amber fancy natural rough diamond" width="1247" height="937" loading="lazy"><figcaption><strong>NATURAL ROUGH</strong><span>Origin: natural · Lab verified</span></figcaption></figure>
-          <figure class="slide"><img src="assets/img/lab-4.webp" alt="Smoky natural rough diamond casting a shadow" width="699" height="937" loading="lazy"><figcaption><strong>NATURAL ROUGH</strong><span>Origin: natural · Lab verified</span></figcaption></figure>
-          <figure class="slide"><img src="assets/img/mixed-rough.webp" alt="Dark mixed natural rough diamond" width="1247" height="937" loading="lazy"><figcaption><strong>NATURAL ROUGH</strong><span>Origin: natural · Lab verified</span></figcaption></figure>
+        <div class="marble__media">
+          <figure class="marble__img img-reveal"><img src="assets/img/marble-quarry.webp" alt="Rows of cut marble blocks on a mountainside quarry" width="1024" height="610" loading="lazy"><figcaption><strong>THE QUARRY</strong><span>Blocks cut on site</span></figcaption></figure>
+          <figure class="marble__img marble__img--offset img-reveal" style="--d:.15s"><img src="assets/img/marble-blocks.webp" alt="Large white marble blocks in a quarry yard" width="1032" height="581" loading="lazy"><figcaption><strong>THE BLOCK YARD</strong><span>Inspected and ready to ship</span></figcaption></figure>
         </div>
-        <div class="carousel__controls">
-          <button class="carousel__btn carousel__btn--prev" aria-label="Previous stone"><img src="assets/icons/arrow-left.svg" alt="" width="20" height="20"></button>
-          <div class="carousel__dots" role="tablist"></div>
-          <button class="carousel__btn carousel__btn--next" aria-label="Next stone"><img src="assets/icons/arrow-right.svg" alt="" width="20" height="20"></button>
-        </div>
-      </div>
-
-      <div class="container">
-        <ol class="steps">
-          <li class="step reveal" style="--d:0s"><span class="step__num">01</span><strong>SUBMIT</strong><p>Bring a single stone or a full parcel to our lab.</p></li>
-          <li class="step reveal" style="--d:.1s"><span class="step__num">02</span><strong>SCREEN</strong><p>We verify every stone is a natural, earth-mined diamond.</p></li>
-          <li class="step reveal" style="--d:.2s"><span class="step__num">03</span><strong>GRADE</strong><p>Each stone is graded on its quality parameters.</p></li>
-          <li class="step reveal" style="--d:.3s"><span class="step__num">04</span><strong>REPORT</strong><p>Clear results for confident trading and investing.</p></li>
+        <ol class="steps marble__services">
+          <li class="step reveal" style="--d:0s"><span class="step__num">01</span><strong>MARBLE BLOCKS</strong><p>Supply of quality marble blocks and limestone chips.</p></li>
+          <li class="step reveal" style="--d:.1s"><span class="step__num">02</span><strong>QUARRY INSPECTIONS</strong><p>On-site inspection of quarries and their output.</p></li>
+          <li class="step reveal" style="--d:.2s"><span class="step__num">03</span><strong>QUANTITY ASSESSMENTS</strong><p>Accurate assessment of block volumes and reserves.</p></li>
+          <li class="step reveal" style="--d:.3s"><span class="step__num">04</span><strong>MATERIAL ANALYSIS</strong><p>Chemical and physical analysis of marble.</p></li>
         </ol>
+        <div class="marble__cta reveal"><a href="#contact" class="btn btn--outline" data-service="Marble">ENQUIRE ABOUT MARBLE</a></div>
       </div>
     </section>
 
@@ -280,12 +273,14 @@
             <label class="field"><span>PHONE / WHATSAPP</span><input type="tel" name="phone" autocomplete="tel" required pattern="[0-9+()\-\s]{7,}"></label>
           </div>
           <label class="field"><span>EMAIL</span><input type="email" name="email" autocomplete="email" required></label>
-          <label class="field field--select"><span>SERVICE — TRADING / TESTING / GRADING</span>
+          <label class="field field--select"><span>SERVICE</span>
             <select name="service" required>
               <option value="" selected disabled hidden></option>
               <option>Trading</option>
               <option>Testing</option>
               <option>Grading</option>
+              <option>Marble</option>
+              <option>Gold bars</option>
             </select>
           </label>
           <label class="field"><span>MESSAGE</span><textarea name="message" rows="4"></textarea></label>
@@ -305,7 +300,7 @@
       <div class="footer__top">
         <a href="#home" class="footer__logo"><img src="assets/logo.svg" alt="Al Nabeel Group — Natural Diamonds" width="139" height="110" loading="lazy"></a>
         <nav class="footer__nav" aria-label="Footer">
-          <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#laboratory">LABORATORY</a><a href="#services">SERVICES</a><a href="#gallery">GALLERY</a><a href="#contact">CONTACT</a>
+          <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#marble">MARBLE</a><a href="#services">SERVICES</a><a href="#gallery">GALLERY</a><a href="#contact">CONTACT</a>
         </nav>
       </div>
       <div class="footer__line"></div>
