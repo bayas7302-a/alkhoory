@@ -1,13 +1,13 @@
 <!-- wp:html -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style id="nb-styles">
-:root {--c-ink: #06110a;          
-  --c-forest: #0c2214;       
-  --c-forest-2: #10301a;     
-  --c-footer: #040b06;
+:root {--c-ink: #0a1a10;          
+  --c-forest: #11291a;       
+  --c-forest-2: #183f26;     
+  --c-footer: #07140c;
   --c-gold: #c1ad60;
   --c-cream: #f1ede3;
-  --c-sage: #a7b3a2;
+  --c-sage: #b6c1b1;
   --c-lime: #c7d890;
   --c-line: rgba(241, 237, 227, .12);
   --c-gold-line: rgba(193, 173, 96, .35);
@@ -36,6 +36,23 @@ body.menu-open, body.lightbox-open {overflow: hidden; }
 #nb :focus-visible {outline: 1px solid var(--c-gold); outline-offset: 4px; }
 #nb .container {width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
 #nb .gold {color: var(--c-gold); }
+#nb .theme-light {--c-ink: #f5f1e8;            
+  --c-forest: #ffffff;         
+  --c-cream: #14301e;          
+  --c-sage: #5b6a5e;           
+  --c-gold: #a28737;           
+  --c-lime: #6f7d35;
+  --c-line: rgba(20, 48, 30, .14);
+  --c-gold-line: rgba(162, 135, 55, .45);
+  --curtain: #f5f1e8;
+  color: var(--c-cream); }
+#nb .theme-light .btn--outline {border-color: rgba(20, 48, 30, .35); }
+#nb .theme-light .stone__ring {border-color: rgba(162, 135, 55, .55); }
+#nb .theme-light .stone a:hover .stone__ring {box-shadow: 0 18px 50px -18px rgba(20, 48, 30, .45); }
+#nb .theme-light .field input, #nb .theme-light .field select, #nb .theme-light .field textarea {border-color: rgba(20, 48, 30, .2); }
+#nb .theme-light .form {box-shadow: 0 40px 80px -50px rgba(20, 48, 30, .35); }
+#nb .theme-light .tile {box-shadow: 0 30px 60px -40px rgba(20, 48, 30, .5); }
+#nb .theme-light .tile__cap, #nb .theme-light .marble__img figcaption {--c-cream: #f1ede3; --c-lime: #c7d890; color: #f1ede3; }
 #nb .eyebrow {display: inline-flex; align-items: center; gap: 14px;
   font-size: 12px; font-weight: 500; letter-spacing: .22em; color: var(--c-gold); }
 #nb .eyebrow__bar {width: 32px; height: 3px; border-radius: 2px; background: var(--c-gold);
@@ -75,7 +92,7 @@ body.menu-open, body.lightbox-open {overflow: hidden; }
 #nb .header__mark {width: 72px; height: 49px; transform: translate(8.5px, 0); }
 #nb .header__word {width: 94px; height: 16px; transform: translate(0, 58.5px); }
 #nb .header__line {max-width: var(--container); margin: 0 auto; height: 1px; background: var(--c-line); transform-origin: left; transition: opacity .5s; }
-#nb .header.is-scrolled {background: rgba(6, 17, 10, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+#nb .header.is-scrolled {background: rgba(14, 36, 22, .96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 #nb .header.is-scrolled .header__inner {height: 80px; }
 #nb .header.is-scrolled .header__logo {width: 144px; height: 30px; }
 #nb .header.is-scrolled .header__mark {transform: translate(0, 0) scale(.6); }
@@ -137,7 +154,7 @@ body.is-ready #nb .hero__outline {opacity: 1; translate: 0 0; }
   clip-path: inset(100% 0 0 0 round 260px 260px 0 0); transition: clip-path 1.6s var(--ease-in-out) .3s;
   background: var(--c-forest); }
 body.is-ready #nb .hero__image {clip-path: inset(0 0 0 0 round 260px 260px 0 0); }
-#nb .hero__image img {width: 100%; height: 100%; object-fit: cover; object-position: 86% 50%; transform: scale(1.12); transition: transform 2.4s var(--ease) .3s; }
+#nb .hero__image img {width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.12); transition: transform 2.4s var(--ease) .3s; }
 body.is-ready #nb .hero__image img {transform: scale(1); animation: kenburns 24s ease-in-out 3s infinite alternate; }
 @keyframes kenburns {from {transform: scale(1); }
 to {transform: scale(1.04); }
@@ -569,7 +586,7 @@ body {margin: 0 !important; padding: 0 !important; }
         <div class="hero__visual">
           <div class="hero__outline"></div>
           <div class="hero__image">
-            <img src="https://soharon.co.uk/nabeel/wp-content/uploads/2026/12/nabeel-hero-diamond.webp" alt="A brilliant-cut natural diamond resting on dark rock, scattering spectral light" width="1400" height="788">
+            <img src="https://soharon.co.uk/nabeel/wp-content/uploads/2026/12/nabeel-hero-rough.webp" alt="A miner's hand lifting a natural rough diamond from dark rock" width="1040" height="1400">
           </div>
           <div class="float-card">
             <img src="https://soharon.co.uk/nabeel/wp-content/uploads/2026/12/nabeel-fancy-rough.webp" alt="Natural fancy rough diamond" width="64" height="64">
@@ -583,7 +600,7 @@ body {margin: 0 !important; padding: 0 !important; }
       </div>
       <a href="#explore" class="scroll-cue" aria-label="Scroll to discover"><span>SCROLL TO DISCOVER</span><i></i></a>
     </section>
-    <section class="explore" id="explore">
+    <section class="explore theme-light" id="explore">
       <div class="container">
         <div class="section-head section-head--center reveal">
           <div class="eyebrow"><span class="eyebrow__bar"></span>EXPLORE BY STONE</div>
@@ -634,7 +651,7 @@ body {margin: 0 !important; padding: 0 !important; }
         </ol>
       </div>
     </section>
-    <section class="marble" id="marble">
+    <section class="marble theme-light" id="marble">
       <div class="container">
         <div class="section-head section-head--split">
           <div class="reveal">
@@ -693,7 +710,7 @@ body {margin: 0 !important; padding: 0 !important; }
         </div>
       </div>
     </section>
-    <section class="gallery" id="gallery">
+    <section class="gallery theme-light" id="gallery">
       <div class="container">
         <div class="section-head section-head--split">
           <div class="reveal">
@@ -723,7 +740,7 @@ body {margin: 0 !important; padding: 0 !important; }
         </blockquote>
       </div>
     </section>
-    <section class="contact" id="contact">
+    <section class="contact theme-light" id="contact">
       <div class="container contact__inner">
         <div class="contact__copy">
           <div class="eyebrow reveal"><span class="eyebrow__bar"></span>GET IN TOUCH</div>

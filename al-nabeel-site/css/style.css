@@ -3,13 +3,13 @@
    Design tokens from Figma "Al Nabeel Group — Home v5"
    ========================================================== */
 :root {
-  --c-ink: #06110a;          /* darkest bg */
-  --c-forest: #0c2214;       /* alt section bg */
-  --c-forest-2: #10301a;     /* hero gradient start */
-  --c-footer: #040b06;
+  --c-ink: #0a1a10;          /* darkest bg */
+  --c-forest: #11291a;       /* alt section bg */
+  --c-forest-2: #183f26;     /* hero gradient start */
+  --c-footer: #07140c;
   --c-gold: #c1ad60;
   --c-cream: #f1ede3;
-  --c-sage: #a7b3a2;
+  --c-sage: #b6c1b1;
   --c-lime: #c7d890;
   --c-line: rgba(241, 237, 227, .12);
   --c-gold-line: rgba(193, 173, 96, .35);
@@ -43,6 +43,28 @@ ul, ol { list-style: none; }
 
 .container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
 .gold { color: var(--c-gold); }
+
+/* ---------- Light sections (ivory) — components re-tint through the variables ---------- */
+.theme-light {
+  --c-ink: #f5f1e8;            /* section / input background */
+  --c-forest: #ffffff;         /* cards, form */
+  --c-cream: #14301e;          /* text */
+  --c-sage: #5b6a5e;           /* body text */
+  --c-gold: #a28737;           /* deeper gold for contrast on ivory */
+  --c-lime: #6f7d35;
+  --c-line: rgba(20, 48, 30, .14);
+  --c-gold-line: rgba(162, 135, 55, .45);
+  --curtain: #f5f1e8;
+  color: var(--c-cream);
+}
+.theme-light .btn--outline { border-color: rgba(20, 48, 30, .35); }
+.theme-light .stone__ring { border-color: rgba(162, 135, 55, .55); }
+.theme-light .stone a:hover .stone__ring { box-shadow: 0 18px 50px -18px rgba(20, 48, 30, .45); }
+.theme-light .field input, .theme-light .field select, .theme-light .field textarea { border-color: rgba(20, 48, 30, .2); }
+.theme-light .form { box-shadow: 0 40px 80px -50px rgba(20, 48, 30, .35); }
+.theme-light .tile { box-shadow: 0 30px 60px -40px rgba(20, 48, 30, .5); }
+/* captions sit on photos, so they keep the light-on-dark colours */
+.theme-light .tile__cap, .theme-light .marble__img figcaption { --c-cream: #f1ede3; --c-lime: #c7d890; color: #f1ede3; }
 
 /* ---------- Typography ---------- */
 .eyebrow {
@@ -101,7 +123,7 @@ ul, ol { list-style: none; }
 .header__mark { width: 72px; height: 49px; transform: translate(8.5px, 0); }
 .header__word { width: 94px; height: 16px; transform: translate(0, 58.5px); }
 .header__line { max-width: var(--container); margin: 0 auto; height: 1px; background: var(--c-line); transform-origin: left; transition: opacity .5s; }
-.header.is-scrolled { background: rgba(6, 17, 10, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.header.is-scrolled { background: rgba(14, 36, 22, .96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .header.is-scrolled .header__inner { height: 80px; }
 .header.is-scrolled .header__logo { width: 144px; height: 30px; }
 .header.is-scrolled .header__mark { transform: translate(0, 0) scale(.6); }
@@ -181,7 +203,7 @@ ul, ol { list-style: none; }
   background: var(--c-forest);
 }
 .is-ready .hero__image { clip-path: inset(0 0 0 0 round 260px 260px 0 0); }
-.hero__image img { width: 100%; height: 100%; object-fit: cover; object-position: 86% 50%; transform: scale(1.12); transition: transform 2.4s var(--ease) .3s; }
+.hero__image img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.12); transition: transform 2.4s var(--ease) .3s; }
 .is-ready .hero__image img { transform: scale(1); animation: kenburns 24s ease-in-out 3s infinite alternate; }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.04); } }
 
