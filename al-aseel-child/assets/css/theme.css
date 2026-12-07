@@ -1327,3 +1327,22 @@ html body .aa-lightbox__count {
 	font-weight: 600;
 	letter-spacing: 0.04em;
 }
+
+/* Header fit: logo, 8 menu items, phone and button on one line (Elementor's widget settings set the menu gap, so these need !important). */
+html body .aa-header-main .aa-header-logo { flex-shrink: 0 !important; }
+html body .aa-header-main .elementor-widget-button .elementor-button { white-space: nowrap !important; }
+html body .aa-header-main .aa-menu { flex-wrap: nowrap; gap: 26px !important; }
+html body .aa-header-main .aa-menu > li > a { white-space: nowrap; }
+html body .aa-header-main .aa-header-phone { flex-shrink: 0 !important; }
+@media (max-width: 1439px) {
+	html body .aa-header-main .aa-menu { gap: 24px !important; }
+}
+@media (max-width: 1279px) {
+	html body .aa-header-main .aa-header-phone { display: none !important; }
+	html body .aa-header-main .aa-menu { gap: 22px !important; }
+}
+@media (max-width: 1140px) and (min-width: 1025px) {
+	html body .aa-header-main .aa-menu { gap: 16px !important; }
+	html body .aa-header-main .aa-menu > li > a { font-size: 15px; }
+	html body .aa-header-main .elementor-widget-button .elementor-button { padding-left: 20px !important; padding-right: 20px !important; }
+}
