@@ -78,6 +78,14 @@ final class AA_SEO {
 			add_action( 'save_post', array( $this, 'save_meta_box' ), 10, 2 );
 		}
 
+		// Staging / any non-live domain: keep the whole site out of search engines.
+		add_filter( 'wp_robots', array( $this, 'staging_robots' ), 999 );
+		add_filter( 'rank_math/frontend/robots', array( $this, 'staging_rank_math_robots' ), 999 );
+		add_action( 'send_headers', array( $this, 'staging_header' ) );
+
+		// FAQPage schema from the FAQ cards on a page (printed whether or not an SEO plugin is active).
+		add_action( 'wp_head', array( $this, 'print_faq_schema' ), 30 );
+
 		// Head output: only while no SEO plugin is actually printing its own tags (checked per request).
 		add_filter( 'pre_get_document_title', array( $this, 'document_title' ), 20 );
 		add_filter( 'document_title_separator', array( $this, 'separator' ) );
@@ -91,6 +99,166 @@ final class AA_SEO {
 				remove_action( 'wp_head', 'hello_elementor_add_description_meta_tag' );
 			}
 		);
+	}
+
+	/* ---------------------------------------------------------------------
+	 * Staging: never indexed
+	 * ------------------------------------------------------------------- */
+
+	/**
+	 * Is this the live site? Any other host (the staging copy) is kept out of search engines.
+	 */
+	public static function is_live() {
+		$host = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+		return (bool) apply_filters( 'aa_is_live_site', in_array( $host, array( self::LIVE_HOST, 'www.' . self::LIVE_HOST ), true ) );
+	}
+
+	/**
+	 * Core robots meta on staging.
+	 *
+	 * @param array $robots Robots.
+	 */
+	public function staging_robots( $robots ) {
+		if ( self::is_live() ) {
+			return $robots;
+		}
+		unset( $robots['index'], $robots['max-snippet'], $robots['max-video-preview'], $robots['max-image-preview'] );
+		$robots['noindex']  = true;
+		$robots['nofollow'] = true;
+		return $robots;
+	}
+
+	/**
+	 * Rank Math robots meta on staging.
+	 *
+	 * @param array $robots Robots.
+	 */
+	public function staging_rank_math_robots( $robots ) {
+		if ( self::is_live() ) {
+			return $robots;
+		}
+		return array(
+			'index'  => 'noindex',
+			'follow' => 'nofollow',
+		);
+	}
+
+	/**
+	 * X-Robots-Tag header on staging (also covers images, PDFs and sitemaps).
+	 */
+	public function staging_header() {
+		if ( ! self::is_live() && ! headers_sent() ) {
+			header( 'X-Robots-Tag: noindex, nofollow', true );
+		}
+	}
+
+	/* ---------------------------------------------------------------------
+	 * FAQ schema
+	 * ------------------------------------------------------------------- */
+
+	/**
+	 * Plain text from an Elementor setting value (plain string or a typed prop such as
+	 * {"$$type":"string","value":"..."} / {"$$type":"html-v3","value":{"content":...}}).
+	 *
+	 * @param mixed $value Setting value.
+	 */
+	private static function setting_text( $value ) {
+		if ( is_string( $value ) ) {
+			return $value;
+		}
+		if ( ! is_array( $value ) ) {
+			return '';
+		}
+		$out = array();
+		foreach ( $value as $key => $item ) {
+			if ( '$$type' === $key ) {
+				continue;
+			}
+			$text = self::setting_text( $item );
+			if ( '' !== $text ) {
+				$out[] = $text;
+			}
+		}
+		return implode( ' ', $out );
+	}
+
+	/**
+	 * Question/answer pairs from FAQ cards named "FAQ n question" / "FAQ n answer" in the editor.
+	 *
+	 * @param int $post_id Post ID.
+	 */
+	public static function faq_pairs( $post_id ) {
+		if ( ! function_exists( 'aa_elementor_ready' ) || ! aa_elementor_ready() ) {
+			return array();
+		}
+		$document = \Elementor\Plugin::instance()->documents->get( $post_id );
+		if ( ! $document || ! $document->is_built_with_elementor() ) {
+			return array();
+		}
+		$found = array();
+		$walk  = static function ( $elements ) use ( &$walk, &$found ) {
+			foreach ( (array) $elements as $element ) {
+				$name = '';
+				foreach ( array( 'editor_settings', 'editorSettings' ) as $bag ) {
+					foreach ( array( 'title', 'name' ) as $key ) {
+						if ( '' === $name && ! empty( $element[ $bag ][ $key ] ) && is_string( $element[ $bag ][ $key ] ) ) {
+							$name = $element[ $bag ][ $key ];
+						}
+					}
+				}
+				if ( $name && preg_match( '/^FAQ (\d+) (question|answer)$/i', trim( $name ), $m ) ) {
+					$settings = isset( $element['settings'] ) ? (array) $element['settings'] : array();
+					$raw      = isset( $settings['title'] ) ? $settings['title'] : ( isset( $settings['paragraph'] ) ? $settings['paragraph'] : '' );
+					$text     = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( html_entity_decode( self::setting_text( $raw ), ENT_QUOTES, 'UTF-8' ) ) ) );
+					if ( '' !== $text ) {
+						$found[ (int) $m[1] ][ strtolower( $m[2] ) ] = $text;
+					}
+				}
+				if ( ! empty( $element['elements'] ) ) {
+					$walk( $element['elements'] );
+				}
+			}
+		};
+		$walk( $document->get_elements_data() );
+		ksort( $found );
+		$pairs = array();
+		foreach ( $found as $pair ) {
+			if ( ! empty( $pair['question'] ) && ! empty( $pair['answer'] ) ) {
+				$pairs[] = $pair;
+			}
+		}
+		return $pairs;
+	}
+
+	/**
+	 * Print FAQPage JSON-LD.
+	 */
+	public function print_faq_schema() {
+		if ( ! is_singular() ) {
+			return;
+		}
+		$pairs = self::faq_pairs( get_queried_object_id() );
+		if ( count( $pairs ) < 2 ) {
+			return;
+		}
+		$items = array();
+		foreach ( $pairs as $pair ) {
+			$items[] = array(
+				'@type'          => 'Question',
+				'name'           => $pair['question'],
+				'acceptedAnswer' => array(
+					'@type' => 'Answer',
+					'text'  => $pair['answer'],
+				),
+			);
+		}
+		$schema = array(
+			'@context'   => 'https://schema.org',
+			'@type'      => 'FAQPage',
+			'@id'        => get_permalink() . '#faq',
+			'mainEntity' => $items,
+		);
+		echo '<script type="application/ld+json" id="aa-faq-schema">' . str_replace( '</', '<\/', wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ) . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
 	/**
