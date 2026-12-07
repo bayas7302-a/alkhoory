@@ -55,22 +55,81 @@ final class AA_Inspection_Form {
 	}
 
 	/**
-	 * Services offered in the form.
+	 * Services offered in the form, grouped.
 	 */
-	public static function services() {
+	public static function service_groups() {
 		return apply_filters(
-			'aa_inspection_services',
+			'aa_inspection_service_groups',
 			array(
-				__( 'Bird net installation', 'al-aseel' ),
-				__( 'Bird spikes installation', 'al-aseel' ),
-				__( 'Bird repellent gel', 'al-aseel' ),
-				__( 'Bird wire system', 'al-aseel' ),
-				__( 'Bird net cleaning / repair', 'al-aseel' ),
-				__( 'General pest control', 'al-aseel' ),
-				__( 'Anti-termite treatment', 'al-aseel' ),
-				__( 'Other / not sure', 'al-aseel' ),
+				'bird' => array(
+					__( 'Bird net installation', 'al-aseel' ),
+					__( 'Bird spikes installation', 'al-aseel' ),
+					__( 'Bird repellent gel', 'al-aseel' ),
+					__( 'Bird wire system', 'al-aseel' ),
+					__( 'Bird net cleaning / repair', 'al-aseel' ),
+				),
+				'pest' => array(
+					__( 'General pest control', 'al-aseel' ),
+					__( 'Cockroach control', 'al-aseel' ),
+					__( 'Bed bug treatment', 'al-aseel' ),
+					__( 'Ant control', 'al-aseel' ),
+					__( 'Rodent control', 'al-aseel' ),
+					__( 'Mosquito / fly control', 'al-aseel' ),
+					__( 'Disinfection', 'al-aseel' ),
+					__( 'Anti-termite treatment', 'al-aseel' ),
+				),
 			)
 		);
+	}
+
+	/**
+	 * All services (flat list), kept for the aa_inspection_services filter.
+	 */
+	public static function services() {
+		$groups = self::service_groups();
+		return apply_filters( 'aa_inspection_services', array_merge( $groups['bird'], $groups['pest'], array( __( 'Other / not sure', 'al-aseel' ) ) ) );
+	}
+
+	/**
+	 * Which service group the current page is about: "pest", "bird" or "" (all).
+	 * Pest pages are Pest Control and its child pages (Cockroach, Anti-Termite…); bird pages
+	 * are Bird Control and its children.
+	 */
+	public static function page_context() {
+		$post = get_queried_object();
+		if ( ! ( $post instanceof WP_Post ) || 'page' !== $post->post_type ) {
+			return '';
+		}
+		$slugs = array( $post->post_name );
+		foreach ( get_post_ancestors( $post ) as $ancestor ) {
+			$slugs[] = get_post_field( 'post_name', $ancestor );
+		}
+		$pest = array( 'pest-control', 'cockroach-control', 'anti-termite-treatment' );
+		$bird = array( 'birds', 'bird-net-installation', 'bird-spikes-installation', 'bird-repellent-gel', 'bird-wire-system' );
+		if ( array_intersect( $slugs, $pest ) ) {
+			return 'pest';
+		}
+		if ( array_intersect( $slugs, $bird ) ) {
+			return 'bird';
+		}
+		return '';
+	}
+
+	/**
+	 * Service to pre-select for the current page.
+	 */
+	private static function preselect() {
+		$post = get_queried_object();
+		$map  = array(
+			'pest-control'            => __( 'General pest control', 'al-aseel' ),
+			'cockroach-control'       => __( 'Cockroach control', 'al-aseel' ),
+			'anti-termite-treatment'  => __( 'Anti-termite treatment', 'al-aseel' ),
+			'bird-net-installation'   => __( 'Bird net installation', 'al-aseel' ),
+			'bird-spikes-installation' => __( 'Bird spikes installation', 'al-aseel' ),
+			'bird-repellent-gel'      => __( 'Bird repellent gel', 'al-aseel' ),
+			'bird-wire-system'        => __( 'Bird wire system', 'al-aseel' ),
+		);
+		return ( $post instanceof WP_Post && isset( $map[ $post->post_name ] ) ) ? $map[ $post->post_name ] : '';
 	}
 
 	/**
@@ -184,9 +243,26 @@ final class AA_Inspection_Form {
 					<p class="aa-field">
 						<label for="aa-f-service"><?php esc_html_e( 'Service', 'al-aseel' ); ?></label>
 						<select id="aa-f-service" name="aa_service">
-							<option value=""><?php esc_html_e( 'Bird control / pest control / anti-termite…', 'al-aseel' ); ?></option>
-							<?php foreach ( self::services() as $service ) : ?>
-								<option><?php echo esc_html( $service ); ?></option>
+							<?php
+							$aa_context  = self::page_context();
+							$aa_groups   = self::service_groups();
+							$aa_selected = self::preselect();
+							$aa_options  = array();
+							if ( 'pest' === $aa_context ) {
+								$aa_placeholder = __( 'Pest control / anti-termite…', 'al-aseel' );
+								$aa_options     = $aa_groups['pest'];
+							} elseif ( 'bird' === $aa_context ) {
+								$aa_placeholder = __( 'Bird netting / spikes / gel / wire…', 'al-aseel' );
+								$aa_options     = $aa_groups['bird'];
+							} else {
+								$aa_placeholder = __( 'Bird control / pest control / anti-termite…', 'al-aseel' );
+								$aa_options     = array_merge( $aa_groups['bird'], $aa_groups['pest'] );
+							}
+							$aa_options[] = __( 'Other / not sure', 'al-aseel' );
+							?>
+							<option value=""><?php echo esc_html( $aa_placeholder ); ?></option>
+							<?php foreach ( $aa_options as $service ) : ?>
+								<option <?php selected( $service, $aa_selected ); ?>><?php echo esc_html( $service ); ?></option>
 							<?php endforeach; ?>
 						</select>
 					</p>
