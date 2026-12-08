@@ -111,13 +111,13 @@ ul, ol { list-style: none; }
 .header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background-color .5s var(--ease), backdrop-filter .5s; }
 .header__inner { height: 110px; display: flex; align-items: center; justify-content: space-between; transition: height .5s var(--ease); }
 /* Logo: stacked at the top, [mark][two-line wordmark] once the header is sticky */
-.header__brand { display: flex; align-items: center; gap: 22px; flex: none; width: 299px; }
+.header__brand { display: flex; align-items: center; gap: 22px; flex: none; width: 366px; }
 .header__sep { flex: none; width: 1px; height: 46px; background: var(--c-gold-line); transition: height .7s var(--ease); }
-.header__sub { display: block; flex: none; opacity: .9; transition: opacity .3s; }
-.header__sub:hover { opacity: 1; }
-.header__sub img { height: 24px; width: auto; max-width: none; transition: height .7s var(--ease); }
+.header__sub { display: block; flex: none; transition: filter .4s var(--ease); filter: drop-shadow(0 0 12px rgba(255, 255, 255, .28)); }
+.header__sub:hover { filter: drop-shadow(0 0 16px rgba(255, 255, 255, .5)); }
+.header__sub img { height: 34px; width: auto; max-width: none; transition: height .7s var(--ease); }
 .header.is-scrolled .header__sep { height: 26px; }
-.header.is-scrolled .header__sub img { height: 16px; }
+.header.is-scrolled .header__sub img { height: 22px; }
 .header__logo { position: relative; display: block; flex: none; width: 94px; height: 74px; transition: width .7s var(--ease), height .7s var(--ease); }
 .header__logo img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; transition: transform .7s var(--ease); }
 .header__mark { width: 72px; height: 49px; transform: translate(8.5px, 0); }
@@ -510,9 +510,9 @@ ul, ol { list-style: none; }
    Responsive
    ========================================================== */
 @media (max-width: 1280px) {
-  .header__brand { width: 282px; }
-  .header__sub img { height: 20px; }
-  .header.is-scrolled .header__sub img { height: 14px; }
+  .header__brand { width: 326px; }
+  .header__sub img { height: 28px; }
+  .header.is-scrolled .header__sub img { height: 19px; }
   .nav__list { gap: 26px; }
   .marble__img { height: 440px; }
   .marble__img--offset { height: 380px; }
@@ -525,6 +525,14 @@ ul, ol { list-style: none; }
   .badge { left: 340px; top: 470px; }
   .stone__ring { width: 140px; height: 140px; }
   .stone__ring img { width: 122px; height: 122px; }
+}
+
+@media (max-width: 1180px) {
+  .header__brand { width: 302px; gap: 18px; }
+  .header__sub img { height: 24px; }
+  .header.is-scrolled .header__sub img { height: 17px; }
+  .nav__list { gap: 20px; }
+  .header__cta { padding-left: 24px; padding-right: 24px; }
 }
 
 @media (max-width: 1080px) {
@@ -557,9 +565,9 @@ ul, ol { list-style: none; }
   .header__inner { height: 84px; }
   .header__brand { gap: 14px; }
   .header__sep { height: 38px; }
-  .header__sub img { height: 15px; }
+  .header__sub img { height: 20px; }
   .header.is-scrolled .header__sep { height: 22px; }
-  .header.is-scrolled .header__sub img { height: 13px; }
+  .header.is-scrolled .header__sub img { height: 16px; }
   .marble__media { grid-template-columns: 1fr; gap: 16px; }
   .marble__img, .marble__img--offset { height: 280px; margin-top: 0; }
   .marble__services { padding-top: 56px; }
@@ -632,4 +640,11 @@ ul, ol { list-style: none; }
   .words .w { opacity: 1; }
   .journey__list li { opacity: 1; transform: none; }
   .journey__list::before { transform: none; }
+}
+
+/* very narrow phones */
+@media (max-width: 400px) {
+  .header__brand { gap: 12px; }
+  .header__sub img { height: 18px; }
+  .header.is-scrolled .header__sub img { height: 13px; }
 }
