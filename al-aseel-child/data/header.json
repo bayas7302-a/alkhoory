@@ -97,20 +97,6 @@
           "nofollow": "",
           "custom_attributes": ""
          }
-        },
-        {
-         "_id": "i000300",
-         "text": "+971 4 273 7473",
-         "selected_icon": {
-          "value": "fas fa-phone-alt",
-          "library": "fa-solid"
-         },
-         "link": {
-          "url": "tel:+97142737473",
-          "is_external": "",
-          "nofollow": "",
-          "custom_attributes": ""
-         }
         }
        ],
        "space_between": {

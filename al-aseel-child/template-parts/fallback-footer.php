@@ -67,7 +67,6 @@ $aa_columns = array(
 				<h2 class="aa-footer-title"><?php esc_html_e( 'Contact', 'al-aseel' ); ?></h2>
 				<ul>
 					<li><a href="tel:<?php echo esc_attr( aa_contact( 'mobile_raw' ) ); ?>"><?php echo esc_html( aa_contact( 'mobile' ) ); ?></a></li>
-					<li><a href="tel:<?php echo esc_attr( aa_contact( 'landline_raw' ) ); ?>"><?php echo esc_html( aa_contact( 'landline' ) ); ?></a></li>
 					<li><a href="mailto:<?php echo esc_attr( aa_contact( 'email' ) ); ?>"><?php echo esc_html( aa_contact( 'email' ) ); ?></a></li>
 					<li><?php echo esc_html( aa_contact( 'address' ) ); ?></li>
 					<li><?php echo esc_html( aa_contact( 'po_box' ) ); ?></li>

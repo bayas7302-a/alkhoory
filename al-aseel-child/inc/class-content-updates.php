@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class AA_Content_Updates {
 
-	const VERSION = 3;
+	const VERSION = 4;
 	const OPTION  = 'aa_content_updates';
 
 	/**
@@ -65,7 +65,8 @@ final class AA_Content_Updates {
 			)
 		);
 		$done = (int) get_option( self::OPTION, 0 );
-		if ( $done < 1 ) {
+		if ( $done < 1 || $done < 4 ) {
+			// 1: Gel removed / service URLs; 4: landline number removed from header and footer.
 			foreach ( $parts as $part_id ) {
 				$this->update_part( (int) $part_id );
 			}
@@ -201,7 +202,10 @@ final class AA_Content_Updates {
 			array_filter(
 				$items,
 				static function ( $item ) use ( $url ) {
-					return false === strpos( $url( $item ), 'bird-repellent-gel' );
+					$text = isset( $item['text'] ) ? (string) $item['text'] : '';
+					return false === strpos( $url( $item ), 'bird-repellent-gel' )
+						&& false === strpos( $url( $item ), '97142737473' )
+						&& ! preg_match( '/273\s?7473/', $text );
 				}
 			)
 		);

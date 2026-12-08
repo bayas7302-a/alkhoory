@@ -23,7 +23,6 @@ $aa_icon = static function ( $name ) {
 			<ul class="aa-utility__group">
 				<li><a href="mailto:<?php echo esc_attr( aa_contact( 'email' ) ); ?>"><?php echo $aa_icon( 'mail' ); // phpcs:ignore ?><?php echo esc_html( aa_contact( 'email' ) ); ?></a></li>
 				<li><a href="https://wa.me/<?php echo esc_attr( aa_contact( 'whatsapp_raw' ) ); ?>"><?php echo $aa_icon( 'whatsapp' ); // phpcs:ignore ?><?php echo esc_html( aa_contact( 'mobile' ) ); ?></a></li>
-				<li><a href="tel:<?php echo esc_attr( aa_contact( 'landline_raw' ) ); ?>"><?php echo $aa_icon( 'phone' ); // phpcs:ignore ?><?php echo esc_html( aa_contact( 'landline' ) ); ?></a></li>
 			</ul>
 			<p class="aa-utility__address"><?php echo $aa_icon( 'pin' ); // phpcs:ignore ?><?php echo esc_html( aa_contact( 'address' ) . '  ·  ' . aa_contact( 'po_box' ) ); ?></p>
 		</div>
