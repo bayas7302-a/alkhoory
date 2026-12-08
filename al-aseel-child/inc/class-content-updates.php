@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class AA_Content_Updates {
 
-	const VERSION = 2;
+	const VERSION = 3;
 	const OPTION  = 'aa_content_updates';
 
 	/**
@@ -70,7 +70,7 @@ final class AA_Content_Updates {
 				$this->update_part( (int) $part_id );
 			}
 		}
-		if ( $done < 2 ) {
+		if ( $done < 3 ) {
 			$this->update_reviews();
 		}
 		if ( function_exists( 'aa_elementor_ready' ) && aa_elementor_ready() && isset( \Elementor\Plugin::instance()->files_manager ) ) {
@@ -80,7 +80,7 @@ final class AA_Content_Updates {
 	}
 
 	/**
-	 * Update 2: star rating, service note and year for the reviews added in December 2026.
+	 * Updates 2–3: star rating, service note and year for the reviews added in December 2026.
 	 */
 	private function update_reviews() {
 		$notes   = array(
@@ -96,6 +96,31 @@ final class AA_Content_Updates {
 			'Husni Elayyan'    => array( '', '2021' ),
 			'Ali Hussein'      => array( 'Pest control & disinfection', '2024' ),
 			'Chandy Jacob'     => array( 'Bird spikes', '2024' ),
+			'Ale' => array( 'Balcony', '2026' ),
+			'Mohammed Barakat' => array( 'Pigeon control', '2026' ),
+			'Ah S' => array( '', '2026' ),
+			'Yaser Al Tamimi' => array( '', '2026' ),
+			'Wasan Abu Yousef' => array( 'Bird & pest control', '2026' ),
+			'Abdul Haseeb Alvi' => array( '', '2026' ),
+			'Akram Khan' => array( 'Pest control', '2026' ),
+			'Omar F' => array( '', '2026' ),
+			'Boss Nassar' => array( '', '2026' ),
+			'Isyan F' => array( '', '2026' ),
+			'Zaeem Khalid' => array( '', '2026' ),
+			'Mahesh Kundalia' => array( '', '2025' ),
+			'Matthew Long' => array( '', '2024' ),
+			'Accounts - Al Khair' => array( 'Bird control', '2024' ),
+			'M F' => array( '', '2024' ),
+			'Aya Abuheshmeh' => array( 'Bird spikes', '2024' ),
+			'Mohannad Ammar' => array( '', '2024' ),
+			'Ahmed Alanezi' => array( '', '2023' ),
+			'Rahaf Jnood' => array( '', '2023' ),
+			'Info Magnate' => array( '', '2023' ),
+			'Fazal Forever' => array( '', '2022' ),
+			'Adnan Alotaibe' => array( '', '2022' ),
+			'Khaled Nassar' => array( '', '2022' ),
+			'Khaled Subh' => array( '', '2022' ),
+			'Hashem Aljamal' => array( '', '2021' ),
 		);
 		$reviews = get_posts(
 			array(
