@@ -733,6 +733,35 @@
 	}, true );
 
 	/* ------------------------------------------------------------------
+	 * Reviews slider arrows
+	 * ------------------------------------------------------------------ */
+	function initReviewSliders() {
+		Array.prototype.forEach.call( doc.querySelectorAll( '[data-aa-reviews-slider]' ), function ( box ) {
+			var track = box.querySelector( '.aa-reviews__grid' );
+			var arrows = box.querySelectorAll( '.aa-reviews__arrow' );
+			if ( ! track || ! arrows.length ) {
+				return;
+			}
+			var sync = function () {
+				var max = track.scrollWidth - track.clientWidth - 2;
+				arrows[ 0 ].disabled = track.scrollLeft <= 2;
+				arrows[ 1 ].disabled = track.scrollLeft >= max;
+				box.querySelector( '.aa-reviews__nav' ).hidden = max <= 0;
+			};
+			Array.prototype.forEach.call( arrows, function ( btn ) {
+				btn.addEventListener( 'click', function () {
+					var card = track.querySelector( '.aa-review' );
+					var step = card ? card.getBoundingClientRect().width + 20 : track.clientWidth;
+					track.scrollBy( { left: step * parseInt( btn.getAttribute( 'data-dir' ), 10 ), behavior: reduceMotion ? 'auto' : 'smooth' } );
+				} );
+			} );
+			track.addEventListener( 'scroll', sync, { passive: true } );
+			window.addEventListener( 'resize', sync );
+			sync();
+		} );
+	}
+
+	/* ------------------------------------------------------------------
 	 * Boot
 	 * ------------------------------------------------------------------ */
 	onReady( function () {
@@ -741,6 +770,7 @@
 		initParallax();
 		initTilt();
 		initProgress();
+		initReviewSliders();
 		runScroll();
 	} );
 

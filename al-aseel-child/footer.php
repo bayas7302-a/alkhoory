@@ -6,6 +6,7 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+do_action( 'aa_before_footer' );
 ?>
 <footer id="aa-site-footer" class="aa-site-footer" role="contentinfo">
 	<?php AA_Site_Parts::render( 'footer' ); ?>

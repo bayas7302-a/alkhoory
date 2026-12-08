@@ -1384,3 +1384,40 @@ html body .aa-reviews__more .aa-btn--outline:hover { background: var(--aa-navy);
 	html body .aa-reviews__grid { grid-template-columns: 1fr; }
 	html body .aa-reviews__title { font-size: 32px; }
 }
+
+/* Reviews band above the footer (every page) */
+html body .aa-reviews-band { background: var(--aa-light); border-top: 1px solid #E2E8EC; }
+html body .aa-reviews--slider { position: relative; padding-top: 90px; padding-bottom: 90px; }
+html body .aa-reviews--slider .aa-reviews__head { padding-right: 120px; }
+html body .aa-reviews--slider .aa-reviews__grid {
+	grid-auto-flow: column;
+	grid-template-columns: none;
+	grid-auto-columns: calc((100% - 40px) / 3);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	scrollbar-width: none;
+	padding-bottom: 4px;
+}
+html body .aa-reviews--slider .aa-reviews__grid::-webkit-scrollbar { display: none; }
+html body .aa-reviews--slider .aa-review { scroll-snap-align: start; }
+html body .aa-reviews__nav { position: absolute; top: 90px; right: 20px; display: flex; gap: 10px; }
+html body .aa-reviews__arrow {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 46px; height: 46px; padding: 0; border: 1px solid #D5DCE1; border-radius: 50%;
+	background: #fff; color: var(--aa-navy); font-size: 26px; line-height: 0; text-transform: none; cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+html body .aa-reviews__arrow:hover,
+html body .aa-reviews__arrow:focus-visible { background: var(--aa-orange); border-color: var(--aa-orange); color: #fff; }
+html body .aa-reviews__arrow[disabled] { opacity: 0.35; cursor: default; background: #fff; color: var(--aa-navy); border-color: #D5DCE1; }
+@media (max-width: 1024px) {
+	html body .aa-reviews--slider .aa-reviews__grid { grid-auto-columns: calc((100% - 20px) / 2); }
+}
+@media (max-width: 767px) {
+	html body .aa-reviews--slider { padding-top: 64px; padding-bottom: 64px; }
+	html body .aa-reviews--slider .aa-reviews__head { padding-right: 0; }
+	html body .aa-reviews--slider .aa-reviews__grid { grid-auto-columns: 86%; }
+	html body .aa-reviews__nav { display: none; }
+}
+html body .aa-reviews-band .aa-reviews__summary { background: #fff; }

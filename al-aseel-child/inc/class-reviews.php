@@ -45,6 +45,7 @@ final class AA_Reviews {
 		add_shortcode( 'aa_reviews', array( $this, 'shortcode' ) );
 		add_filter( 'elementor/frontend/the_content', array( $this, 'expand_in_elementor' ) );
 		add_action( 'customize_register', array( $this, 'customizer' ) );
+		add_action( 'aa_before_footer', array( $this, 'footer_band' ) );
 		if ( is_admin() ) {
 			add_action( 'add_meta_boxes', array( $this, 'meta_box' ) );
 			add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save' ), 10, 2 );
@@ -177,6 +178,8 @@ final class AA_Reviews {
 				'priority'    => 161,
 			)
 		);
+		$wp_customize->add_setting( 'aa_reviews_band', array( 'default' => true, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
+		$wp_customize->add_control( 'aa_reviews_band', array( 'label' => __( 'Show reviews above the footer on every page', 'al-aseel' ), 'section' => 'aa_reviews', 'type' => 'checkbox' ) );
 		$fields = array(
 			'aa_google_rating'  => array( __( 'Google rating (e.g. 4.9)', 'al-aseel' ), 'sanitize_text_field' ),
 			'aa_google_count'   => array( __( 'Number of Google reviews', 'al-aseel' ), 'absint' ),
@@ -186,6 +189,16 @@ final class AA_Reviews {
 			$wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => $field[1] ) );
 			$wp_customize->add_control( $id, array( 'label' => $field[0], 'section' => 'aa_reviews', 'type' => 'aa_google_profile' === $id ? 'url' : 'text' ) );
 		}
+	}
+
+	/**
+	 * Reviews band above the footer on every page (hidden until reviews exist).
+	 */
+	public function footer_band() {
+		if ( ! get_theme_mod( 'aa_reviews_band', true ) || is_404() || is_search() ) {
+			return;
+		}
+		echo '<div class="aa-reviews-band">' . $this->shortcode( array( 'limit' => 9, 'layout' => 'slider' ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
 	/**
@@ -228,8 +241,9 @@ final class AA_Reviews {
 	public function shortcode( $atts ) {
 		$atts    = shortcode_atts(
 			array(
-				'limit' => 6,
-				'title' => __( 'What our customers say', 'al-aseel' ),
+				'limit'  => 6,
+				'title'  => __( 'What our customers say', 'al-aseel' ),
+				'layout' => 'grid',
 			),
 			is_array( $atts ) ? $atts : array(),
 			'aa_reviews'
@@ -255,7 +269,8 @@ final class AA_Reviews {
 
 		ob_start();
 		?>
-		<section class="aa-reviews" aria-labelledby="aa-reviews-title">
+		<?php $slider = 'slider' === $atts['layout']; ?>
+		<section class="aa-reviews<?php echo $slider ? ' aa-reviews--slider' : ''; ?>" aria-labelledby="aa-reviews-title" <?php echo $slider ? 'data-aa-reviews-slider' : ''; ?>>
 			<div class="aa-reviews__head">
 				<div>
 					<p class="aa-reviews__eyebrow"><?php esc_html_e( 'Customer reviews', 'al-aseel' ); ?></p>
@@ -279,7 +294,13 @@ final class AA_Reviews {
 					</div>
 				<?php endif; ?>
 			</div>
-			<div class="aa-reviews__grid">
+			<?php if ( $slider ) : ?>
+				<div class="aa-reviews__nav">
+					<button type="button" class="aa-reviews__arrow" data-dir="-1" aria-label="<?php esc_attr_e( 'Previous reviews', 'al-aseel' ); ?>">&#8249;</button>
+					<button type="button" class="aa-reviews__arrow" data-dir="1" aria-label="<?php esc_attr_e( 'Next reviews', 'al-aseel' ); ?>">&#8250;</button>
+				</div>
+			<?php endif; ?>
+			<div class="aa-reviews__grid" tabindex="<?php echo $slider ? '0' : '-1'; ?>">
 				<?php foreach ( $reviews as $review ) : ?>
 					<?php
 					$stars  = (int) get_post_meta( $review->ID, 'aa_rating', true );

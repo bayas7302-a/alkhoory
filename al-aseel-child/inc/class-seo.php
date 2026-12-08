@@ -760,7 +760,7 @@ final class AA_SEO {
 					'longitude' => '55.3725467',
 				),
 				'hasMap'    => 'https://www.google.com/maps/search/?api=1&query=25.2374289,55.3725467',
-				'areaServed' => array( 'Dubai', 'Sharjah', 'Ajman', 'United Arab Emirates' ),
+				'areaServed' => array( 'Dubai', 'Sharjah' ),
 				'sameAs'    => apply_filters(
 					'aa_seo_same_as',
 					array(
