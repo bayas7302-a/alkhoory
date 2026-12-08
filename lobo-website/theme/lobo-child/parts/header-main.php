@@ -9,7 +9,7 @@ $logo = lobo_logo_url();
 <header class="lb-hd" id="top">
 	<div class="lb-hd__top">
 		<div class="lb-hd__in">
-			<a class="lb-hd__loc" href="<?php echo esc_url( home_url( '/showroom/' ) ); ?>"><?php echo lobo_icon( 'pin' ); ?><span><span class="lb-hide-s">Visit our showroom: </span><?php echo esc_html( $d['showroom']['short'] ); ?></span></a>
+			<a class="lb-hd__loc" href="<?php echo esc_url( home_url( '/showroom/' ) ); ?>"><?php echo lobo_icon( 'pin' ); ?><span><span class="lb-hide-s">Our showrooms: </span><?php echo implode( ' <b>&middot;</b> ', array_map( function ( $s ) { return esc_html( $s['short'] ); }, $d['showrooms'] ) ); ?></span></a>
 			<p class="lb-hd__note" aria-hidden="true"><span>Bespoke suits &amp; corporate uniforms</span><i></i><span>Dressing people since 1978</span></p>
 			<div class="lb-hd__util">
 				<a class="lb-hide-m" href="<?php echo esc_attr( lobo_tel( $d['showroom']['tel'] ) ); ?>"><?php echo lobo_icon( 'phone' ); ?><?php echo esc_html( $d['showroom']['tel'] ); ?></a>
@@ -63,9 +63,10 @@ $logo = lobo_logo_url();
 			<?php endforeach; ?>
 		</nav>
 		<div class="lb-ov__side">
-			<p class="lb-ov__label">Visit us</p>
-			<p><strong><?php echo esc_html( $d['showroom']['name'] ); ?></strong><br><?php echo esc_html( $d['showroom']['address'] ); ?><br><a href="<?php echo esc_attr( lobo_tel( $d['showroom']['tel'] ) ); ?>"><?php echo esc_html( $d['showroom']['tel'] ); ?></a></p>
-			<p><strong><?php echo esc_html( $d['factory']['name'] ); ?></strong><br><?php echo esc_html( $d['factory']['address'] ); ?><br><a href="<?php echo esc_attr( lobo_tel( $d['factory']['tel'] ) ); ?>"><?php echo esc_html( $d['factory']['tel'] ); ?></a></p>
+			<p class="lb-ov__label">Our showrooms</p>
+			<?php foreach ( $d['showrooms'] as $s ) : ?>
+				<p class="lb-ov__shop"><strong><?php echo esc_html( $s['name'] ); ?></strong><br><?php echo esc_html( $s['address'] ); ?><br><a href="<?php echo esc_attr( lobo_tel( $s['tel'] ) ); ?>"><?php echo esc_html( $s['tel'] ); ?></a></p>
+			<?php endforeach; ?>
 			<p><a href="mailto:<?php echo esc_attr( $d['email'] ); ?>"><?php echo esc_html( $d['email'] ); ?></a></p>
 			<a class="lb-ov__book" href="<?php echo esc_url( home_url( '/contact-us/#enquiry' ) ); ?>">Book a Fitting</a>
 		</div>

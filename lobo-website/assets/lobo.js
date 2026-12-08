@@ -179,6 +179,19 @@
       go(0);
     });
 
+    /* ---------- contact page: switch the map between showrooms ---------- */
+    var cmap = document.getElementById('lb-cmap');
+    if (cmap) {
+      var shops = $$('.lb-shop');
+      shops.forEach(function (s) {
+        var b = s.querySelector('.lb-shop__map');
+        if (b) b.addEventListener('click', function () {
+          shops.forEach(function (x) { x.classList.toggle('is-on', x === s); });
+          cmap.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(s.getAttribute('data-map')) + '&z=15&output=embed';
+        });
+      });
+    }
+
     /* ---------- process stepper ---------- */
     $$('.lb-pr').forEach(function (pr) {
       var dots = $$('.lb-pr__dot', pr), panels = $$('.lb-pr__panel', pr), pics = $$('.lb-pr__media img', pr);

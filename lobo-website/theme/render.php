@@ -25,6 +25,7 @@ function get_stylesheet_directory_uri() { return ''; }
 function add_action() {}
 function add_filter() {}
 function register_nav_menus() {}
+function get_posts( $a = array() ) { return array(); }
 
 require __DIR__ . '/lobo-child/inc/data.php';
 // functions.php helpers without the WordPress hooks

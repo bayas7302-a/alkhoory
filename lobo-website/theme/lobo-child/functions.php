@@ -8,7 +8,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'LOBO_VERSION', '1.0.1' );
+define( 'LOBO_VERSION', '1.0.2' );
 
 require_once get_stylesheet_directory() . '/inc/data.php';
 
@@ -17,6 +17,14 @@ function lobo_data() {
 	static $d = null;
 	if ( null === $d ) {
 		$d = lobo_site_data();
+		/* live override published from build.py (pattern "Lobo site data", JSON) */
+		$p = get_posts( array( 'post_type' => 'wp_block', 'name' => 'lobo-site-data', 'post_status' => 'publish', 'numberposts' => 1 ) );
+		if ( $p ) {
+			$live = json_decode( $p[0]->post_content, true );
+			if ( is_array( $live ) ) {
+				$d = array_merge( $d, $live );
+			}
+		}
 	}
 	return $d;
 }

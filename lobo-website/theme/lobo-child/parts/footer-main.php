@@ -44,14 +44,14 @@ $mark = str_repeat( '<span>Lobo Tailors</span><span>Since 1978</span>', 6 );
 			</nav>
 		</div>
 		<div>
-			<p class="lb-ft__h">Visit Us</p>
-			<?php foreach ( array( 'showroom' => 'store', 'factory' => 'factory' ) as $key => $icon ) : $l = $d[ $key ]; ?>
-				<div class="lb-ft__loc"><?php echo lobo_icon( $icon ); ?><div><strong><?php echo esc_html( $l['name'] ); ?></strong><?php echo esc_html( $l['address'] ); ?><br><a class="lb-ft__dir" href="<?php echo esc_url( $dir( $l['map'] ) ); ?>" target="_blank" rel="noopener">Get directions</a></div></div>
+			<p class="lb-ft__h">Our Showrooms</p>
+			<?php foreach ( $d['showrooms'] as $l ) : ?>
+				<div class="lb-ft__loc"><?php echo lobo_icon( 'store' ); ?><div><strong><?php echo esc_html( $l['name'] ); ?></strong><?php echo esc_html( $l['address'] ); ?><br><a href="<?php echo esc_attr( lobo_tel( $l['tel'] ) ); ?>"><?php echo esc_html( $l['tel'] ); ?></a> &middot; <a class="lb-ft__dir" href="<?php echo esc_url( $dir( $l['map'] ) ); ?>" target="_blank" rel="noopener">Directions</a></div></div>
 			<?php endforeach; ?>
 		</div>
 		<div>
 			<p class="lb-ft__h">Get in Touch</p>
-			<div class="lb-ft__line"><?php echo lobo_icon( 'phone' ); ?><div><a href="<?php echo esc_attr( lobo_tel( $d['showroom']['tel'] ) ); ?>"><?php echo esc_html( $d['showroom']['tel'] ); ?></a> <small>(Showroom)</small><br><a href="<?php echo esc_attr( lobo_tel( $d['factory']['tel'] ) ); ?>"><?php echo esc_html( $d['factory']['tel'] ); ?></a> <small>(Factory)</small></div></div>
+			<div class="lb-ft__line"><?php echo lobo_icon( 'factory' ); ?><div><strong><?php echo esc_html( $d['factory']['name'] ); ?></strong><br><?php echo esc_html( $d['factory']['address'] ); ?><br><a href="<?php echo esc_attr( lobo_tel( $d['factory']['tel'] ) ); ?>"><?php echo esc_html( $d['factory']['tel'] ); ?></a></div></div>
 			<div class="lb-ft__line"><?php echo lobo_icon( 'mail' ); ?><div><a href="mailto:<?php echo esc_attr( $d['email'] ); ?>"><?php echo esc_html( $d['email'] ); ?></a><br><a href="mailto:<?php echo esc_attr( $d['email2'] ); ?>"><?php echo esc_html( $d['email2'] ); ?></a></div></div>
 		</div>
 	</div>
