@@ -565,7 +565,7 @@ ul, ol { list-style: none; }
   .header__inner { height: 84px; }
   .header__brand { gap: 14px; }
   .header__sep { height: 38px; }
-  .header__sub img { height: 20px; }
+  .header__sub img { height: 25px; }
   .header.is-scrolled .header__sep { height: 22px; }
   .header.is-scrolled .header__sub img { height: 16px; }
   .marble__media { grid-template-columns: 1fr; gap: 16px; }
@@ -645,6 +645,6 @@ ul, ol { list-style: none; }
 /* very narrow phones */
 @media (max-width: 400px) {
   .header__brand { gap: 12px; }
-  .header__sub img { height: 18px; }
+  .header__sub img { height: 22px; }
   .header.is-scrolled .header__sub img { height: 13px; }
 }
