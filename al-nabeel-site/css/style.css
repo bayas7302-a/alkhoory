@@ -191,14 +191,9 @@ ul, ol { list-style: none; }
 .is-ready .hero-anim { opacity: 1; transform: none; }
 
 .hero__visual { position: relative; flex: none; width: 550px; height: 730px; margin-top: -40px; margin-right: -50px; }
-.hero__outline {
-  position: absolute; left: 30px; top: 0; width: 520px; height: 700px;
-  border: 1px solid rgba(193, 173, 96, .45); border-radius: 260px 260px 0 0;
-  opacity: 0; translate: -30px 30px; transition: opacity 1.2s var(--ease) .9s, translate 1.4s var(--ease) .9s;
-}
-.is-ready .hero__outline { opacity: 1; translate: 0 0; }
 .hero__image {
   position: absolute; left: 0; top: 30px; width: 520px; height: 700px; border-radius: 260px 260px 0 0; overflow: hidden;
+  border: 1.5px solid rgba(193, 173, 96, .75); /* gold outline sits on the photo itself */
   clip-path: inset(100% 0 0 0 round 260px 260px 0 0); transition: clip-path 1.6s var(--ease-in-out) .3s;
   background: var(--c-forest);
 }
@@ -520,7 +515,7 @@ ul, ol { list-style: none; }
   .marble__img { height: 440px; }
   .marble__img--offset { height: 380px; }
   .hero__visual { width: 440px; height: 600px; margin-right: 0; }
-  .hero__outline, .hero__image { width: 410px; height: 570px; }
+  .hero__image { width: 410px; height: 570px; }
   .float-card { top: 460px; left: -60px; }
   .about__inner { gap: 60px; }
   .about__visual { width: 480px; height: 600px; }
@@ -586,8 +581,7 @@ ul, ol { list-style: none; }
   .hero__lead { font-size: 16px; line-height: 28px; }
   .hero__features { gap: 14px 24px; padding-top: 16px; }
   .hero__visual { width: 100%; max-width: 360px; height: 500px; }
-  .hero__outline, .hero__image { width: calc(100% - 20px); height: 470px; border-radius: 180px 180px 0 0; }
-  .hero__outline { left: 20px; }
+  .hero__image { width: 100%; height: 470px; border-radius: 180px 180px 0 0; }
   .hero__image { clip-path: inset(100% 0 0 0 round 180px 180px 0 0); }
   .is-ready .hero__image { clip-path: inset(0 0 0 0 round 180px 180px 0 0); }
   .float-card { left: -8px; top: 380px; padding-right: 18px; }
