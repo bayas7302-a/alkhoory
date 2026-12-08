@@ -759,7 +759,7 @@ final class AA_SEO {
 					'latitude'  => '25.2374289',
 					'longitude' => '55.3725467',
 				),
-				'hasMap'    => 'https://www.google.com/maps/search/?api=1&query=25.2374289,55.3725467',
+				'hasMap'    => 'https://maps.app.goo.gl/TCTGeRnChYoW523Z8',
 				'areaServed' => array( 'Dubai', 'Sharjah' ),
 				'sameAs'    => apply_filters(
 					'aa_seo_same_as',

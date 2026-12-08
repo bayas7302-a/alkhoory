@@ -20,6 +20,9 @@ final class AA_Reviews {
 
 	const POST_TYPE = 'aa_review';
 
+	/** Al Aseel's Google Maps listing (where customers read and leave reviews). */
+	const PROFILE_URL = 'https://maps.app.goo.gl/TCTGeRnChYoW523Z8';
+
 	/**
 	 * Instance.
 	 *
@@ -176,14 +179,14 @@ final class AA_Reviews {
 			'aa_reviews',
 			array(
 				'title'       => __( 'Reviews', 'al-aseel' ),
-				'description' => __( 'Reviews are added under Reviews in the admin menu. The link below is used for the "Read more reviews" button (leave empty to hide it).', 'al-aseel' ),
+				'description' => __( 'Reviews are added under Reviews in the admin menu. The link below is used for the "Read more reviews" button.', 'al-aseel' ),
 				'priority'    => 161,
 			)
 		);
 		$wp_customize->add_setting( 'aa_reviews_band', array( 'default' => true, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
 		$wp_customize->add_control( 'aa_reviews_band', array( 'label' => __( 'Show reviews above the footer on every page', 'al-aseel' ), 'section' => 'aa_reviews', 'type' => 'checkbox' ) );
-		$wp_customize->add_setting( 'aa_google_profile', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
-		$wp_customize->add_control( 'aa_google_profile', array( 'label' => __( 'Link for "Read more reviews" (optional)', 'al-aseel' ), 'section' => 'aa_reviews', 'type' => 'url' ) );
+		$wp_customize->add_setting( 'aa_google_profile', array( 'default' => self::PROFILE_URL, 'sanitize_callback' => 'esc_url_raw' ) );
+		$wp_customize->add_control( 'aa_google_profile', array( 'label' => __( 'Link for "Read more reviews" (your Google Maps listing)', 'al-aseel' ), 'section' => 'aa_reviews', 'type' => 'url' ) );
 	}
 
 	/**
@@ -258,7 +261,8 @@ final class AA_Reviews {
 		if ( ! $reviews ) {
 			return '';
 		}
-		$profile = (string) get_theme_mod( 'aa_google_profile', '' );
+		$profile = trim( (string) get_theme_mod( 'aa_google_profile', self::PROFILE_URL ) );
+		$profile = '' !== $profile ? $profile : self::PROFILE_URL;
 
 		ob_start();
 		?>
