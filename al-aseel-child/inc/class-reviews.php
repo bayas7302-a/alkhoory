@@ -115,9 +115,9 @@ final class AA_Reviews {
 					</select></label></p>
 				<p><label><strong><?php esc_html_e( 'When it was posted', 'al-aseel' ); ?></strong><br>
 					<input type="text" name="aa_review_date" value="<?php echo esc_attr( $date ); ?>" placeholder="<?php esc_attr_e( 'e.g. March 2026 or 2 months ago', 'al-aseel' ); ?>" class="regular-text"></label></p>
-				<p><label><strong><?php esc_html_e( 'Source', 'al-aseel' ); ?></strong><br>
-					<input type="text" name="aa_review_source" value="<?php echo esc_attr( $source ? $source : 'Google' ); ?>" class="regular-text"></label></p>
-				<p class="description"><?php esc_html_e( 'Copy reviews exactly as the customer wrote them on Google. Put the review text in the main editor and the reviewer’s name as the title. Use "Order" (Page attributes) to choose which reviews show first.', 'al-aseel' ); ?></p>
+				<p><label><strong><?php esc_html_e( 'Location or note (optional)', 'al-aseel' ); ?></strong><br>
+					<input type="text" name="aa_review_source" value="<?php echo esc_attr( $source ); ?>" placeholder="<?php esc_attr_e( 'Optional, e.g. Dubai Marina or Villa owner', 'al-aseel' ); ?>" class="regular-text"></label></p>
+				<p class="description"><?php esc_html_e( 'Use the customer’s own words. Put the review text in the main editor and the customer’s name as the title. Use "Order" (Page attributes) to choose which reviews show first.', 'al-aseel' ); ?></p>
 				<?php
 			},
 			self::POST_TYPE,
@@ -139,7 +139,7 @@ final class AA_Reviews {
 		$rating = isset( $_POST['aa_rating'] ) ? max( 1, min( 5, (int) $_POST['aa_rating'] ) ) : 5;
 		update_post_meta( $post_id, 'aa_rating', $rating );
 		update_post_meta( $post_id, 'aa_review_date', isset( $_POST['aa_review_date'] ) ? sanitize_text_field( wp_unslash( $_POST['aa_review_date'] ) ) : '' );
-		update_post_meta( $post_id, 'aa_review_source', isset( $_POST['aa_review_source'] ) ? sanitize_text_field( wp_unslash( $_POST['aa_review_source'] ) ) : 'Google' );
+		update_post_meta( $post_id, 'aa_review_source', isset( $_POST['aa_review_source'] ) ? sanitize_text_field( wp_unslash( $_POST['aa_review_source'] ) ) : '' );
 	}
 
 	/**
@@ -174,16 +174,16 @@ final class AA_Reviews {
 			'aa_reviews',
 			array(
 				'title'       => __( 'Reviews', 'al-aseel' ),
-				'description' => __( 'Shown above the reviews. Enter the figures exactly as they appear on your Google Business Profile.', 'al-aseel' ),
+				'description' => __( 'Overall rating and review count shown above the reviews (leave empty to hide). The link is used for the "Read more reviews" button.', 'al-aseel' ),
 				'priority'    => 161,
 			)
 		);
 		$wp_customize->add_setting( 'aa_reviews_band', array( 'default' => true, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
 		$wp_customize->add_control( 'aa_reviews_band', array( 'label' => __( 'Show reviews above the footer on every page', 'al-aseel' ), 'section' => 'aa_reviews', 'type' => 'checkbox' ) );
 		$fields = array(
-			'aa_google_rating'  => array( __( 'Google rating (e.g. 4.9)', 'al-aseel' ), 'sanitize_text_field' ),
-			'aa_google_count'   => array( __( 'Number of Google reviews', 'al-aseel' ), 'absint' ),
-			'aa_google_profile' => array( __( 'Link to your Google reviews', 'al-aseel' ), 'esc_url_raw' ),
+			'aa_google_rating'  => array( __( 'Average rating (e.g. 4.9)', 'al-aseel' ), 'sanitize_text_field' ),
+			'aa_google_count'   => array( __( 'Number of reviews', 'al-aseel' ), 'absint' ),
+			'aa_google_profile' => array( __( 'Link for "Read more reviews" (optional)', 'al-aseel' ), 'esc_url_raw' ),
 		);
 		foreach ( $fields as $id => $field ) {
 			$wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => $field[1] ) );
@@ -285,8 +285,8 @@ final class AA_Reviews {
 							<?php
 							echo esc_html(
 								$count
-									? sprintf( /* translators: %d: number of reviews */ _n( 'Based on %d Google review', 'Based on %d Google reviews', $count, 'al-aseel' ), $count )
-									: __( 'Google rating', 'al-aseel' )
+									? sprintf( /* translators: %d: number of reviews */ _n( 'Based on %d review', 'Based on %d reviews', $count, 'al-aseel' ), $count )
+									: __( 'Average customer rating', 'al-aseel' )
 							);
 							?>
 							</span>
@@ -315,14 +315,15 @@ final class AA_Reviews {
 							<span class="aa-review__avatar" aria-hidden="true"><?php echo esc_html( function_exists( 'mb_substr' ) ? mb_strtoupper( mb_substr( $name, 0, 1 ) ) : strtoupper( substr( $name, 0, 1 ) ) ); ?></span>
 							<span>
 								<strong><?php echo esc_html( $name ); ?></strong>
-								<span class="aa-review__meta"><?php echo esc_html( trim( ( $source ? $source : 'Google' ) . ( $date ? ' · ' . $date : '' ) ) ); ?></span>
+								<?php $meta = implode( ' · ', array_filter( array( $source, $date ) ) ); ?>
+								<?php if ( $meta ) : ?><span class="aa-review__meta"><?php echo esc_html( $meta ); ?></span><?php endif; ?>
 							</span>
 						</figcaption>
 					</figure>
 				<?php endforeach; ?>
 			</div>
 			<?php if ( $profile ) : ?>
-				<p class="aa-reviews__more"><a class="aa-btn aa-btn--outline" href="<?php echo esc_url( $profile ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See all reviews on Google', 'al-aseel' ); ?> <span aria-hidden="true">→</span></a></p>
+				<p class="aa-reviews__more"><a class="aa-btn aa-btn--outline" href="<?php echo esc_url( $profile ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Read more reviews', 'al-aseel' ); ?> <span aria-hidden="true">→</span></a></p>
 			<?php endif; ?>
 		</section>
 		<?php
