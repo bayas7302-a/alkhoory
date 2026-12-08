@@ -113,8 +113,8 @@ ul, ol { list-style: none; }
 /* Logo: stacked at the top, [mark][two-line wordmark] once the header is sticky */
 .header__brand { display: flex; align-items: center; gap: 22px; flex: none; width: 366px; }
 .header__sep { flex: none; width: 1px; height: 46px; background: var(--c-gold-line); transition: height .7s var(--ease); }
-.header__sub { display: block; flex: none; transition: filter .4s var(--ease); filter: drop-shadow(0 0 12px rgba(255, 255, 255, .28)); }
-.header__sub:hover { filter: drop-shadow(0 0 16px rgba(255, 255, 255, .5)); }
+.header__sub { display: block; flex: none; transition: filter .4s var(--ease); filter: drop-shadow(0 0 10px rgba(193, 173, 96, .25)); }
+.header__sub:hover { filter: drop-shadow(0 0 14px rgba(193, 173, 96, .5)); }
 .header__sub img { height: 34px; width: auto; max-width: none; transition: height .7s var(--ease); }
 .header.is-scrolled .header__sep { height: 26px; }
 .header.is-scrolled .header__sub img { height: 22px; }
@@ -471,8 +471,8 @@ ul, ol { list-style: none; }
 .footer__emblem::before { left: 0; }
 .footer__emblem::after { right: 0; }
 .footer__mark { width: 94px; height: 64px; }
-.footer__sub { display: block; filter: drop-shadow(0 0 10px rgba(255, 255, 255, .22)); transition: filter .4s var(--ease); }
-.footer__sub:hover { filter: drop-shadow(0 0 14px rgba(255, 255, 255, .45)); }
+.footer__sub { display: block; filter: drop-shadow(0 0 10px rgba(193, 173, 96, .22)); transition: filter .4s var(--ease); }
+.footer__sub:hover { filter: drop-shadow(0 0 14px rgba(193, 173, 96, .45)); }
 .footer__sub img { height: 30px; width: auto; }
 .footer__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 40px; font-size: 12px; font-weight: 500; letter-spacing: .16em; }
 .footer__nav a { transition: color .3s; }
