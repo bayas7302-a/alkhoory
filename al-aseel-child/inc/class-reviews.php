@@ -102,8 +102,8 @@ final class AA_Reviews {
 			__( 'Review details', 'al-aseel' ),
 			function ( $post ) {
 				wp_nonce_field( 'aa_review_save', 'aa_review_nonce' );
-				$rating = (int) get_post_meta( $post->ID, 'aa_rating', true );
-				$rating = $rating ? $rating : 5;
+				$saved  = get_post_meta( $post->ID, 'aa_rating', true );
+				$rating = '' === $saved ? 5 : (int) $saved;
 				$date   = (string) get_post_meta( $post->ID, 'aa_review_date', true );
 				$source = (string) get_post_meta( $post->ID, 'aa_review_source', true );
 				?>
@@ -112,6 +112,7 @@ final class AA_Reviews {
 						<?php for ( $i = 5; $i >= 1; $i-- ) : ?>
 							<option value="<?php echo esc_attr( (string) $i ); ?>" <?php selected( $rating, $i ); ?>><?php echo esc_html( str_repeat( '★', $i ) . ' (' . $i . ')' ); ?></option>
 						<?php endfor; ?>
+						<option value="0" <?php selected( $rating, 0 ); ?>><?php esc_html_e( 'Don’t show stars', 'al-aseel' ); ?></option>
 					</select></label></p>
 				<p><label><strong><?php esc_html_e( 'When it was posted', 'al-aseel' ); ?></strong><br>
 					<input type="text" name="aa_review_date" value="<?php echo esc_attr( $date ); ?>" placeholder="<?php esc_attr_e( 'e.g. March 2026 or 2 months ago', 'al-aseel' ); ?>" class="regular-text"></label></p>
@@ -136,7 +137,7 @@ final class AA_Reviews {
 		if ( ! isset( $_POST['aa_review_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['aa_review_nonce'] ), 'aa_review_save' ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		$rating = isset( $_POST['aa_rating'] ) ? max( 1, min( 5, (int) $_POST['aa_rating'] ) ) : 5;
+		$rating = isset( $_POST['aa_rating'] ) ? max( 0, min( 5, (int) $_POST['aa_rating'] ) ) : 5;
 		update_post_meta( $post_id, 'aa_rating', $rating );
 		update_post_meta( $post_id, 'aa_review_date', isset( $_POST['aa_review_date'] ) ? sanitize_text_field( wp_unslash( $_POST['aa_review_date'] ) ) : '' );
 		update_post_meta( $post_id, 'aa_review_source', isset( $_POST['aa_review_source'] ) ? sanitize_text_field( wp_unslash( $_POST['aa_review_source'] ) ) : '' );
@@ -160,7 +161,8 @@ final class AA_Reviews {
 	 */
 	public function column( $column, $post_id ) {
 		if ( 'aa_rating' === $column ) {
-			echo esc_html( str_repeat( '★', (int) get_post_meta( $post_id, 'aa_rating', true ) ) );
+			$stars = (int) get_post_meta( $post_id, 'aa_rating', true );
+			echo esc_html( $stars ? str_repeat( '★', $stars ) : '—' );
 		}
 	}
 
@@ -309,7 +311,11 @@ final class AA_Reviews {
 					$name   = get_the_title( $review );
 					?>
 					<figure class="aa-review">
-						<?php echo self::stars( $stars ? $stars : 5 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php if ( $stars > 0 ) : ?>
+							<?php echo self::stars( $stars ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php else : ?>
+							<span class="aa-review__quote" aria-hidden="true">&ldquo;</span>
+						<?php endif; ?>
 						<blockquote class="aa-review__text"><?php echo wp_kses_post( wpautop( $review->post_content ) ); ?></blockquote>
 						<figcaption class="aa-review__by">
 							<span class="aa-review__avatar" aria-hidden="true"><?php echo esc_html( function_exists( 'mb_substr' ) ? mb_strtoupper( mb_substr( $name, 0, 1 ) ) : strtoupper( substr( $name, 0, 1 ) ) ); ?></span>

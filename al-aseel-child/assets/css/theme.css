@@ -1421,3 +1421,4 @@ html body .aa-reviews__arrow[disabled] { opacity: 0.35; cursor: default; backgro
 	html body .aa-reviews__nav { display: none; }
 }
 html body .aa-reviews-band .aa-reviews__summary { background: #fff; }
+html body .aa-review__quote { display: block; height: 34px; font-family: Georgia, serif; font-size: 64px; line-height: 1; color: var(--aa-orange); }
