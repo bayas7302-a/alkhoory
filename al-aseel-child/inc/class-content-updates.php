@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class AA_Content_Updates {
 
-	const VERSION = 1;
+	const VERSION = 2;
 	const OPTION  = 'aa_content_updates';
 
 	/**
@@ -64,13 +64,61 @@ final class AA_Content_Updates {
 				'suppress_filters' => true,
 			)
 		);
-		foreach ( $parts as $part_id ) {
-			$this->update_part( (int) $part_id );
+		$done = (int) get_option( self::OPTION, 0 );
+		if ( $done < 1 ) {
+			foreach ( $parts as $part_id ) {
+				$this->update_part( (int) $part_id );
+			}
+		}
+		if ( $done < 2 ) {
+			$this->update_reviews();
 		}
 		if ( function_exists( 'aa_elementor_ready' ) && aa_elementor_ready() && isset( \Elementor\Plugin::instance()->files_manager ) ) {
 			\Elementor\Plugin::instance()->files_manager->clear_cache();
 		}
 		update_option( self::OPTION, self::VERSION );
+	}
+
+	/**
+	 * Update 2: star rating, service note and year for the reviews added in December 2026.
+	 */
+	private function update_reviews() {
+		$notes   = array(
+			'Niyas Nasirudeen' => array( 'Bird proofing', '2026' ),
+			'Sara Ameen'       => array( 'Pest control & bird spikes', '2026' ),
+			'Christina Avdou'  => array( 'Bird net installation', '2026' ),
+			'Seth Worrell'     => array( 'Bird spikes, townhouse', '2026' ),
+			'Jaya Ratnani'     => array( 'Bird spikes installation', '2026' ),
+			'M H'              => array( 'Pest control & pigeon control', '2026' ),
+			'Reza'             => array( 'Villa rooftop cleaning & netting', '2025' ),
+			'M C'              => array( 'Pest control', '2023' ),
+			'Joanna Varghese'  => array( '', '2026' ),
+			'Husni Elayyan'    => array( '', '2021' ),
+			'Ali Hussein'      => array( 'Pest control & disinfection', '2024' ),
+			'Chandy Jacob'     => array( 'Bird spikes', '2024' ),
+		);
+		$reviews = get_posts(
+			array(
+				'post_type'        => 'aa_review',
+				'post_status'      => 'any',
+				'numberposts'      => 100,
+				'suppress_filters' => true,
+			)
+		);
+		foreach ( $reviews as $review ) {
+			if ( '' === (string) get_post_meta( $review->ID, 'aa_rating', true ) ) {
+				update_post_meta( $review->ID, 'aa_rating', 5 );
+			}
+			if ( isset( $notes[ $review->post_title ] ) ) {
+				list( $note, $year ) = $notes[ $review->post_title ];
+				if ( '' === (string) get_post_meta( $review->ID, 'aa_review_source', true ) ) {
+					update_post_meta( $review->ID, 'aa_review_source', $note );
+				}
+				if ( '' === (string) get_post_meta( $review->ID, 'aa_review_date', true ) ) {
+					update_post_meta( $review->ID, 'aa_review_date', $year );
+				}
+			}
+		}
 	}
 
 	/**

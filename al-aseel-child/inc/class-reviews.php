@@ -74,7 +74,7 @@ final class AA_Reviews {
 				'show_in_rest'  => true,
 				'menu_position' => 27,
 				'menu_icon'     => 'dashicons-star-filled',
-				'supports'      => array( 'title', 'editor', 'page-attributes' ),
+				'supports'      => array( 'title', 'editor', 'page-attributes', 'custom-fields' ),
 			)
 		);
 		foreach ( array( 'aa_rating' => 'integer', 'aa_review_date' => 'string', 'aa_review_source' => 'string' ) as $key => $type ) {
@@ -176,21 +176,14 @@ final class AA_Reviews {
 			'aa_reviews',
 			array(
 				'title'       => __( 'Reviews', 'al-aseel' ),
-				'description' => __( 'Overall rating and review count shown above the reviews (leave empty to hide). The link is used for the "Read more reviews" button.', 'al-aseel' ),
+				'description' => __( 'Reviews are added under Reviews in the admin menu. The link below is used for the "Read more reviews" button (leave empty to hide it).', 'al-aseel' ),
 				'priority'    => 161,
 			)
 		);
 		$wp_customize->add_setting( 'aa_reviews_band', array( 'default' => true, 'sanitize_callback' => 'rest_sanitize_boolean' ) );
 		$wp_customize->add_control( 'aa_reviews_band', array( 'label' => __( 'Show reviews above the footer on every page', 'al-aseel' ), 'section' => 'aa_reviews', 'type' => 'checkbox' ) );
-		$fields = array(
-			'aa_google_rating'  => array( __( 'Average rating (e.g. 4.9)', 'al-aseel' ), 'sanitize_text_field' ),
-			'aa_google_count'   => array( __( 'Number of reviews', 'al-aseel' ), 'absint' ),
-			'aa_google_profile' => array( __( 'Link for "Read more reviews" (optional)', 'al-aseel' ), 'esc_url_raw' ),
-		);
-		foreach ( $fields as $id => $field ) {
-			$wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => $field[1] ) );
-			$wp_customize->add_control( $id, array( 'label' => $field[0], 'section' => 'aa_reviews', 'type' => 'aa_google_profile' === $id ? 'url' : 'text' ) );
-		}
+		$wp_customize->add_setting( 'aa_google_profile', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
+		$wp_customize->add_control( 'aa_google_profile', array( 'label' => __( 'Link for "Read more reviews" (optional)', 'al-aseel' ), 'section' => 'aa_reviews', 'type' => 'url' ) );
 	}
 
 	/**
@@ -265,8 +258,6 @@ final class AA_Reviews {
 		if ( ! $reviews ) {
 			return '';
 		}
-		$rating  = (string) get_theme_mod( 'aa_google_rating', '' );
-		$count   = (int) get_theme_mod( 'aa_google_count', 0 );
 		$profile = (string) get_theme_mod( 'aa_google_profile', '' );
 
 		ob_start();
@@ -278,23 +269,6 @@ final class AA_Reviews {
 					<p class="aa-reviews__eyebrow"><?php esc_html_e( 'Customer reviews', 'al-aseel' ); ?></p>
 					<h2 class="aa-reviews__title" id="aa-reviews-title"><?php echo esc_html( $atts['title'] ); ?></h2>
 				</div>
-				<?php if ( '' !== $rating ) : ?>
-					<div class="aa-reviews__summary">
-						<span class="aa-reviews__score"><?php echo esc_html( $rating ); ?></span>
-						<span class="aa-reviews__meta">
-							<?php echo self::stars( (float) $rating ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span>
-							<?php
-							echo esc_html(
-								$count
-									? sprintf( /* translators: %d: number of reviews */ _n( 'Based on %d review', 'Based on %d reviews', $count, 'al-aseel' ), $count )
-									: __( 'Average customer rating', 'al-aseel' )
-							);
-							?>
-							</span>
-						</span>
-					</div>
-				<?php endif; ?>
 			</div>
 			<?php if ( $slider ) : ?>
 				<div class="aa-reviews__nav">
