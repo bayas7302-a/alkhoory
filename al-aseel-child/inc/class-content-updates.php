@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class AA_Content_Updates {
 
-	const VERSION = 6;
+	const VERSION = 7;
 	const OPTION  = 'aa_content_updates';
 
 	/**
@@ -73,6 +73,14 @@ final class AA_Content_Updates {
 		}
 		if ( $done < 3 ) {
 			$this->update_reviews();
+		}
+		if ( $done < 7 ) {
+			// 7: remove the "Website by …" credit from the footer.
+			foreach ( $parts as $part_id ) {
+				if ( 'footer' === get_post_meta( (int) $part_id, '_aa_location', true ) ) {
+					$this->remove_credit( (int) $part_id );
+				}
+			}
 		}
 		if ( $done < 5 ) {
 			// 5: Facebook / Instagram icons under the footer's logo text.
@@ -152,6 +160,40 @@ final class AA_Content_Updates {
 					update_post_meta( $review->ID, 'aa_review_date', $year );
 				}
 			}
+		}
+	}
+
+	/**
+	 * Delete text widgets that only hold the "Website by Soharon Infotech" credit.
+	 *
+	 * @param int $post_id Footer part ID.
+	 */
+	private function remove_credit( $post_id ) {
+		$raw  = get_post_meta( $post_id, '_elementor_data', true );
+		$data = is_array( $raw ) ? $raw : json_decode( (string) $raw, true );
+		if ( ! is_array( $data ) ) {
+			return;
+		}
+		$removed = false;
+		$walk    = function ( array $elements ) use ( &$walk, &$removed ) {
+			$out = array();
+			foreach ( $elements as $element ) {
+				$editor = isset( $element['settings']['editor'] ) ? wp_strip_all_tags( (string) $element['settings']['editor'] ) : '';
+				if ( isset( $element['widgetType'] ) && 'text-editor' === $element['widgetType'] && preg_match( '/^\s*Website by Soharon Infotech\s*$/i', $editor ) ) {
+					$removed = true;
+					continue;
+				}
+				if ( ! empty( $element['elements'] ) && is_array( $element['elements'] ) ) {
+					$element['elements'] = $walk( $element['elements'] );
+				}
+				$out[] = $element;
+			}
+			return $out;
+		};
+		$data = $walk( $data );
+		if ( $removed ) {
+			update_post_meta( $post_id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+			delete_post_meta( $post_id, '_elementor_css' );
 		}
 	}
 
