@@ -1423,3 +1423,20 @@ html body .aa-reviews__arrow[disabled] { opacity: 0.35; cursor: default; backgro
 html body .aa-reviews-band .aa-reviews__summary { background: #fff; }
 html body .aa-review__quote { display: block; height: 34px; font-family: Georgia, serif; font-size: 64px; line-height: 1; color: var(--aa-orange); }
 html body .aa-review__by, html body .aa-review__by strong, html body .aa-review__meta { font-style: normal; }
+
+/* Social icons ([aa_social], footer, mobile menu) */
+html body .aa-social { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+html body .aa-social li { margin: 0; padding: 0; list-style: none; }
+html body .aa-social__link {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 40px; height: 40px; border-radius: 50%; line-height: 0;
+	background: rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none;
+	transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+html body .aa-social__link svg { display: block; width: 18px; height: 18px; }
+html body .aa-social__link:hover,
+html body .aa-social__link:focus-visible { background: var(--aa-orange); color: #fff; transform: translateY(-2px); }
+html body .aa-social--dark .aa-social__link { background: var(--aa-light); color: var(--aa-navy); }
+html body .aa-social--dark .aa-social__link:hover,
+html body .aa-social--dark .aa-social__link:focus-visible { background: var(--aa-orange); color: #fff; }
+html body .aa-offcanvas__foot .aa-social { justify-content: center; margin-top: 6px; }

@@ -168,7 +168,7 @@
         "widgetType": "text-editor",
         "isInner": false,
         "settings": {
-         "editor": "<p>Bird control and pest control specialists serving homes and businesses in Dubai since 2012.</p>",
+         "editor": "<p>Bird control and pest control specialists serving homes and businesses in Dubai since 2012.</p>\n[aa_social]",
          "text_color": "rgba(255,255,255,0.65)",
          "typography_typography": "custom",
          "typography_font_family": "Barlow",

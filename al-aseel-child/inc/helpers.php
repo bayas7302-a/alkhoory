@@ -220,6 +220,7 @@ function aa_nav_markup( $args = array() ) {
 						<?php if ( $args['phone'] ) : ?>
 							<a class="aa-offcanvas__phone" href="<?php echo esc_url( $args['phone_url'] ); ?>"><?php echo esc_html( $args['phone'] ); ?></a>
 						<?php endif; ?>
+						<?php echo class_exists( 'AA_Social' ) ? AA_Social::markup( 'light' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</div>
 				<?php endif; ?>
 			</div>

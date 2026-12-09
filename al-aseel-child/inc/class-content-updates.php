@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class AA_Content_Updates {
 
-	const VERSION = 4;
+	const VERSION = 5;
 	const OPTION  = 'aa_content_updates';
 
 	/**
@@ -73,6 +73,14 @@ final class AA_Content_Updates {
 		}
 		if ( $done < 3 ) {
 			$this->update_reviews();
+		}
+		if ( $done < 5 ) {
+			// 5: Facebook / Instagram icons under the footer's logo text.
+			foreach ( $parts as $part_id ) {
+				if ( 'footer' === get_post_meta( (int) $part_id, '_aa_location', true ) ) {
+					$this->add_footer_social( (int) $part_id );
+				}
+			}
 		}
 		if ( function_exists( 'aa_elementor_ready' ) && aa_elementor_ready() && isset( \Elementor\Plugin::instance()->files_manager ) ) {
 			\Elementor\Plugin::instance()->files_manager->clear_cache();
@@ -144,6 +152,53 @@ final class AA_Content_Updates {
 					update_post_meta( $review->ID, 'aa_review_date', $year );
 				}
 			}
+		}
+	}
+
+	/**
+	 * Append [aa_social] to the text under the footer logo (the column with the logo image).
+	 *
+	 * @param int $post_id Footer part ID.
+	 */
+	private function add_footer_social( $post_id ) {
+		$raw  = get_post_meta( $post_id, '_elementor_data', true );
+		$data = is_array( $raw ) ? $raw : json_decode( (string) $raw, true );
+		if ( ! is_array( $data ) || false !== strpos( wp_json_encode( $data ), '[aa_social' ) ) {
+			return;
+		}
+		$added = false;
+		$walk  = function ( array $elements ) use ( &$walk, &$added ) {
+			foreach ( $elements as &$element ) {
+				if ( $added ) {
+					break;
+				}
+				$kids = isset( $element['elements'] ) && is_array( $element['elements'] ) ? $element['elements'] : array();
+				$types = array_map(
+					static function ( $kid ) {
+						return isset( $kid['widgetType'] ) ? $kid['widgetType'] : '';
+					},
+					$kids
+				);
+				if ( in_array( 'image', $types, true ) && in_array( 'text-editor', $types, true ) ) {
+					foreach ( $element['elements'] as &$kid ) {
+						if ( isset( $kid['widgetType'] ) && 'text-editor' === $kid['widgetType'] ) {
+							$kid['settings']['editor'] = ( isset( $kid['settings']['editor'] ) ? $kid['settings']['editor'] : '' ) . "\n[aa_social]";
+							$added                     = true;
+							break;
+						}
+					}
+					unset( $kid );
+				} elseif ( $kids ) {
+					$element['elements'] = $walk( $kids );
+				}
+			}
+			unset( $element );
+			return $elements;
+		};
+		$data = $walk( $data );
+		if ( $added ) {
+			update_post_meta( $post_id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+			delete_post_meta( $post_id, '_elementor_css' );
 		}
 	}
 

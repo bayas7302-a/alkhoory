@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AA_THEME_VERSION', '1.16.0' );
+define( 'AA_THEME_VERSION', '1.17.0' );
 define( 'AA_THEME_DIR', get_stylesheet_directory() );
 define( 'AA_THEME_URI', get_stylesheet_directory_uri() );
 
@@ -23,6 +23,7 @@ require_once AA_THEME_DIR . '/inc/class-seo.php';
 require_once AA_THEME_DIR . '/inc/class-content-updates.php';
 require_once AA_THEME_DIR . '/inc/class-reviews.php';
 require_once AA_THEME_DIR . '/inc/class-map.php';
+require_once AA_THEME_DIR . '/inc/class-social.php';
 
 AA_Site_Parts::instance();
 AA_Seeder::instance();
@@ -34,3 +35,4 @@ AA_SEO::instance();
 AA_Content_Updates::instance();
 AA_Reviews::instance();
 AA_Map::instance();
+AA_Social::instance();
