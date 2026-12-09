@@ -70,7 +70,7 @@ while ( have_posts() ) :
 					<ul class="aa-side-links">
 						<?php
 						$aa_services = array(
-							__( 'Pigeon Net for Balcony', 'al-aseel' )   => '/pigeon-net-for-balcony-in-dubai-uae/',
+							__( 'Bird Net Installation', 'al-aseel' )  => '/pigeon-net-for-balcony-in-dubai-uae/',
 							__( 'Bird Spikes Installation', 'al-aseel' ) => '/bird-spikes-installation/',
 							__( 'Bird Wire System', 'al-aseel' )         => '/bird-wire-system/',
 						);

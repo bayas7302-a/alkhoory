@@ -83,7 +83,7 @@ function aa_default_menu_items() {
 			'title'    => __( 'Bird Control', 'al-aseel' ),
 			'url'      => '/birds/',
 			'children' => array(
-				array( 'title' => __( 'Pigeon Net for Balcony', 'al-aseel' ), 'url' => '/pigeon-net-for-balcony-in-dubai-uae/' ),
+				array( 'title' => __( 'Bird Net Installation', 'al-aseel' ), 'url' => '/pigeon-net-for-balcony-in-dubai-uae/' ),
 				array( 'title' => __( 'Bird Spikes Installation', 'al-aseel' ), 'url' => '/bird-spikes-installation/' ),
 				array( 'title' => __( 'Bird Wire System', 'al-aseel' ), 'url' => '/bird-wire-system/' ),
 			),

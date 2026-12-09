@@ -11,7 +11,7 @@ get_header();
 
 $aa_links = array(
 	__( 'Bird Control', 'al-aseel' )          => '/birds/',
-	__( 'Pigeon Net for Balcony', 'al-aseel' ) => '/pigeon-net-for-balcony-in-dubai-uae/',
+	__( 'Bird Net Installation', 'al-aseel' ) => '/pigeon-net-for-balcony-in-dubai-uae/',
 	__( 'Bird Spikes', 'al-aseel' )           => '/bird-spikes-installation/',
 	__( 'Pest Control', 'al-aseel' )          => '/pest-control/',
 	__( 'Anti Termite', 'al-aseel' )          => '/anti-termite-control-dubai/',

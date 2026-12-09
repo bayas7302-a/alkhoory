@@ -8,7 +8,7 @@
  * Update 1 (Dec 2026):
  * - Bird Repellent Gel is no longer offered: its links are removed.
  * - Services moved back to the old site's URLs: /anti-termite-control-dubai/ and
- *   /pigeon-net-for-balcony-in-dubai-uae/ ("Pigeon Net for Balcony").
+ *   /pigeon-net-for-balcony-in-dubai-uae/ (labelled "Bird Net Installation").
  * - Sanitization & Disinfectant is added to the "Our services" list.
  *
  * @package AlAseel
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class AA_Content_Updates {
 
-	const VERSION = 5;
+	const VERSION = 6;
 	const OPTION  = 'aa_content_updates';
 
 	/**
@@ -65,8 +65,8 @@ final class AA_Content_Updates {
 			)
 		);
 		$done = (int) get_option( self::OPTION, 0 );
-		if ( $done < 1 || $done < 4 ) {
-			// 1: Gel removed / service URLs; 4: landline number removed from header and footer.
+		if ( $done < 6 ) {
+			// 1: Gel removed / service URLs; 4: landline removed; 6: "Bird Net Installation" label.
 			foreach ( $parts as $part_id ) {
 				$this->update_part( (int) $part_id );
 			}
@@ -265,7 +265,7 @@ final class AA_Content_Updates {
 			)
 		);
 		$labels = array(
-			'Bird Net Installation'  => __( 'Pigeon Net for Balcony', 'al-aseel' ),
+			'Pigeon Net for Balcony' => __( 'Bird Net Installation', 'al-aseel' ),
 			'Anti-Termite Treatment' => __( 'Anti Termite', 'al-aseel' ),
 		);
 		$has_pest = false;
