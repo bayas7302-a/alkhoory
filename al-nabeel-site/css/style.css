@@ -118,16 +118,16 @@ ul, ol { list-style: none; }
 .header__sub img { height: 34px; width: auto; max-width: none; transition: height .7s var(--ease); }
 .header.is-scrolled .header__sep { height: 26px; }
 .header.is-scrolled .header__sub img { height: 22px; }
-.header__logo { position: relative; display: block; flex: none; width: 94px; height: 74px; transition: width .7s var(--ease), height .7s var(--ease); }
+.header__logo { position: relative; display: block; flex: none; width: 94px; height: 68px; transition: width .7s var(--ease), height .7s var(--ease); }
 .header__logo img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; transition: transform .7s var(--ease); }
 .header__mark { width: 72px; height: 49px; transform: translate(8.5px, 0); }
-.header__word { width: 94px; height: 16px; transform: translate(0, 58.5px); }
+.header__word { width: 94px; height: 8.5px; transform: translate(0, 59px); }
 .header__line { max-width: var(--container); margin: 0 auto; height: 1px; background: var(--c-line); transform-origin: left; transition: opacity .5s; }
 .header.is-scrolled { background: rgba(14, 36, 22, .96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .header.is-scrolled .header__inner { height: 80px; }
-.header.is-scrolled .header__logo { width: 144px; height: 30px; }
+.header.is-scrolled .header__logo { width: 168px; height: 30px; }
 .header.is-scrolled .header__mark { transform: translate(0, 0) scale(.6); }
-.header.is-scrolled .header__word { transform: translate(50px, 7px) scale(1); }
+.header.is-scrolled .header__word { transform: translate(53px, 9.6px) scale(1.22); }
 .header.is-scrolled .header__line { opacity: 0; }
 .header.is-hidden { transform: translateY(-100%); }
 .header { transition: transform .5s var(--ease), background-color .5s var(--ease); }
@@ -465,7 +465,7 @@ ul, ol { list-style: none; }
 /* footer brand: [Al Nabeel wordmark] — [emblem] — [i-diamonds], centred */
 .footer__brand { display: flex; align-items: center; justify-content: center; gap: 30px; }
 .footer__brand img { max-width: none; display: block; }
-.footer__word { width: 176px; height: 30px; }
+.footer__word { width: 188px; height: 17px; }
 .footer__emblem { position: relative; display: block; padding: 0 30px; }
 .footer__emblem::before, .footer__emblem::after { content: ""; position: absolute; top: 50%; width: 1px; height: 46px; margin-top: -23px; background: var(--c-gold-line); }
 .footer__emblem::before { left: 0; }
@@ -570,12 +570,12 @@ ul, ol { list-style: none; }
   .marble__img, .marble__img--offset { height: 280px; margin-top: 0; }
   .marble__services { padding-top: 56px; }
   .marble__cta { justify-content: flex-start; margin-top: 44px; }
-  .header__logo { width: 70px; height: 55px; }
+  .header__logo { width: 70px; height: 50px; }
   .header__mark { transform: translate(6.3px, 0) scale(.745); }
-  .header__word { transform: translate(0, 43.6px) scale(.745); }
-  .header.is-scrolled .header__logo { width: 152px; height: 32px; }
+  .header__word { transform: translate(0, 44px) scale(.745); }
+  .header.is-scrolled .header__logo { width: 164px; height: 32px; }
   .header.is-scrolled .header__mark { transform: translate(0, 0) scale(.653); }
-  .header.is-scrolled .header__word { transform: translate(58px, 8px) scale(1); }
+  .header.is-scrolled .header__word { transform: translate(57px, 11.3px) scale(1.12); }
   .hero { min-height: 0; }
   .hero__inner { padding-top: 130px; padding-bottom: 80px; }
   .hero__lead { font-size: 16px; line-height: 28px; }
@@ -614,7 +614,7 @@ ul, ol { list-style: none; }
   .footer__top { align-items: center; }
   .footer__bottom { flex-direction: column; align-items: center; text-align: center; }
   .footer__brand { gap: 14px; }
-  .footer__word { width: 112px; height: 19px; }
+  .footer__word { width: 122px; height: 11px; }
   .footer__emblem { padding: 0 14px; }
   .footer__emblem::before, .footer__emblem::after { height: 34px; margin-top: -17px; }
   .footer__mark { width: 60px; height: 41px; }
@@ -642,9 +642,12 @@ ul, ol { list-style: none; }
 
 /* very narrow phones */
 @media (max-width: 400px) {
+  .header.is-scrolled .header__logo { width: 148px; }
+  .header.is-scrolled .header__mark { transform: translate(0, 0) scale(.6); }
+  .header.is-scrolled .header__word { transform: translate(51px, 11.5px) scale(1); }
   .footer__brand { gap: 10px; }
   .footer__emblem { padding: 0 10px; }
-  .footer__word { width: 100px; height: 17px; }
+  .footer__word { width: 108px; height: 9.8px; }
   .footer__mark { width: 52px; height: 35px; }
   .footer__sub img { height: 18px; }
   .header__brand { gap: 12px; }
