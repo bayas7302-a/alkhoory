@@ -1,0 +1,21 @@
+<?php
+/**
+ * Mabani Steel — Hello Elementor child theme.
+ *
+ * @package Mabani
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'MB_VERSION', '1.0.0' );
+define( 'MB_DIR', get_stylesheet_directory() );
+define( 'MB_URI', get_stylesheet_directory_uri() );
+
+require MB_DIR . '/inc/data.php';
+require MB_DIR . '/inc/helpers.php';
+require MB_DIR . '/inc/setup.php';
+require MB_DIR . '/inc/post-types.php';
+require MB_DIR . '/inc/forms.php';
+require MB_DIR . '/inc/admin.php';
+require MB_DIR . '/inc/installer.php';
+require MB_DIR . '/inc/redirects.php';
