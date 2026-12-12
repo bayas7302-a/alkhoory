@@ -57,34 +57,44 @@ $pages   = mb_pages();
 		</div>
 
 		<button class="mb-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mb-mobile" data-burger>
-			<span></span><span></span><span></span>
+			<span class="mb-burger__label" aria-hidden="true"><em>Menu</em><em>Close</em></span>
+			<span class="mb-burger__icon" aria-hidden="true"><i></i><i></i></span>
 		</button>
 	</div>
 </header>
 
-<div class="mb-mobile" id="mb-mobile" data-mobile hidden>
+<div class="mb-mobile" id="mb-mobile" data-mobile data-lenis-prevent hidden>
 	<div class="mb-mobile__inner">
 		<ul class="mb-mobile__list">
-			<li data-mitem><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
-			<?php foreach ( mb_nav() as $i => $item ) : ?>
-				<?php list( $label, $key, $children ) = $item; ?>
-				<li data-mitem>
+			<?php
+			$mb_mitems = array_merge( array( array( 'Home', 'home', array() ) ), mb_nav() );
+			foreach ( $mb_mitems as $i => $item ) :
+				list( $label, $key, $children ) = $item;
+				$num    = str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT );
+				$active = ( $key === $current || in_array( $current, $children, true ) ) ? ' is-active' : '';
+				?>
+				<li class="mb-mobile__item<?php echo esc_attr( $active ); ?>" data-mitem>
 					<?php if ( $children ) : ?>
-						<button type="button" class="mb-mobile__toggle" aria-expanded="false"><?php echo esc_html( $label ); ?><span aria-hidden="true">+</span></button>
-						<ul class="mb-mobile__sub">
-							<?php foreach ( $children as $c ) : ?>
-								<li><a href="<?php echo esc_url( mb_url( $c ) ); ?>"><?php echo esc_html( $pages[ $c ][1] ); ?></a></li>
-							<?php endforeach; ?>
-						</ul>
+						<button type="button" class="mb-mobile__link mb-mobile__toggle" aria-expanded="false"><span class="mb-mobile__num"><?php echo esc_html( $num ); ?></span><span class="mb-mobile__mask"><span class="mb-mobile__txt"><?php echo esc_html( $label ); ?></span></span><span class="mb-mobile__plus" aria-hidden="true"></span></button>
+						<div class="mb-mobile__sub">
+							<ul>
+								<?php foreach ( $children as $c ) : ?>
+									<li><a href="<?php echo esc_url( mb_url( $c ) ); ?>"<?php echo $c === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $pages[ $c ][1] ); ?></a></li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
 					<?php else : ?>
-						<a href="<?php echo esc_url( mb_url( $key ) ); ?>"><?php echo esc_html( $label ); ?></a>
+						<a class="mb-mobile__link" href="<?php echo esc_url( 'home' === $key ? home_url( '/' ) : mb_url( $key ) ); ?>"<?php echo $key === $current ? ' aria-current="page"' : ''; ?>><span class="mb-mobile__num"><?php echo esc_html( $num ); ?></span><span class="mb-mobile__mask"><span class="mb-mobile__txt"><?php echo esc_html( $label ); ?></span></span></a>
 					<?php endif; ?>
 				</li>
 			<?php endforeach; ?>
 		</ul>
 		<div class="mb-mobile__foot" data-mitem>
 			<?php echo mb_btn( 'Request a Quote', 'quote', 'primary' ); // phpcs:ignore ?>
-			<p><a href="<?php echo esc_url( mb_url( 'mailto' ) ); ?>"><?php echo esc_html( mb_contact()['email'] ); ?></a><br><a href="<?php echo esc_url( mb_url( 'tel' ) ); ?>"><?php echo esc_html( mb_contact()['phone'] ); ?></a></p>
+			<div class="mb-mobile__contact">
+				<a href="<?php echo esc_url( mb_url( 'mailto' ) ); ?>"><?php echo esc_html( mb_contact()['email'] ); ?></a>
+				<a href="<?php echo esc_url( mb_url( 'tel' ) ); ?>"><?php echo esc_html( mb_contact()['phone'] ); ?></a>
+			</div>
 		</div>
 	</div>
 </div>

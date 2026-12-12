@@ -238,18 +238,32 @@
 		var header = $('[data-header]');
 		var top = $('[data-top]');
 		if (!header) return;
-		var last = 0;
-		var onScroll = function () {
-			var y = window.pageYOffset;
-			header.classList.toggle('is-scrolled', y > 10);
-			var menuOpen = document.body.classList.contains('mb-menu-open') || $('.mb-nav__item.is-open');
-			if (!menuOpen) header.classList.toggle('is-hidden', y > 320 && y > last + 4);
-			if (y < last - 4) header.classList.remove('is-hidden');
-			last = y;
-			if (top) top.classList.toggle('is-visible', y > 900);
+		var last = window.pageYOffset, travel = 0, hidden = false, scrolled = false, ticking = false;
+		var TOL = 10; // px of travel in one direction before the header reacts
+		var setHidden = function (h) { if (h !== hidden) { hidden = h; header.classList.toggle('is-hidden', h); } };
+		var locked = function () {
+			return document.body.classList.contains('mb-menu-open') || $('.mb-nav__item.is-open') || header.contains(document.activeElement);
 		};
+		var update = function () {
+			ticking = false;
+			var y = Math.max(0, window.pageYOffset);
+			var d = y - last;
+			last = y;
+			// Hysteresis so the shrink never toggles back and forth near the top.
+			if (!scrolled && y > 40) { scrolled = true; header.classList.add('is-scrolled'); }
+			else if (scrolled && y < 8) { scrolled = false; header.classList.remove('is-scrolled'); }
+			if (top) top.classList.toggle('is-visible', y > 900);
+			if (locked() || y < header.offsetHeight * 2) { travel = 0; setHidden(false); return; }
+			if (d === 0) return;
+			// Accumulate distance in the current direction; reset when the direction flips.
+			travel = (d > 0) === (travel > 0) ? travel + d : d;
+			if (travel > TOL) setHidden(true);
+			else if (travel < -TOL) setHidden(false);
+		};
+		var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 		window.addEventListener('scroll', onScroll, { passive: true });
-		onScroll();
+		header.addEventListener('focusin', function () { setHidden(false); });
+		update();
 		if (top) top.addEventListener('click', function () { if (lenis) lenis.scrollTo(0, { duration: 1.6 }); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
 	}
 
@@ -316,25 +330,62 @@
 	function initMobile() {
 		var burger = $('[data-burger]');
 		var panel = $('[data-mobile]');
+		var header = $('[data-header]');
 		if (!burger || !panel) return;
 		var items = $$('[data-mitem]', panel);
+		var timer;
+		var isOpen = function () { return burger.getAttribute('aria-expanded') === 'true'; };
 		var toggle = function (force) {
-			var open = typeof force === 'boolean' ? force : burger.getAttribute('aria-expanded') !== 'true';
+			var open = typeof force === 'boolean' ? force : !isOpen();
+			if (open === isOpen() && typeof force === 'boolean') return;
+			clearTimeout(timer);
+			// Reveal from the burger's position.
+			var r = burger.getBoundingClientRect();
+			var pr = panel.getBoundingClientRect();
+			panel.style.setProperty('--mx', (r.left + r.width - 22 - (open ? 0 : pr.left)) + 'px');
+			panel.style.setProperty('--my', (r.top + r.height / 2 - (pr.top || 0)) + 'px');
 			burger.setAttribute('aria-expanded', open ? 'true' : 'false');
 			burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-			if (open) panel.hidden = false;
-			requestAnimationFrame(function () { panel.classList.toggle('is-open', open); });
+			if (header) header.classList.remove('is-hidden');
 			document.body.classList.toggle('mb-menu-open', open);
 			if (lenis) open ? lenis.stop() : lenis.start();
-			items.forEach(function (it, i) { it.style.transitionDelay = open ? (0.25 + i * 0.05) + 's' : '0s'; });
-			if (!open) setTimeout(function () { if (burger.getAttribute('aria-expanded') !== 'true') panel.hidden = true; }, 700);
+			if (open) {
+				panel.hidden = false;
+				panel.scrollTop = 0;
+				items.forEach(function (it, i) {
+					it.style.transitionDelay = (0.3 + i * 0.055) + 's';
+					var t = $('.mb-mobile__txt', it);
+					if (t) t.style.transitionDelay = (0.3 + i * 0.055) + 's';
+				});
+				requestAnimationFrame(function () { requestAnimationFrame(function () { panel.classList.add('is-open'); }); });
+			} else {
+				items.forEach(function (it) {
+					it.style.transitionDelay = '0s';
+					var t = $('.mb-mobile__txt', it);
+					if (t) t.style.transitionDelay = '0s';
+				});
+				panel.classList.remove('is-open');
+				timer = setTimeout(function () {
+					if (!isOpen()) {
+						panel.hidden = true;
+						$$('.mb-mobile__toggle', panel).forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+					}
+				}, 800);
+			}
 		};
 		burger.addEventListener('click', function () { toggle(); });
-		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { toggle(false); burger.focus(); } });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { toggle(false); burger.focus(); } });
 		$$('.mb-mobile__toggle', panel).forEach(function (b) {
-			b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
+			b.addEventListener('click', function () {
+				var willOpen = b.getAttribute('aria-expanded') !== 'true';
+				// One section open at a time.
+				$$('.mb-mobile__toggle', panel).forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
+				b.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+			});
 		});
-		window.addEventListener('resize', function () { if (window.innerWidth > 1140) toggle(false); });
+		// Following a link closes the menu (also for same-page anchors).
+		$$('a', panel).forEach(function (a) { a.addEventListener('click', function () { toggle(false); }); });
+		window.addEventListener('resize', function () { if (window.innerWidth > 1140 && isOpen()) toggle(false); });
 	}
 
 	/* ------------------------------------------------------------------
