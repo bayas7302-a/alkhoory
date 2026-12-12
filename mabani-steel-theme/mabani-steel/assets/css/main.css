@@ -218,8 +218,12 @@ html.js:not(.mb-ready) [data-step] { opacity: 0; }
 	opacity: 0; visibility: hidden; transform: translateY(4px);
 	transition: opacity .2s ease, transform .2s ease, visibility .2s;
 }
-.mb-sub::before { content: ''; position: absolute; left: 0; right: 0; top: -26px; height: 26px; }
+.mb-sub::before { content: ''; position: absolute; left: -12px; right: -12px; top: -30px; height: 30px; }
 .mb-nav__item.is-open > .mb-sub { opacity: 1; visibility: visible; transform: none; }
+/* CSS fallback so dropdowns open on hover/keyboard focus even before or without JS */
+@media (any-hover: hover) {
+	.mb-nav__item.has-sub:hover > .mb-sub { opacity: 1; visibility: visible; transform: none; }
+}
 .mb-sub a { display: block; padding: 10px 20px; font-size: 14.5px; font-weight: 400; color: var(--charcoal); white-space: nowrap; transition: color .15s, background .15s; }
 .mb-sub a:hover, .mb-sub a:focus-visible { color: var(--crimson); background: var(--surface); }
 .mb-sub a[aria-current] { color: var(--crimson); font-weight: 500; }

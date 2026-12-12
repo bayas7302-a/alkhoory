@@ -273,9 +273,14 @@
 		};
 		items.forEach(function (it) {
 			var btn = $('.mb-nav__link', it);
-			it.addEventListener('mouseenter', function () { if (!finePointer) return; clearTimeout(timer); open(it); });
-			it.addEventListener('mouseleave', function () { if (!finePointer) return; timer = setTimeout(function () { close(); }, 180); });
-			btn.addEventListener('click', function () { it.classList.contains('is-open') ? close() : open(it); });
+			// Hover for any mouse (also on touchscreen laptops); tap/click toggles for touch.
+			var isMouse = function (e) { return !e.pointerType || e.pointerType === 'mouse' || e.pointerType === 'pen'; };
+			it.addEventListener('pointerenter', function (e) { if (!isMouse(e)) return; clearTimeout(timer); it._hover = true; open(it); });
+			it.addEventListener('pointerleave', function (e) { if (!isMouse(e)) return; it._hover = false; timer = setTimeout(function () { if (!it._hover) close(); }, 250); });
+			btn.addEventListener('click', function () {
+				if (it._hover && it.classList.contains('is-open')) return; // already open via hover: keep it open
+				it.classList.contains('is-open') ? close() : open(it);
+			});
 			it.addEventListener('keydown', function (e) {
 				if (e.key === 'Escape') { close(); btn.focus(); }
 			});
