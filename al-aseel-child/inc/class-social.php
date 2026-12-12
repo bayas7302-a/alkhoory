@@ -56,6 +56,7 @@ final class AA_Social {
 	private function __construct() {
 		add_action( 'customize_register', array( $this, 'customizer' ) );
 		add_shortcode( 'aa_social', array( $this, 'shortcode' ) );
+		add_shortcode( 'aa_license', array( __CLASS__, 'license' ) );
 		add_filter( 'elementor/frontend/the_content', array( $this, 'expand_in_elementor' ) );
 		add_filter( 'aa_seo_same_as', array( $this, 'same_as' ) );
 	}
@@ -127,12 +128,19 @@ final class AA_Social {
 				'<li><a class="aa-social__link aa-social__link--%1$s" href="%2$s" target="_blank" rel="noopener me" aria-label="%3$s"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">%4$s</svg></a></li>',
 				esc_attr( $key ),
 				esc_url( $link[1] ),
-				/* translators: %s: network name */
-				esc_attr( sprintf( __( 'Al Aseel Services on %s', 'al-aseel' ), $link[0] ) ),
+				/* translators: 1: company name, 2: network name */
+				esc_attr( sprintf( __( '%1$s on %2$s', 'al-aseel' ), aa_contact( 'company' ), $link[0] ) ),
 				$link[2]
 			);
 		}
 		return $html . '</ul>';
+	}
+
+	/**
+	 * [aa_license]: "Licensed by Dubai Municipality · License No. …" with a shield icon.
+	 */
+	public static function license() {
+		return '<p class="aa-license"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z" fill="currentColor"/></svg><span>' . esc_html( aa_contact( 'license' ) ) . '</span></p>';
 	}
 
 	/**
@@ -151,6 +159,9 @@ final class AA_Social {
 	 * @param string $content HTML.
 	 */
 	public function expand_in_elementor( $content ) {
+		if ( false !== strpos( $content, '[aa_license]' ) ) {
+			$content = str_replace( '[aa_license]', self::license(), $content );
+		}
 		if ( false === strpos( $content, '[aa_social' ) ) {
 			return $content;
 		}

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AA_THEME_VERSION', '1.19.0' );
+define( 'AA_THEME_VERSION', '1.20.0' );
 define( 'AA_THEME_DIR', get_stylesheet_directory() );
 define( 'AA_THEME_URI', get_stylesheet_directory_uri() );
 

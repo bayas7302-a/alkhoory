@@ -147,14 +147,14 @@ final class AA_Seeder {
 					'tmp_name' => $tmp,
 				),
 				0,
-				'Al Aseel Services logo'
+				'Al Aseel Building Cleaning Services logo'
 			);
 			if ( is_wp_error( $id ) ) {
 				wp_delete_file( $tmp );
 				return 0;
 			}
 			update_post_meta( $id, '_aa_asset', 'logo.png' );
-			update_post_meta( $id, '_wp_attachment_image_alt', 'Al Aseel Services' );
+			update_post_meta( $id, '_wp_attachment_image_alt', 'Al Aseel Building Cleaning Services' );
 		}
 
 		if ( ! get_theme_mod( 'custom_logo' ) ) {

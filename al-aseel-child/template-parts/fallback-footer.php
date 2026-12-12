@@ -75,6 +75,7 @@ $aa_columns = array(
 		</div>
 		<div class="aa-footer-bottom">
 			<p>&copy; <?php echo esc_html( wp_date( 'Y' ) . ' ' . aa_contact( 'company' ) ); ?>. <?php esc_html_e( 'All rights reserved.', 'al-aseel' ); ?></p>
+			<p><?php echo esc_html( aa_contact( 'license' ) ); ?></p>
 		</div>
 	</div>
 </div>

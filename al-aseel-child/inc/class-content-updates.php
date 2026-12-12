@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class AA_Content_Updates {
 
-	const VERSION = 7;
+	const VERSION = 8;
 	const OPTION  = 'aa_content_updates';
 
 	/**
@@ -73,6 +73,12 @@ final class AA_Content_Updates {
 		}
 		if ( $done < 3 ) {
 			$this->update_reviews();
+		}
+		if ( $done < 8 ) {
+			// 8: company renamed to "Al Aseel Building Cleaning Services"; licence line in the footer.
+			foreach ( $parts as $part_id ) {
+				$this->rename_company( (int) $part_id );
+			}
 		}
 		if ( $done < 7 ) {
 			// 7: remove the "Website by …" credit from the footer.
@@ -159,6 +165,34 @@ final class AA_Content_Updates {
 				if ( '' === (string) get_post_meta( $review->ID, 'aa_review_date', true ) ) {
 					update_post_meta( $review->ID, 'aa_review_date', $year );
 				}
+			}
+		}
+	}
+
+	/**
+	 * Replace the old company name in a site part's texts and, in the footer, add [aa_license]
+	 * before [aa_social] under the logo text.
+	 *
+	 * @param int $post_id Site part ID.
+	 */
+	private function rename_company( $post_id ) {
+		$raw  = get_post_meta( $post_id, '_elementor_data', true );
+		$data = is_array( $raw ) ? $raw : json_decode( (string) $raw, true );
+		if ( ! is_array( $data ) ) {
+			return;
+		}
+		$json = wp_json_encode( $data );
+		$new  = preg_replace( '/\bAl[ -]?Aseel Services( UAE| Company)?\b/i', 'Al Aseel Building Cleaning Services', $json );
+		if ( 'footer' === get_post_meta( $post_id, '_aa_location', true ) && false === strpos( $new, '[aa_license]' ) ) {
+			if ( false !== strpos( $new, '[aa_social]' ) ) {
+				$new = preg_replace( '/(\\n)?\[aa_social\]/', '\\n[aa_license]$0', $new, 1 );
+			}
+		}
+		if ( $new !== $json ) {
+			$decoded = json_decode( $new, true );
+			if ( is_array( $decoded ) ) {
+				update_post_meta( $post_id, '_elementor_data', wp_slash( wp_json_encode( $decoded ) ) );
+				delete_post_meta( $post_id, '_elementor_css' );
 			}
 		}
 	}

@@ -137,7 +137,7 @@
           "url": "{{LOGO_URL}}",
           "id": "{{LOGO_ID}}",
           "size": "",
-          "alt": "Al Aseel Services",
+          "alt": "Al Aseel Building Cleaning Services",
           "source": "library"
          },
          "image_size": "full",
@@ -168,7 +168,7 @@
         "widgetType": "text-editor",
         "isInner": false,
         "settings": {
-         "editor": "<p>Bird control and pest control specialists serving homes and businesses in Dubai since 2012.</p>\n[aa_social]",
+         "editor": "<p>Bird control and pest control specialists serving homes and businesses in Dubai since 2012.</p>\n[aa_license]\n[aa_social]",
          "text_color": "rgba(255,255,255,0.65)",
          "typography_typography": "custom",
          "typography_font_family": "Barlow",
@@ -949,7 +949,7 @@
       "widgetType": "text-editor",
       "isInner": false,
       "settings": {
-       "editor": "<p>© [aa_year] Al Aseel Services. All rights reserved.</p>",
+       "editor": "<p>© [aa_year] Al Aseel Building Cleaning Services. All rights reserved.</p>",
        "text_color": "rgba(255,255,255,0.5)",
        "typography_typography": "custom",
        "typography_font_family": "Barlow",

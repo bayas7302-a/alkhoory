@@ -25,7 +25,9 @@ function aa_contact( $key ) {
 	$details = apply_filters(
 		'aa_contact_details',
 		array(
-			'company'        => 'Al Aseel Services',
+			'company'        => 'Al Aseel Building Cleaning Services',
+			'license'        => __( 'Licensed by Dubai Municipality · License No. 668121', 'al-aseel' ),
+			'license_no'     => '668121',
 			'email'          => 'alaseelservicesuae@gmail.com',
 			'mobile'         => '+971 52 777 3198',
 			'mobile_raw'     => '+971527773198',

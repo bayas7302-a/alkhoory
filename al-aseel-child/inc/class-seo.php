@@ -770,6 +770,16 @@ final class AA_SEO {
 						'https://www.facebook.com/Al.AseelCBPC/',
 					)
 				),
+				'hasCredential' => array(
+					'@type'              => 'EducationalOccupationalCredential',
+					'credentialCategory' => 'license',
+					'name'               => 'Dubai Municipality trade licence',
+					'identifier'         => aa_contact( 'license_no' ),
+					'recognizedBy'       => array(
+						'@type' => 'GovernmentOrganization',
+						'name'  => 'Dubai Municipality',
+					),
+				),
 				'contactPoint' => array(
 					'@type'       => 'ContactPoint',
 					'telephone'   => aa_contact( 'mobile_raw' ),
