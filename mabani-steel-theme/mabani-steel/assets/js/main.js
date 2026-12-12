@@ -287,6 +287,27 @@
 			it.addEventListener('focusout', function (e) { if (!it.contains(e.relatedTarget)) it.classList.remove('is-open'); });
 		});
 		document.addEventListener('click', function (e) { if (!e.target.closest('.mb-nav__item.has-sub')) close(); });
+
+		// Highlight that glides between dropdown items, following the pointer or keyboard focus.
+		$$('.mb-sub').forEach(function (sub) {
+			sub.classList.add('has-glide');
+			var shown = false;
+			var move = function (li) {
+				if (!shown) { // first item: appear in place rather than sliding in from the top
+					sub.classList.add('is-snap');
+					requestAnimationFrame(function () { requestAnimationFrame(function () { sub.classList.remove('is-snap'); }); });
+				}
+				sub.style.setProperty('--gy', li.offsetTop + 'px');
+				sub.style.setProperty('--gh', li.offsetHeight + 'px');
+				sub.style.setProperty('--go', '1');
+				shown = true;
+			};
+			var hide = function () { sub.style.setProperty('--go', '0'); shown = false; };
+			sub.addEventListener('pointerover', function (e) { var li = e.target.closest('li'); if (li && sub.contains(li)) move(li); });
+			sub.addEventListener('pointerleave', hide);
+			sub.addEventListener('focusin', function (e) { var li = e.target.closest('li'); if (li) move(li); });
+			sub.addEventListener('focusout', function (e) { if (!sub.contains(e.relatedTarget)) hide(); });
+		});
 	}
 
 	/* ------------------------------------------------------------------

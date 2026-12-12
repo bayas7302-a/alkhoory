@@ -40,8 +40,8 @@ $pages   = mb_pages();
 								<?php echo esc_html( $label ); ?>
 							</button>
 							<ul class="mb-sub" id="mb-sub-<?php echo (int) $i; ?>">
-								<?php foreach ( $children as $c ) : ?>
-									<li><a href="<?php echo esc_url( mb_url( $c ) ); ?>"<?php echo $c === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $pages[ $c ][1] ); ?></a></li>
+								<?php foreach ( array_values( $children ) as $n => $c ) : ?>
+									<li style="--i:<?php echo (int) $n; ?>"><a href="<?php echo esc_url( mb_url( $c ) ); ?>"<?php echo $c === $current ? ' aria-current="page"' : ''; ?>><span class="mb-sub__txt"><?php echo esc_html( $pages[ $c ][1] ); ?></span><svg class="mb-sub__arr" width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
 								<?php endforeach; ?>
 							</ul>
 						<?php else : ?>

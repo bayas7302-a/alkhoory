@@ -209,24 +209,70 @@ html.js:not(.mb-ready) [data-step] { opacity: 0; }
 .mb-nav__link svg { flex-shrink: 0; transition: transform .35s var(--ease); }
 .mb-nav__item.is-open > .mb-nav__link svg { transform: rotate(180deg); }
 
+/* Dropdown: a steel "shutter" that wipes down, a crimson rail drawn across the top,
+   items cascading in, and a highlight that glides between items as you move. */
+.mb-nav__item.has-sub::after { /* hover bridge across the gap to the panel */
+	content: ''; position: absolute; left: -12px; right: -12px; top: 100%; height: 30px; pointer-events: none;
+}
+.mb-nav__item.has-sub.is-open::after { pointer-events: auto; }
 .mb-sub {
-	position: absolute; top: calc(100% + 24px); left: 0;
-	min-width: 250px; padding: 8px 0;
+	position: absolute; top: calc(100% + 24px); left: 0; z-index: 5;
+	min-width: 260px; padding: 10px 0;
 	background: #fff;
-	border: 1px solid var(--line);
-	box-shadow: 0 8px 24px rgba(29, 30, 30, .08);
-	opacity: 0; visibility: hidden; transform: translateY(4px);
-	transition: opacity .2s ease, transform .2s ease, visibility .2s;
+	border: 1px solid var(--line); border-top: 0;
+	box-shadow: 0 18px 40px -12px rgba(29, 30, 30, .18);
+	visibility: hidden;
+	clip-path: inset(0 -40px 100% -40px);
+	transition: clip-path .32s var(--ease-in-out), visibility 0s .32s;
 }
-.mb-sub::before { content: ''; position: absolute; left: -12px; right: -12px; top: -30px; height: 30px; }
-.mb-nav__item.is-open > .mb-sub { opacity: 1; visibility: visible; transform: none; }
-/* CSS fallback so dropdowns open on hover/keyboard focus even before or without JS */
+.mb-sub::before { /* crimson rail */
+	content: ''; position: absolute; left: -1px; right: -1px; top: 0; height: 2px; background: var(--crimson);
+	transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
+}
+.mb-sub::after { /* gliding highlight */
+	content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--gh, 0px);
+	transform: translateY(var(--gy, 0px)); background: var(--surface);
+	box-shadow: inset 2px 0 0 var(--crimson);
+	opacity: var(--go, 0);
+	transition: transform .38s var(--ease), height .38s var(--ease), opacity .25s ease;
+	pointer-events: none;
+}
+.mb-sub.is-snap::after { transition: opacity .25s ease; }
+.mb-nav__item.is-open > .mb-sub {
+	visibility: visible;
+	clip-path: inset(0 -40px -60px -40px);
+	transition: clip-path .6s var(--ease), visibility 0s;
+}
+.mb-nav__item.is-open > .mb-sub::before { transform: scaleX(1); transition: transform .7s var(--ease) .12s; }
+/* CSS fallback so dropdowns open on hover even before or without JS */
 @media (any-hover: hover) {
-	.mb-nav__item.has-sub:hover > .mb-sub { opacity: 1; visibility: visible; transform: none; }
+	.mb-nav__item.has-sub:hover > .mb-sub { visibility: visible; clip-path: inset(0 -40px -60px -40px); transition: clip-path .6s var(--ease), visibility 0s; }
+	.mb-nav__item.has-sub:hover > .mb-sub::before { transform: scaleX(1); }
+	.mb-nav__item.has-sub:hover > .mb-sub > li { opacity: 1; transform: none; transition: opacity .45s ease, transform .6s var(--ease); transition-delay: calc(.06s + var(--i, 0) * .04s); }
 }
-.mb-sub a { display: block; padding: 10px 20px; font-size: 14.5px; font-weight: 400; color: var(--charcoal); white-space: nowrap; transition: color .15s, background .15s; }
-.mb-sub a:hover, .mb-sub a:focus-visible { color: var(--crimson); background: var(--surface); }
+.mb-sub > li {
+	position: relative; z-index: 1;
+	opacity: 0; transform: translateY(10px);
+	transition: opacity .15s ease, transform .15s ease;
+}
+.mb-nav__item.is-open > .mb-sub > li {
+	opacity: 1; transform: none;
+	transition: opacity .45s ease, transform .6s var(--ease);
+	transition-delay: calc(.06s + var(--i, 0) * .04s);
+}
+.mb-sub a {
+	display: flex; align-items: center; justify-content: space-between; gap: 24px;
+	padding: 11px 22px; font-size: 14.5px; font-weight: 400; color: var(--charcoal); white-space: nowrap;
+	transition: color .25s ease;
+}
+.mb-sub__txt { transition: transform .45s var(--ease); }
+.mb-sub__arr { flex: none; opacity: 0; transform: translateX(-10px); transition: opacity .25s ease, transform .45s var(--ease); }
+.mb-sub a:hover, .mb-sub a:focus-visible { color: var(--crimson); }
+.mb-sub a:hover .mb-sub__txt, .mb-sub a:focus-visible .mb-sub__txt { transform: translateX(6px); }
+.mb-sub a:hover .mb-sub__arr, .mb-sub a:focus-visible .mb-sub__arr { opacity: 1; transform: none; }
+.mb-sub:not(.has-glide) a:hover { background: var(--surface); }
 .mb-sub a[aria-current] { color: var(--crimson); font-weight: 500; }
+.mb-sub a[aria-current] .mb-sub__arr { opacity: 1; transform: none; }
 
 .mb-burger { display: none; width: 44px; height: 44px; position: relative; margin-left: auto; }
 .mb-burger span { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--charcoal); transition: transform .45s var(--ease), opacity .3s; }
@@ -847,6 +893,7 @@ html.mb-arrive .mb-transition span { transform: scaleY(1); transform-origin: top
 	*, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 	html.js:not(.mb-ready) [data-anim], html.js:not(.mb-ready) [data-split], html.js:not(.mb-ready) [data-item], html.js:not(.mb-ready) [data-step] { opacity: 1; }
 	.mb-cursor, .mb-transition { display: none !important; }
+	.mb-sub > li { transform: none !important; }
 }
 
 /* ---------- Print ---------- */
