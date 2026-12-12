@@ -34,6 +34,7 @@ function mb_pages() {
 		'careers'        => array( 'careers', 'Current Vacancies', 'careers' ),
 		'contact'        => array( 'contact', 'Office Locations', 'contact' ),
 		'quote'          => array( 'contact/request-a-quote', 'Request a Quote', 'request-a-quote' ),
+		'privacy'        => array( 'privacy-policy', 'Privacy Policy', 'privacy-policy' ),
 	);
 }
 

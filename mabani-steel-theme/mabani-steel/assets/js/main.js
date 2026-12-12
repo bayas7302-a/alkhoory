@@ -695,6 +695,23 @@
 	}
 
 	/* Hero video */
+	/* Legal page contents list: mark the section currently in view. */
+	function initToc() {
+		var links = $$('.mb-legal__toc a');
+		if (!links.length || !('IntersectionObserver' in window)) return;
+		var sticky = function () { return getComputedStyle(links[0].closest('.mb-legal__toc')).position === 'sticky'; };
+		var map = {};
+		links.forEach(function (a) { var h = document.getElementById(a.getAttribute('href').slice(1)); if (h) map[h.id] = a; });
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (en) {
+				if (!en.isIntersecting) return;
+				links.forEach(function (a) { a.classList.remove('is-current'); });
+				if (map[en.target.id] && sticky()) map[en.target.id].classList.add('is-current');
+			});
+		}, { rootMargin: '-20% 0px -70% 0px' });
+		Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+	}
+
 	function initVideo() {
 		var v = $('[data-hero-video]');
 		if (!v) return;
@@ -720,6 +737,7 @@
 		initForms();
 		initLightbox();
 		initVideo();
+		initToc();
 	}
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 	else boot();

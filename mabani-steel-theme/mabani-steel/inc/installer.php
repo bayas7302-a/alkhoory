@@ -10,6 +10,17 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'after_switch_theme', 'mb_install' );
 
+// Uploading a new theme version does not re-trigger activation: run the (idempotent)
+// installer once per version so new pages such as Privacy Policy appear.
+add_action(
+	'admin_init',
+	function () {
+		if ( current_user_can( 'manage_options' ) && version_compare( (string) get_option( 'mb_installed', '0' ), MB_VERSION, '<' ) ) {
+			mb_install();
+		}
+	}
+);
+
 function mb_install() {
 	mb_register_types();
 
@@ -39,6 +50,24 @@ function mb_install() {
 		if ( $ids[ $key ] && ! is_wp_error( $ids[ $key ] ) && 'group' !== $tpl ) {
 			update_post_meta( $ids[ $key ], '_wp_page_template', 'page-templates/' . $tpl . '.php' );
 		}
+	}
+
+	// Privacy Policy: publish it (WordPress creates it as a draft), seed the policy text
+	// if it still holds WordPress's sample text or nothing, and register it as the privacy page.
+	if ( ! empty( $ids['privacy'] ) && ! is_wp_error( $ids['privacy'] ) ) {
+		$pp     = get_post( $ids['privacy'] );
+		$update = array( 'ID' => $pp->ID );
+		if ( 'publish' !== $pp->post_status ) {
+			$update['post_status'] = 'publish';
+		}
+		if ( '' === trim( $pp->post_content ) || false !== strpos( $pp->post_content, 'Suggested text:' ) ) {
+			$update['post_content'] = mb_privacy_default_content();
+			$update['post_title']   = 'Privacy Policy';
+		}
+		if ( count( $update ) > 1 ) {
+			wp_update_post( $update );
+		}
+		update_option( 'wp_page_for_privacy_policy', $pp->ID );
 	}
 
 	// 2. Front page.

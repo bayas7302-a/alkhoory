@@ -231,8 +231,7 @@ html.js:not(.mb-ready) [data-step] { opacity: 0; }
 }
 .mb-sub::after { /* gliding highlight */
 	content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--gh, 0px);
-	transform: translateY(var(--gy, 0px)); background: var(--surface);
-	box-shadow: inset 2px 0 0 var(--crimson);
+	transform: translateY(var(--gy, 0px)); background: var(--crimson);
 	opacity: var(--go, 0);
 	transition: transform .38s var(--ease), height .38s var(--ease), opacity .25s ease;
 	pointer-events: none;
@@ -267,10 +266,11 @@ html.js:not(.mb-ready) [data-step] { opacity: 0; }
 }
 .mb-sub__txt { transition: transform .45s var(--ease); }
 .mb-sub__arr { flex: none; opacity: 0; transform: translateX(-10px); transition: opacity .25s ease, transform .45s var(--ease); }
-.mb-sub a:hover, .mb-sub a:focus-visible { color: var(--crimson); }
+.mb-sub a:hover, .mb-sub a:focus-visible { color: #fff; }
 .mb-sub a:hover .mb-sub__txt, .mb-sub a:focus-visible .mb-sub__txt { transform: translateX(6px); }
 .mb-sub a:hover .mb-sub__arr, .mb-sub a:focus-visible .mb-sub__arr { opacity: 1; transform: none; }
-.mb-sub:not(.has-glide) a:hover { background: var(--surface); }
+.mb-sub:not(.has-glide) a:hover { background: var(--crimson); }
+.mb-sub a[aria-current]:hover, .mb-sub a[aria-current]:focus-visible { color: #fff; }
 .mb-sub a[aria-current] { color: var(--crimson); font-weight: 500; }
 .mb-sub a[aria-current] .mb-sub__arr { opacity: 1; transform: none; }
 

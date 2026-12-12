@@ -138,6 +138,7 @@ function mb_meta_descriptions() {
 		'erection'       => 'From Prepared Components to an Installed Structure. Coordinating steel supply, site activities and erection — the on-site installation and assembly of the building structure.',
 		'technology'     => 'Machinery and Modelling Behind the Detail. Specialised production equipment, CNC processing and digital engineering supporting the way Mabani prepares steel for construction.',
 		'quality'        => 'Defined Requirements. Careful Execution. Quality, health, safety and environmental considerations across manufacturing and installation.',
+		'privacy'        => 'How Mabani Steel collects, uses and protects personal information shared through this website, enquiry forms and job applications.',
 		'certifications' => 'Documentation Behind the Capability. Explore the certification documents available to support your assessment of Mabani Steel.',
 		'projects'       => 'Steel Solutions in Application. Explore projects across different industries and markets, from industrial and energy facilities to aviation and commercial buildings.',
 		'sustainability' => 'Making Better Use of Materials and Processes. Our approach focuses on minimising wastage through considered design, controlled manufacturing and attention to how work is carried out.',
