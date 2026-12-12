@@ -30,12 +30,17 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'mabani-fonts', MB_URI . '/assets/css/fonts.css', array(), MB_VERSION );
-		wp_enqueue_style( 'mabani', MB_URI . '/assets/css/main.css', array( 'mabani-fonts' ), MB_VERSION );
+		wp_enqueue_style( 'mabani', MB_URI . '/assets/css/main.css', array( 'mabani-fonts' ), MB_VERSION . '.' . filemtime( MB_DIR . '/assets/css/main.css' ) );
+		// Page-specific styles: assets/css/pages/{page-key}.css.
+		$mb_key = mb_current_key();
+		if ( $mb_key && file_exists( MB_DIR . '/assets/css/pages/' . $mb_key . '.css' ) ) {
+			wp_enqueue_style( 'mabani-page', MB_URI . '/assets/css/pages/' . $mb_key . '.css', array( 'mabani' ), MB_VERSION . '.' . filemtime( MB_DIR . '/assets/css/pages/' . $mb_key . '.css' ) );
+		}
 
 		wp_enqueue_script( 'gsap', MB_URI . '/assets/vendor/gsap.min.js', array(), '3.15.1', true );
 		wp_enqueue_script( 'gsap-st', MB_URI . '/assets/vendor/ScrollTrigger.min.js', array( 'gsap' ), '3.15.1', true );
 		wp_enqueue_script( 'lenis', MB_URI . '/assets/vendor/lenis.min.js', array(), '1.3.30', true );
-		wp_enqueue_script( 'mabani', MB_URI . '/assets/js/main.js', array( 'gsap', 'gsap-st', 'lenis' ), MB_VERSION, true );
+		wp_enqueue_script( 'mabani', MB_URI . '/assets/js/main.js', array( 'gsap', 'gsap-st', 'lenis' ), MB_VERSION . '.' . filemtime( MB_DIR . '/assets/js/main.js' ), true );
 
 		$site_key = mb_opt( 'recaptcha_site' );
 		if ( $site_key && is_page() ) {

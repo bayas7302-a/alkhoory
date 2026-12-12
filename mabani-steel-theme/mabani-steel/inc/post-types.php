@@ -13,9 +13,11 @@ function mb_register_types() {
 		'mb_project',
 		array(
 			'labels'        => array( 'name' => 'Projects', 'singular_name' => 'Project', 'add_new_item' => 'Add Project', 'edit_item' => 'Edit Project', 'all_items' => 'All Projects' ),
-			'public'        => true,
-			'show_in_rest'  => true,
-			'menu_icon'     => 'dashicons-building',
+			'public'             => true,
+			'publicly_queryable' => false, // Project detail pages hidden for now.
+			'exclude_from_search' => true,
+			'show_in_rest'       => true,
+			'menu_icon'          => 'dashicons-building',
 			'menu_position' => 21,
 			'has_archive'   => false,
 			'rewrite'       => array( 'slug' => 'projects', 'with_front' => false ),

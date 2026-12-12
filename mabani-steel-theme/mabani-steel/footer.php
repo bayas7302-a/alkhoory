@@ -24,7 +24,7 @@ $social  = array( 'LinkedIn' => mb_opt( 'linkedin' ), 'YouTube' => mb_opt( 'yout
 				<dl>
 					<dt>Email</dt><dd><a href="<?php echo esc_url( mb_url( 'mailto' ) ); ?>"><?php echo esc_html( $c['email'] ); ?></a></dd>
 					<dt>Phone</dt><dd><a href="<?php echo esc_url( mb_url( 'tel' ) ); ?>"><?php echo esc_html( $c['phone'] ); ?></a></dd>
-					<dt>Head office</dt><dd><?php echo esc_html( $c['address'] ); ?></dd>
+					<dt>Location</dt><dd><?php echo esc_html( $c['address'] ); ?></dd>
 				</dl>
 				<?php echo mb_btn( 'Request a Quote', 'quote', 'primary' ); // phpcs:ignore ?>
 			</div>

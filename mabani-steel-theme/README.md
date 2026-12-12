@@ -27,7 +27,7 @@ Upload file: `mabani-steel.zip` (in this folder).
 | Area | Details |
 |---|---|
 | Pages | 17 code templates (`page-templates/`), copy verbatim from the approved document |
-| Projects | `Projects` post type (`/projects/{slug}/`), Industry / Solution / Country taxonomies, detail template with facts, gallery and lightbox, next-project link. Portfolio has filters, search, 9-per-page pagination and `?industry=` links from the home page |
+| Projects | `Projects` post type with Industry / Solution / Country taxonomies, managed in the admin. Portfolio has filters, search, 9-per-page pagination and `?industry=` links from the home page. Project cards are not clickable and individual project pages are switched off for now (any `/projects/...` URL redirects to the portfolio). To switch them back on later, set `publicly_queryable` to true in `inc/post-types.php` |
 | Careers | `Vacancies` post type, department/location filters, role page with application form. Shows the "no current vacancies" message when there are none |
 | Certificates | `Certificates` post type (badge, issuer, scope, validity, PDF) |
 | Forms | Quote, Enquiry and Job Application forms built into the theme (Elementor Pro is not active on the site, so Elementor Forms are not available). AJAX submit, validation, file uploads (stored in a protected uploads folder), honeypot + timing check, optional reCAPTCHA v3. Every submission is emailed **and** saved under **Form Submissions** in the admin |
@@ -40,10 +40,10 @@ The 17 pages are code templates, so their copy is edited in the theme files. To 
 
 ## Content still needed from Mabani
 
-Unconfirmed items are **hidden from the public** or shown with neutral wording. Logged-in editors see a red **TODO** badge on each one.
+The pages follow the Figma "Direction 1 — Final Copy v2" frames, including their text. Nothing on the site shows placeholder or TODO notes. The items below still need confirming by Mabani:
 
 - **Stats** — copy says 4,000+ projects; the old site said 3,000+. Confirm.
-- **Company timeline** — milestones 02–05 (dates and wording). Only 2006 shows publicly.
+- **Company timeline** — milestones 02–05 show the Figma wording ("Milestone 02" etc.); real dates to be supplied.
 - **Offices** — Dubai design office and India design office details (address, phone, email).
 - **Technology** — confirm automatic blasting & painting is at the RAK campus only; supply machinery photos/video.
 - **Facilities** — confirm which site each machine is installed at.
@@ -53,9 +53,6 @@ Unconfirmed items are **hidden from the public** or shown with neutral wording. 
 - **Privacy** — privacy policy page content and URL.
 - **Forms** — confirm accepted file formats and upload size limits.
 - **Social links** — LinkedIn, YouTube, Instagram URLs.
-
-Fallback wording that is not in the copy document (please approve or replace):
-"Please contact our head office for details." (offices without an address), "Please contact our team for details of Mabani's scope on this project.", "Please contact our team for current certification documents.", the 404 page text, "Apply for This Role", "Request Certificate".
 
 ## Images
 

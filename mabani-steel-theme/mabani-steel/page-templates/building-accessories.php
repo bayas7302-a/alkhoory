@@ -2,6 +2,9 @@
 /**
  * Template Name: Mabani — Building Accessories
  *
+ * Layout follows Figma frame 112:38 (Capabilities / Building Accessories).
+ * Page styles: assets/css/pages/accessories.css.
+ *
  * @package Mabani
  */
 
@@ -11,10 +14,10 @@ get_header();
 echo mb_hero( // phpcs:ignore
 	array(
 		'label'   => 'Building Accessories',
-		'title'   => 'The Details That Complete the Building.',
+		'title'   => 'The Details That|Complete the Building.',
 		'text'    => 'Accessories selected to suit access, ventilation, insulation and everyday building use.',
-		'img'     => 'acc-0436',
-		'alt'     => 'Accessory components being formed at Mabani Steel',
+		'img'     => 'acc-hero-panels',
+		'alt'     => 'Formed accessory panels stacked in the Mabani Steel factory',
 		'buttons' => mb_btn( 'Discuss Your Accessory Requirements', 'quote', 'primary' ),
 	)
 );
@@ -22,34 +25,46 @@ echo mb_hero( // phpcs:ignore
 echo mabani_split( // phpcs:ignore
 	array(
 		'label' => 'Introduction',
-		'title' => 'Specified as Part of the Whole.',
+		'title' => 'Specified as Part of|the Whole.',
 		'paras' => array(
 			'Doors, openings, insulation and ventilation components need to work with the building around them. Mabani coordinates accessories with the structural and envelope requirements of the project.',
 			'Our offering combines selected in-house components and specialist sourced products, depending on the required specification.',
 		),
-		'img'   => 'acc-0479',
-		'alt'   => 'Building accessory components in production',
+		'img'   => 'acc-0436',
+		'alt'   => 'Accessory components being formed at Mabani Steel',
 	)
 );
 ?>
 
-<section class="mb-section mb-section--surface">
+<section class="mb-section mb-section--surface pg-categories">
 	<div class="mb-container">
-		<?php echo mb_head( 'Accessory Categories', 'Functional Components for Your Building.' ); // phpcs:ignore ?>
-		<div class="mb-grid mb-grid--4" data-stagger>
+		<?php echo mb_head( 'Accessory Categories', 'Functional Components for Your Building.', '', false, 'pg-head' ); // phpcs:ignore ?>
+		<div class="pg-tiles" data-stagger>
 			<?php
-			echo mb_card( 'Doors & Access', 'Sliding, roll-up and personnel doors selected around opening sizes and access requirements.', 'pj-damen', '', '01' ); // phpcs:ignore
-			echo mb_card( 'Insulation', 'Insulation options considered alongside the roof and wall specification.', 'acc-0485', '', '02' ); // phpcs:ignore
-			echo mb_card( 'Ventilation', 'Louvres and ridge ventilators suited to the building’s ventilation requirements.', 'acc-0481', '', '03' ); // phpcs:ignore
-			echo mb_card( 'Windows & Openings', 'Components coordinated with their location and the surrounding wall system.', 'pj-dano', '', '04' ); // phpcs:ignore
-			?>
+			$cats = array(
+				array( 'Doors & Access', 'Sliding, roll-up and personnel doors selected around opening sizes and access requirements.', 'acc-0479' ),
+				array( 'Insulation', 'Insulation options considered alongside the roof and wall specification.', 'acc-0481' ),
+				array( 'Ventilation', 'Louvres and ridge ventilators suited to the building’s ventilation requirements.', 'acc-ventilation' ),
+				array( 'Windows & Openings', 'Components coordinated with their location and the surrounding wall system.', 'acc-0485' ),
+			);
+			foreach ( $cats as $i => $c ) :
+				?>
+				<article class="pg-tile" data-item>
+					<?php echo mb_img( $c[2], $c[0], array( 'class' => 'pg-tile__img' ) ); // phpcs:ignore ?>
+					<span class="pg-tile__index"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
+					<div class="pg-tile__body">
+						<h3 class="pg-tile__title"><?php echo esc_html( $c[0] ); ?></h3>
+						<p class="pg-tile__text"><?php echo esc_html( $c[1] ); ?></p>
+					</div>
+				</article>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
 
-<section class="mb-section mb-section--dark">
+<section class="mb-section mb-section--dark pg-considerations">
 	<div class="mb-container">
-		<?php echo mb_head( 'Selection Considerations', 'Choose the Detail Around the Use.', '', true ); // phpcs:ignore ?>
+		<?php echo mb_head( 'Selection Considerations', 'Choose the Detail Around the Use.', '', true, 'pg-head pg-head--48' ); // phpcs:ignore ?>
 		<?php
 		echo mb_numbered( // phpcs:ignore
 			array(
@@ -67,14 +82,15 @@ echo mabani_split( // phpcs:ignore
 echo mabani_split( // phpcs:ignore
 	array(
 		'label'   => 'Coordination',
-		'title'   => 'Resolve the Interfaces Early.',
+		'title'   => 'Resolve the Interfaces|Early.',
 		'paras'   => array( 'Accessory dimensions and locations can affect framing, openings and installation. Agreeing these details during design helps coordinate the building package and avoid changes later in the project.' ),
-		'img'     => 'acc-0445',
-		'alt'     => 'Accessory fabrication',
+		'img'     => 'peb',
+		'alt'     => 'Building system drawing showing accessory interfaces',
 		'buttons' => mb_btn( 'Explore Engineering', 'engineering', 'primary' ),
 		'reverse' => true,
+		'contain' => true,
 	)
 );
 
-echo mb_enquiry( 'Let’s Complete Your Building Package.', 'Share the accessory type, quantities, opening dimensions and required specifications for review.', mb_btn( 'Request a Quote', 'quote', 'primary' ) . mb_btn( 'Explore Pre-Engineered Buildings', 'peb', 'outline-light' ) ); // phpcs:ignore
+echo mb_enquiry( 'Let’s Complete Your|Building Package.', 'Share the accessory type, quantities, opening dimensions and required specifications for review.', mb_btn( 'Request a Quote', 'quote', 'primary' ) . mb_btn( 'Explore Pre-Engineered Buildings', 'peb', 'outline-light' ), 'poster3' ); // phpcs:ignore
 get_footer();

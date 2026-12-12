@@ -104,9 +104,14 @@ function mb_eyebrow( $text, $light = false ) {
 	return '<p class="mb-eyebrow' . ( $light ? ' mb-eyebrow--light' : '' ) . '" data-anim="eyebrow"><span class="mb-eyebrow__bar" aria-hidden="true"></span>' . esc_html( $text ) . '</p>';
 }
 
+/** Escape text; "|" marks a designed line break (as in the Figma headings). */
+function mb_br( $text ) {
+	return implode( ' <br>', array_map( 'esc_html', array_map( 'trim', explode( '|', $text ) ) ) );
+}
+
 /** Heading with split-word reveal. */
 function mb_h( $text, $tag = 'h2', $class = 'mb-h2' ) {
-	return sprintf( '<%1$s class="%2$s" data-split>%3$s</%1$s>', tag_escape( $tag ), esc_attr( $class ), esc_html( $text ) );
+	return sprintf( '<%1$s class="%2$s" data-split>%3$s</%1$s>', tag_escape( $tag ), esc_attr( $class ), mb_br( $text ) );
 }
 
 /** Paragraph. */
@@ -115,14 +120,10 @@ function mb_p( $text, $class = 'mb-body' ) {
 }
 
 /**
- * TODO marker. Always leaves an HTML comment; shows a badge to editors only.
+ * Placeholder marker (outputs nothing on the front end).
  */
 function mb_todo( $msg ) {
-	$out = '<!-- TODO: ' . esc_html( $msg ) . ' -->';
-	if ( current_user_can( 'edit_pages' ) ) {
-		$out .= '<span class="mb-todo" title="Visible to editors only">TODO: ' . esc_html( $msg ) . '</span>';
-	}
-	return $out;
+	return '';
 }
 
 /** Logo (inline SVG). */
@@ -151,7 +152,7 @@ function mb_hero( $a ) {
 		<div class="mb-hero__shade" aria-hidden="true"></div>
 		<div class="mb-container mb-hero__inner">
 			<?php echo $a['label'] ? mb_eyebrow( $a['label'], true ) : ''; // phpcs:ignore ?>
-			<h1 class="mb-h1" data-split="hero"><?php echo esc_html( $a['title'] ); ?></h1>
+			<h1 class="mb-h1" data-split="hero"><?php echo mb_br( $a['title'] ); // phpcs:ignore ?></h1>
 			<?php if ( $a['text'] ) : ?>
 				<p class="mb-lead mb-hero__text" data-anim="fade"><?php echo esc_html( $a['text'] ); ?></p>
 			<?php endif; ?>
@@ -289,15 +290,14 @@ function mb_project_card( $post_id ) {
 		data-solution="<?php echo esc_attr( implode( '|', $sol ) ); ?>"
 		data-country="<?php echo esc_attr( implode( '|', $cty ) ); ?>"
 		data-search="<?php echo esc_attr( strtolower( $name . ' ' . $loc ) ); ?>">
-		<a class="mb-pcard__media" href="<?php echo esc_url( get_permalink( $post_id ) ); ?>" data-cursor="View" tabindex="-1" aria-hidden="true">
+		<div class="mb-pcard__media">
 			<?php echo mb_post_img( $post_id, $name, array( 'class' => 'mb-pcard__img' ) ); // phpcs:ignore ?>
 			<?php if ( $tag ) : ?><span class="mb-pcard__tag"><?php echo esc_html( $tag ); ?></span><?php endif; ?>
-		</a>
+		</div>
 		<div class="mb-pcard__body">
 			<?php if ( $ind ) : ?><p class="mb-pcard__ind"><?php echo esc_html( implode( ' · ', $ind ) ); ?></p><?php endif; ?>
-			<h3 class="mb-pcard__title"><a href="<?php echo esc_url( get_permalink( $post_id ) ); ?>"><?php echo esc_html( $name ); ?></a></h3>
+			<h3 class="mb-pcard__title"><?php echo esc_html( $name ); ?></h3>
 			<?php if ( $loc ) : ?><p class="mb-pcard__loc"><?php echo esc_html( $loc ); ?></p><?php endif; ?>
-			<a class="mb-btn mb-btn--link" href="<?php echo esc_url( get_permalink( $post_id ) ); ?>"><span class="mb-btn__label">View Project</span><?php echo mb_arrow(); // phpcs:ignore ?></a>
 		</div>
 	</article>
 	<?php
@@ -315,7 +315,7 @@ function mb_projects( $titles = array(), $limit = 3, $solution = '' ) {
 		$all = get_posts( array( 'post_type' => 'mb_project', 'posts_per_page' => -1, 'fields' => 'ids', 'post_status' => 'publish' ) );
 		$map = array();
 		foreach ( $all as $id ) {
-			$map[ get_the_title( $id ) ] = $id;
+			$map[ html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) ] = $id;
 		}
 		$picked = array();
 		foreach ( $titles as $t ) {

@@ -11,7 +11,7 @@ get_header();
 echo mb_hero( // phpcs:ignore
 	array(
 		'label' => 'Careers at Mabani',
-		'title' => 'Bring Your Expertise to the Team.',
+		'title' => 'Bring Your Expertise | to the Team.',
 		'text'  => 'Explore opportunities across engineering, manufacturing, project delivery and supporting functions.',
 		'img'   => 'dsc0371',
 		'alt'   => 'Mabani Steel team member at work',
@@ -20,12 +20,11 @@ echo mb_hero( // phpcs:ignore
 
 echo mabani_split( // phpcs:ignore
 	array(
-		'label'   => 'Working with Us',
-		'title'   => 'Work That Takes Shape in the Real World.',
+		'label'   => 'Working With Us',
+		'title'   => 'Work That Takes Shape | in the Real World.',
 		'paras'   => array( 'Steel projects bring together different skills, from developing a model to operating machinery and assembling a structure. We welcome interest from people who can contribute technical knowledge, careful workmanship and effective teamwork.' ),
 		'img'     => 'acc-0436',
 		'alt'     => 'Mabani Steel team operating a press brake',
-		'reverse' => true,
 	)
 );
 
@@ -48,8 +47,8 @@ foreach ( $jobs as $j ) {
 			<div class="mb-head__main"><?php echo mb_eyebrow( 'Vacancies' ) . mb_h( 'Current Opportunities.' ); // phpcs:ignore ?></div>
 			<?php if ( $jobs ) : ?>
 				<div class="mb-head__side mb-vfilters" data-vfilters>
-					<label class="mb-select mb-select--sm"><span class="screen-reader-text">Department</span><select data-vfilter="dept"><option value="">Department</option><?php foreach ( $depts as $d ) : ?><option><?php echo esc_html( $d ); ?></option><?php endforeach; ?></select></label>
-					<label class="mb-select mb-select--sm"><span class="screen-reader-text">Location</span><select data-vfilter="loc"><option value="">Location</option><?php foreach ( $locs as $l ) : ?><option><?php echo esc_html( $l ); ?></option><?php endforeach; ?></select></label>
+					<label class="mb-select mb-select--sm mb-vfilter"><span class="screen-reader-text">Department</span><select data-vfilter="dept"><option value="">Department</option><?php foreach ( $depts as $d ) : ?><option><?php echo esc_html( $d ); ?></option><?php endforeach; ?></select></label>
+					<label class="mb-select mb-select--sm mb-vfilter"><span class="screen-reader-text">Location</span><select data-vfilter="loc"><option value="">Location</option><?php foreach ( $locs as $l ) : ?><option><?php echo esc_html( $l ); ?></option><?php endforeach; ?></select></label>
 				</div>
 			<?php endif; ?>
 		</div>

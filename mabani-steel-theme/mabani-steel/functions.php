@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MB_VERSION', '1.0.0' );
+define( 'MB_VERSION', '1.1.0' );
 define( 'MB_DIR', get_stylesheet_directory() );
 define( 'MB_URI', get_stylesheet_directory_uri() );
 

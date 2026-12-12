@@ -2,6 +2,8 @@
 /**
  * Template Name: Mabani — Facilities & Global Presence
  *
+ * Matches Figma frame 110:293 "About / Facilities & Global Presence".
+ *
  * @package Mabani
  */
 
@@ -12,7 +14,7 @@ $c = mb_contact();
 echo mb_hero( // phpcs:ignore
 	array(
 		'label'   => 'Facilities & Global Presence',
-		'title'   => 'UAE Manufacturing. International Reach.',
+		'title'   => 'UAE Manufacturing.|International Reach.',
 		'text'    => 'A manufacturing footprint in Ras Al Khaimah and Dubai, supporting steel building projects across more than 70 countries.',
 		'img'     => 'office-rak',
 		'alt'     => 'Aerial view of the Mabani Steel Ras Al Khaimah campus',
@@ -21,17 +23,17 @@ echo mb_hero( // phpcs:ignore
 );
 ?>
 
-<section class="mb-section">
+<section class="mb-section mb-fa-footprint">
 	<div class="mb-container">
 		<?php echo mb_head( 'Manufacturing Footprint', 'Space and Capacity to Deliver.', 'Our two UAE facilities support the production of steel building systems and structural components, backed by engineering, processing and project coordination.' ); // phpcs:ignore ?>
-		<div class="mb-grid mb-grid--2" data-stagger>
+		<div class="mb-grid mb-grid--2 mb-fa-sites" data-stagger>
 			<article class="mb-site" id="ras-al-khaimah" data-item>
 				<div class="mb-site__media"><?php echo mb_img( 'office-rak', 'Ras Al Khaimah campus', array( 'class' => 'mb-site__img' ) ); // phpcs:ignore ?><span class="mb-fac__tag">Ras Al Khaimah</span></div>
 				<div class="mb-site__body">
 					<p class="mb-site__num"><strong><span data-count="144600">144,600</span> m²</strong><em>Manufacturing campus</em></p>
 					<h3 class="mb-h3">Our Ras Al Khaimah Campus.</h3>
 					<p class="mb-body">Located in Al Jazeerah Al Hamra, our Ras Al Khaimah campus brings manufacturing and supporting functions together within an established industrial base.</p>
-					<?php echo mb_btn( 'View Location', $c['maps'], 'link' ); // phpcs:ignore ?>
+					<?php echo mb_btn( 'View Location', $c['maps'], 'link', 'target="_blank" rel="noopener"' ); // phpcs:ignore ?>
 				</div>
 			</article>
 			<article class="mb-site" id="dubai" data-item>
@@ -45,9 +47,9 @@ echo mb_hero( // phpcs:ignore
 			</article>
 		</div>
 		<div class="mb-capbar" data-anim="fade">
-			<p class="mb-capbar__num"><span data-count="120000">120,000</span><span class="mb-stat__suffix">MT</span></p>
-			<p class="mb-capbar__text">Combined capacity — up to 120,000 metric tonnes per year.</p>
-			<span class="mb-capbar__fill" aria-hidden="true"></span>
+			<p class="mb-capbar__num"><span data-count="120000">120,000</span></p>
+			<p class="mb-capbar__unit">MT</p>
+			<p class="mb-capbar__text">Combined capacity — up to 120,000 metric tonnes per year</p>
 		</div>
 	</div>
 </section>
@@ -62,27 +64,27 @@ echo mabani_split( // phpcs:ignore
 		'alt'     => 'Painted steel members in the Mabani production hall',
 		'buttons' => mb_btn( 'Explore Technology & Automation', 'technology', 'primary' ),
 		'bg'      => 'surface',
+		'id'      => 'production',
 	)
 );
-// Designer note: equipment shown against the facility where it is installed — TODO confirm site per machine.
 echo mabani_split( // phpcs:ignore
 	array(
 		'label'   => 'Design Support',
-		'title'   => 'Connected with Our Design Teams.',
+		'title'   => 'Connected With Our Design Teams.',
 		'paras'   => array( 'Dedicated teams in Dubai and India provide design, modelling and detailing support, connecting project requirements with our UAE manufacturing operations.' ),
 		'img'     => 'peb',
 		'alt'     => 'Pre-engineered building system drawing',
 		'buttons' => mb_btn( 'Explore Engineering', 'engineering', 'primary' ),
 		'reverse' => true,
-		'contain' => true,
+		'id'      => 'design-support',
 	)
 );
 ?>
 
-<section class="mb-section mb-section--dark">
+<section class="mb-section mb-section--dark mb-fa-presence">
 	<div class="mb-container mb-gp">
 		<div class="mb-gp__text">
-			<?php echo mb_eyebrow( 'International Presence', true ) . mb_h( 'Experience Across Markets.' ); // phpcs:ignore ?>
+			<?php echo mb_eyebrow( 'International Presence' ) . mb_h( 'Experience|Across Markets.' ); // phpcs:ignore ?>
 			<p class="mb-body" data-anim="fade">Mabani has supplied more than 4,000 projects across over 70 countries. Our project reach spans different industries, building requirements and construction environments.</p>
 			<p class="mb-body" data-anim="fade">Explore our portfolio or contact the appropriate office to discuss requirements in your market.</p>
 			<div class="mb-ministats" data-stagger>
@@ -97,5 +99,4 @@ echo mabani_split( // phpcs:ignore
 </section>
 
 <?php
-echo mb_enquiry( 'Find the Right Team for Your Project.', 'Contact our head office or select an office to discuss your project requirements.', mb_btn( 'View Office Locations', 'contact', 'primary' ) . mb_btn( 'Request a Quote', 'quote', 'outline-light' ) ); // phpcs:ignore
 get_footer();

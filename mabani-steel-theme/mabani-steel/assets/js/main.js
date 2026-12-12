@@ -319,7 +319,7 @@
 		if (!wrap) return;
 		var items = $$('.mb-caps__item', wrap);
 		var figs = $$('[data-cap-fig]', wrap);
-		var idx = 0, tween = null, inView = false, paused = false;
+		var idx = Math.max(0, items.findIndex(function (it) { return it.classList.contains('is-active'); })), tween = null, inView = false, paused = false;
 		var DURATION = 6;
 		var set = function (i, user) {
 			idx = i;

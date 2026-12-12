@@ -18,20 +18,23 @@ while ( have_posts() ) :
 		'Location'                    => get_post_meta( $id, '_mb_location', true ),
 		'How to Apply'                => get_post_meta( $id, '_mb_apply', true ),
 	);
-	$dept     = wp_get_post_terms( $id, 'mb_department', array( 'fields' => 'names' ) );
-
-	echo mb_hero( // phpcs:ignore
-		array(
-			'label' => 'Careers at Mabani',
-			'title' => get_the_title(),
-			'text'  => implode( ' · ', array_filter( array( implode( ', ', $dept ), $sections['Location'], get_post_meta( $id, '_mb_type', true ) ) ) ),
-			'img'   => 'dsc0371',
-		)
+	$roles = get_posts( array( 'post_type' => 'mb_vacancy', 'posts_per_page' => -1, 'post_status' => 'publish', 'fields' => 'ids' ) );
+	$role  = get_post_field( 'post_title', $id );
+	$roles = array_map(
+		function ( $r ) {
+			return get_post_field( 'post_title', $r );
+		},
+		$roles
 	);
+	if ( ! in_array( $role, $roles, true ) ) {
+		$roles[] = $role;
+	}
 	?>
-	<section class="mb-section">
+	<section class="mb-section mb-role-section">
 		<div class="mb-container mb-role">
 			<div class="mb-role__detail">
+				<?php echo mb_eyebrow( 'Role Detail' ); // phpcs:ignore ?>
+				<h1 class="mb-role__title" data-split><?php echo esc_html( get_the_title() ); ?></h1>
 				<?php foreach ( $sections as $label => $content ) : ?>
 					<?php if ( ! $content ) { continue; } ?>
 					<div class="mb-role__block" data-anim="fade">
@@ -60,8 +63,14 @@ while ( have_posts() ) :
 						echo mb_field( 'Full Name', 'text', array( 'placeholder' => 'Your name', 'required' => true ) ); // phpcs:ignore
 						echo mb_field( 'Email Address', 'email', array( 'placeholder' => 'name@email.com', 'required' => true ) ); // phpcs:ignore
 						echo mb_field( 'Phone Number', 'tel', array( 'placeholder' => '+971', 'required' => true ) ); // phpcs:ignore
-						echo mb_field( 'Role Applied For', 'text', array( 'value' => get_the_title(), 'required' => true ) ); // phpcs:ignore
-						echo mb_file_field( 'CV Upload', 'PDF, DOC or DOCX.', '.pdf,.doc,.docx', false ); // phpcs:ignore
+						echo mb_field( 'Role Applied For', 'select', array( 'options' => $roles, 'value' => $role, 'required' => true ) ); // phpcs:ignore
+						?>
+						<div class="mb-field mb-field--full" data-field="files">
+							<span class="mb-flabel">CV Upload</span>
+							<label class="mb-drop mb-drop--input" data-drop><input type="file" name="files[]" accept=".pdf,.doc,.docx"><span class="mb-drop__text" data-drop-text>Upload your CV</span></label>
+							<p class="mb-error" role="alert"></p>
+						</div>
+						<?php
 						echo mb_field( 'Cover Note', 'textarea', array( 'placeholder' => 'Tell us briefly why you are applying' ) ); // phpcs:ignore
 						?>
 					</div>

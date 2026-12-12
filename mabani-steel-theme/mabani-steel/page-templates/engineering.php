@@ -2,6 +2,8 @@
 /**
  * Template Name: Mabani — Engineering
  *
+ * Matches Figma frame 111:20 "Capabilities / Engineering".
+ *
  * @package Mabani
  */
 
@@ -11,10 +13,10 @@ get_header();
 echo mb_hero( // phpcs:ignore
 	array(
 		'label'   => 'Engineering',
-		'title'   => 'Turning Requirements into Buildable Steel Solutions.',
+		'title'   => 'Turning Requirements Into|Buildable Steel Solutions.',
 		'text'    => 'Structural design, modelling and detailing developed with manufacturing and installation in mind.',
-		'img'     => 'poster3',
-		'alt'     => 'Mabani Steel production hall',
+		'img'     => 'peb',
+		'alt'     => 'Pre-engineered building system model',
 		'buttons' => mb_btn( 'Speak to Our Engineering Team', 'quote', 'primary' ),
 	)
 );
@@ -27,15 +29,16 @@ echo mabani_split( // phpcs:ignore
 			'Our design teams in the Dubai and India offices support the technical development of Mabani’s steel projects. They work through structural requirements, modelling and detailed documentation, coordinating with production and project teams.',
 			'The objective is to carry the design intent clearly from the project brief to the components manufactured and assembled on site.',
 		),
-		'img'     => 'dsc0349',
-		'alt'     => 'Steel assembly being checked against drawings',
+		'img'     => 'dsc0371',
+		'alt'     => 'Mabani Steel team member checking a steel member',
+		'id'      => 'design-delivery',
 	)
 );
 ?>
 
-<section class="mb-section mb-section--dark">
+<section class="mb-section mb-section--dark mb-en-scope">
 	<div class="mb-container">
-		<?php echo mb_head( 'Engineering Scope', 'Detail That Serves the Project.', '', true ); // phpcs:ignore ?>
+		<?php echo mb_head( 'Engineering Scope', 'Detail That Serves the Project.' ); // phpcs:ignore ?>
 		<?php
 		echo mb_numbered( // phpcs:ignore
 			array(
@@ -64,15 +67,17 @@ echo mabani_split( // phpcs:ignore
 		'buttons' => mb_btn( 'Explore Technology & Automation', 'technology', 'primary' ),
 		'bg'      => 'surface',
 		'contain' => true,
+		'reverse' => true,
+		'id'      => 'digital-modelling',
 	)
 );
 ?>
 
-<section class="mb-section">
+<section class="mb-section mb-en-coord">
 	<div class="mb-container">
-		<div class="mb-grid mb-grid--2" data-stagger>
+		<div class="mb-grid mb-grid--2 mb-en-features" data-stagger>
 			<article class="mb-feature" data-item>
-				<div class="mb-feature__media"><?php echo mb_img( 'dsc0301', 'Steel processing on the factory floor', array( 'class' => 'mb-feature__img' ) ); // phpcs:ignore ?></div>
+				<div class="mb-feature__media"><?php echo mb_img( 'dsc0366', 'Steel processing on the factory floor', array( 'class' => 'mb-feature__img' ) ); // phpcs:ignore ?></div>
 				<div class="mb-feature__body">
 					<?php echo mb_eyebrow( 'Manufacturing Coordination' ); // phpcs:ignore ?>
 					<h2 class="mb-h3">Design That Understands the Factory Floor.</h2>
@@ -80,7 +85,7 @@ echo mabani_split( // phpcs:ignore
 				</div>
 			</article>
 			<article class="mb-feature" data-item>
-				<div class="mb-feature__media"><?php echo mb_img( 'erection2', 'Steel structure under erection', array( 'class' => 'mb-feature__img' ) ); // phpcs:ignore ?></div>
+				<div class="mb-feature__media"><?php echo mb_img( 'mageco-2', 'Steel structure under erection', array( 'class' => 'mb-feature__img' ) ); // phpcs:ignore ?></div>
 				<div class="mb-feature__body">
 					<?php echo mb_eyebrow( 'Installation Coordination' ); // phpcs:ignore ?>
 					<h2 class="mb-h3">Considering How the Structure Comes Together.</h2>
@@ -93,5 +98,5 @@ echo mabani_split( // phpcs:ignore
 </section>
 
 <?php
-echo mb_enquiry( 'Let’s Work Through the Technical Requirements.', 'Share your design brief, drawings or tender information so our team can review the engineering support your project needs.', mb_btn( 'Discuss Your Requirements', 'quote', 'primary' ) ); // phpcs:ignore
+echo mb_enquiry( 'Let’s Work Through the|Technical Requirements.', 'Share your design brief, drawings or tender information so our team can review the engineering support your project needs.', mb_btn( 'Discuss Your Requirements', 'quote', 'primary' ), 'poster3' ); // phpcs:ignore
 get_footer();

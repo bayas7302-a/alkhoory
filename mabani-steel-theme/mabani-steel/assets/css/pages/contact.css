@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Contact / Office Locations — Figma 114:272
+   ========================================================================== */
+
+/* ---------- Hero (560px, 60px title) ---------- */
+.mb-page-contact .mb-hero { min-height: 560px; padding: 120px 0 96px; }
+.mb-page-contact .mb-hero .mb-eyebrow { margin-bottom: 24px; }
+.mb-page-contact .mb-hero .mb-h1 { font-size: clamp(38px, 4.17vw, 60px); line-height: 1.04; letter-spacing: -.02em; max-width: 760px; }
+.mb-page-contact .mb-hero__text { margin-top: 24px; max-width: 640px; }
+
+/* Shared section heading size on this page (44px) */
+.mb-page-contact .mb-h2 { font-size: clamp(30px, 3.06vw, 44px); line-height: 1.04; letter-spacing: -.02em; }
+
+/* ---------- General enquiries + head office ---------- */
+.mb-page-contact .mb-contact-top { grid-template-columns: minmax(0, 668fr) minmax(0, 588fr); gap: 24px; align-items: start; }
+.mb-page-contact .mb-darkcard { padding: 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.mb-page-contact .mb-darkcard .mb-eyebrow { margin: 0; color: var(--crimson); }
+.mb-page-contact .mb-darkcard__title { font-size: clamp(26px, 2.36vw, 34px); line-height: 1.04; font-weight: 700; letter-spacing: -.02em; text-transform: uppercase; color: #fff; }
+.mb-page-contact .mb-darkcard .mb-dl { display: block; margin: 0; }
+.mb-page-contact .mb-darkcard .mb-dl dt { margin: 20px 0 2px; font-size: 11px; font-weight: 500; letter-spacing: .16em; line-height: 1.3; color: var(--muted-2); }
+.mb-page-contact .mb-darkcard .mb-dl dd { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.3; }
+.mb-page-contact .mb-darkcard .mb-dl dt:first-child { margin-top: 0; }
+.mb-page-contact .mb-darkcard .mb-btns { margin-top: 0; gap: 16px; }
+
+.mb-page-contact .mb-hocard { grid-template-columns: 260px minmax(0, 1fr); min-height: 360px; }
+.mb-page-contact .mb-hocard__media { height: 100%; min-height: 360px; }
+.mb-page-contact .mb-hocard__body { padding: 32px; gap: 14px; }
+.mb-page-contact .mb-hocard__body .mb-eyebrow { margin: 0; }
+.mb-page-contact .mb-hocard__title { font-size: 26px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; text-transform: uppercase; }
+.mb-page-contact .mb-hocard__body address { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.mb-page-contact .mb-hocard__tel { font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--charcoal); }
+.mb-page-contact .mb-hocard__body .mb-btn--link { font-size: 14px; gap: 10px; justify-self: start; }
+
+/* ---------- Office directory ---------- */
+.mb-page-contact #offices .mb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-bottom: 40px; }
+.mb-page-contact #offices .mb-head .mb-eyebrow { margin-bottom: 16px; }
+.mb-page-contact #offices .mb-head__side { max-width: none; justify-self: auto; }
+.mb-page-contact .mb-office-select { width: 260px; }
+.mb-page-contact .mb-office-select::after { right: 18px; width: 7px; height: 7px; }
+.mb-page-contact .mb-office-select select { min-width: 0; width: 100%; padding: 14px 44px 14px 16px; font-size: 14px; font-weight: 500; line-height: 18px; border-color: rgba(29, 30, 30, .2); }
+
+.mb-page-contact .mb-offices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; align-items: start; }
+.mb-page-contact .mb-office { display: block; }
+.mb-page-contact .mb-office__media { aspect-ratio: auto; height: 180px; }
+.mb-page-contact .mb-office__body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 24px 28px; }
+.mb-page-contact .mb-office__fn { margin: 0; font-size: 11px; line-height: 1.3; letter-spacing: .16em; }
+.mb-page-contact .mb-office__name { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; }
+.mb-page-contact .mb-office__city { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.3; }
+.mb-page-contact .mb-office__addr { font-size: 14px; line-height: 1.55; color: var(--muted); }
+.mb-page-contact .mb-office__contact { display: flex; flex-direction: column; gap: 4px; }
+.mb-page-contact .mb-office__tel { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.3; color: var(--charcoal); }
+.mb-page-contact .mb-office__mail { font-size: 14px; font-weight: 500; line-height: 1.3; }
+.mb-page-contact .mb-office__actions { margin: 0; padding: 0; gap: 16px; }
+.mb-page-contact .mb-office__actions .mb-btn { font-size: 13px; line-height: 18px; gap: 10px; --fg: var(--charcoal); }
+.mb-page-contact .mb-office__actions .mb-btn .mb-arrow { width: 18px; height: 18px; }
+
+/* ---------- General enquiry form ---------- */
+.mb-page-contact .mb-formwrap { grid-template-columns: 400px minmax(0, 1fr); gap: 64px; }
+.mb-page-contact .mb-formwrap__intro .mb-eyebrow { margin-bottom: 16px; }
+.mb-page-contact .mb-formwrap__intro .mb-h2 { margin-bottom: 16px; }
+.mb-page-contact .mb-formwrap__text { max-width: 360px; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.mb-page-contact .mb-form--card { padding: 40px; }
+.mb-page-contact .mb-form__grid { gap: 20px; }
+.mb-page-contact .mb-field textarea { min-height: 140px; height: 140px; }
+.mb-page-contact .mb-form button[type="submit"] { margin-top: 20px; }
+.mb-page-contact .mb-form__status { font-size: 13px; line-height: 1.5; }
+.mb-page-contact .mb-form__done.mb-form--card { padding: 40px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+	.mb-page-contact .mb-hocard { grid-template-columns: 220px minmax(0, 1fr); }
+	.mb-page-contact .mb-formwrap { grid-template-columns: 340px minmax(0, 1fr); gap: 48px; }
+	.mb-page-contact .mb-office__actions { gap: 8px 16px; }
+}
+@media (max-width: 1024px) {
+	.mb-page-contact .mb-contact-top { grid-template-columns: 1fr; }
+	.mb-page-contact .mb-hocard { grid-template-columns: 260px minmax(0, 1fr); }
+	.mb-page-contact .mb-offices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.mb-page-contact .mb-formwrap { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+	.mb-page-contact .mb-hero { min-height: 480px; padding: 88px 0 72px; }
+	.mb-page-contact .mb-hero .mb-h1 { font-size: 40px; }
+	.mb-page-contact .mb-hero__text { font-size: 18px; }
+	.mb-page-contact .mb-darkcard { padding: 28px 22px; }
+	.mb-page-contact .mb-hocard { grid-template-columns: 1fr; min-height: 0; }
+	.mb-page-contact .mb-hocard__media { min-height: 0; height: auto; aspect-ratio: 16 / 9; }
+	.mb-page-contact .mb-hocard__body { padding: 28px 22px; }
+	.mb-page-contact #offices .mb-head { flex-direction: column; align-items: flex-start; }
+	.mb-page-contact .mb-offices { grid-template-columns: 1fr; gap: 24px; }
+	.mb-page-contact .mb-form--card { padding: 28px 22px; }
+}
+@media (max-width: 480px) {
+	.mb-page-contact .mb-hero .mb-h1 { font-size: 34px; }
+	.mb-page-contact #offices .mb-head__side, .mb-page-contact .mb-office-select { width: 100%; }
+	.mb-page-contact .mb-darkcard .mb-dl dd { font-size: 18px; }
+	.mb-page-contact .mb-office__body { padding: 22px 20px 24px; }
+}
+
+/* Empty selects read as placeholders (Figma: grey "Select country") */
+.mb-page-contact .mb-field select:has(option[value=""]:checked) { color: var(--muted-2); }
+.mb-page-contact .mb-field select option { color: var(--charcoal); }

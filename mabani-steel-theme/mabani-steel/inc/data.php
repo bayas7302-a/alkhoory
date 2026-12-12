@@ -84,7 +84,7 @@ function mb_contact() {
 		'email'     => 'sales@mabanisteel.com',
 		'phone'     => '+971 7 244 7464',
 		'tel'       => '+97172447464',
-		'address'   => 'Plot 152–163, Al Jazeerah Al Hamra, Ras Al Khaimah, United Arab Emirates.',
+		'address'   => 'Plot 152–163, Al Jazeerah Al Hamra, Ras Al Khaimah, United Arab Emirates',
 		'brand'     => 'Steel engineering, manufacturing and installation expertise, based in the UAE and serving projects around the world.',
 		'maps'      => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Mabani Steel, Al Jazeerah Al Hamra, Ras Al Khaimah' ),
 	);

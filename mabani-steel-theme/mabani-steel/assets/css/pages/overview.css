@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Company Overview — Figma frame 110:8
+   ========================================================================== */
+
+/* Shared section-head rhythm: eyebrow → 16px → H2 (48px / 1.04) */
+.mb-page-overview .mb-head { margin-bottom: 56px; }
+.mb-page-overview .mb-head .mb-eyebrow { margin-bottom: 16px; }
+.mb-page-overview .mb-head .mb-h2 { font-size: clamp(32px, 3.34vw, 48px); line-height: 1.04; }
+
+/* ---------- Who We Are (split) ---------- */
+.mb-page-overview #who-we-are .mb-split { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 96px; }
+.mb-page-overview #who-we-are .mb-split__text { max-width: 560px; }
+.mb-page-overview #who-we-are .mb-eyebrow { margin-bottom: 24px; }
+.mb-page-overview #who-we-are .mb-h2 { font-size: clamp(32px, 3.06vw, 44px); line-height: 1.04; margin-bottom: 24px; }
+.mb-page-overview #who-we-are .mb-body { font-size: 17px; line-height: 1.65; color: #3A3C3D; }
+.mb-page-overview #who-we-are .mb-body + .mb-body { margin-top: 24px; }
+.mb-page-overview #who-we-are .mb-split__media { aspect-ratio: auto; height: 480px; }
+.mb-page-overview #who-we-are .mb-split__media::after { display: none; }
+
+/* ---------- Stats ---------- */
+.mb-page-overview .mb-ov-stats .mb-stat__label { max-width: 220px; }
+
+/* ---------- How We Work ---------- */
+.mb-page-overview .mb-ov-how .mb-eyebrow { color: var(--crimson); }
+.mb-page-overview .mb-ov-how .mb-numlist { border-top: 0; }
+.mb-page-overview .mb-ov-how .mb-numlist__row {
+	grid-template-columns: 16px minmax(0, 380px) minmax(0, 720px);
+	gap: 32px;
+	align-items: start;
+	padding: 28px 0;
+}
+.mb-page-overview .mb-ov-how .mb-numlist__row:hover { padding-left: 16px; }
+.mb-page-overview .mb-ov-how .mb-numlist__n { font-size: 13px; font-weight: 500; line-height: 1.3; }
+.mb-page-overview .mb-ov-how .mb-numlist__title { font-size: 22px; font-weight: 600; line-height: 1.3; color: #fff; }
+.mb-page-overview .mb-ov-how .mb-numlist__text { font-size: 16px; line-height: 1.6; color: var(--on-dark-2); }
+
+/* ---------- Cards (What Sets Mabani Apart + Explore Further) ---------- */
+.mb-page-overview .mb-ov-apart .mb-head,
+.mb-page-overview .mb-ov-explore .mb-head { margin-bottom: 40px; }
+.mb-page-overview .mb-ov-apart .mb-h2 { font-size: clamp(30px, 3.06vw, 44px); }
+.mb-page-overview .mb-ov-explore .mb-h2 { font-size: clamp(30px, 2.78vw, 40px); }
+.mb-page-overview .mb-ov-cards { gap: 16px; align-items: start; }
+.mb-page-overview .mb-ov-cards .mb-card { background: #fff; border: 0; }
+.mb-page-overview .mb-ov-cards .mb-card__media { aspect-ratio: auto; height: 190px; background: #fff; }
+/* Figma places a 300px-wide image at the left of each card's 190px image frame. */
+.mb-page-overview .mb-ov-cards .mb-card__media picture { width: min(300px, 100%); height: 100%; }
+.mb-page-overview .mb-ov-cards .mb-card__body { padding: 24px 24px 28px; gap: 12px; }
+.mb-page-overview .mb-ov-cards .mb-card__bar { margin-bottom: 0; }
+.mb-page-overview .mb-ov-cards .mb-card__title { font-size: 19px; line-height: 1.3; letter-spacing: -.01em; margin-bottom: 0; }
+.mb-page-overview .mb-ov-cards .mb-card__text { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.mb-page-overview .mb-ov-cards .mb-card__go { display: none; }
+.mb-page-overview .mb-ov-apart .mb-card__title,
+.mb-page-overview .mb-ov-apart .mb-card__text { max-width: 236px; }
+.mb-page-overview .mb-ov-explore .mb-card__title,
+.mb-page-overview .mb-ov-explore .mb-card__text { max-width: 336px; }
+.mb-page-overview .mb-ov-explore .mb-btns { margin-top: 40px; }
+
+/* ---------- Our Journey (timeline) ---------- */
+.mb-page-overview .mb-ov-journey .mb-head { margin-bottom: 48px; }
+.mb-page-overview .mb-ov-journey .mb-head--split { grid-template-columns: minmax(0, 1fr) auto; }
+.mb-page-overview .mb-ov-journey .mb-head__side { max-width: 420px; text-align: right; font-size: 17px; line-height: 1.6; }
+.mb-page-overview .mb-timeline { padding-top: 56px; }
+.mb-page-overview .mb-timeline__track { top: 3px; background: rgba(194, 33, 38, .2); }
+.mb-page-overview .mb-timeline__list { gap: 24px; }
+.mb-page-overview .mb-timeline__item { padding-top: 0; }
+.mb-page-overview .mb-timeline__item { position: relative; }
+.mb-page-overview .mb-timeline__dot { top: -58px; width: 12px; height: 12px; border-radius: 50%; }
+.mb-page-overview .mb-timeline__year { font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; }
+.mb-page-overview .mb-timeline__title { font-size: 17px; font-weight: 600; line-height: 1.4; margin-bottom: 10px; max-width: 230px; }
+.mb-page-overview .mb-timeline__text { font-size: 14px; line-height: 1.55; color: #595C5E; max-width: 230px; }
+
+/* ---------- Final enquiry ---------- */
+.mb-page-overview .mb-band { padding: 100px 0 66px; min-height: 480px; }
+.mb-page-overview .mb-band .mb-eyebrow { margin-bottom: 28px; }
+.mb-page-overview .mb-band .mb-h2 { font-size: clamp(34px, 3.61vw, 52px); line-height: 1.04; margin-bottom: 28px; }
+.mb-page-overview .mb-band .mb-lead { font-size: 17px; line-height: 1.6; max-width: 620px; color: #D5D7D8; }
+.mb-page-overview .mb-band .mb-btns { margin-top: 28px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+	.mb-page-overview #who-we-are .mb-split { gap: 64px; }
+	.mb-page-overview .mb-ov-how .mb-numlist__row { grid-template-columns: 16px minmax(0, 1fr) minmax(0, 1.6fr); }
+}
+@media (max-width: 1024px) {
+	.mb-page-overview #who-we-are .mb-split { grid-template-columns: 1fr; gap: 48px; }
+	.mb-page-overview #who-we-are .mb-split__text { max-width: none; }
+	.mb-page-overview #who-we-are .mb-split__media { height: auto; aspect-ratio: 16 / 10; }
+	.mb-page-overview .mb-ov-stats .mb-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 32px; }
+	.mb-page-overview .mb-ov-journey .mb-head--split { grid-template-columns: 1fr; }
+	.mb-page-overview .mb-ov-journey .mb-head__side { text-align: left; justify-self: start; }
+	.mb-page-overview .mb-timeline { padding-top: 0; }
+	.mb-page-overview .mb-timeline__track { display: none; }
+	.mb-page-overview .mb-timeline__item { padding-top: 28px; }
+	.mb-page-overview .mb-timeline__dot { top: 0; }
+	.mb-page-overview .mb-ov-explore .mb-grid--3 { grid-template-columns: repeat(2, 1fr); }
+	.mb-page-overview .mb-ov-cards .mb-card__media picture { width: 100%; }
+}
+@media (max-width: 768px) {
+	.mb-page-overview .mb-ov-how .mb-numlist__row { grid-template-columns: 24px 1fr; gap: 8px 16px; }
+	.mb-page-overview .mb-ov-how .mb-numlist__text { grid-column: 2; }
+	.mb-page-overview .mb-ov-how .mb-numlist__title { font-size: 19px; }
+	.mb-page-overview .mb-ov-cards, .mb-page-overview .mb-ov-explore .mb-grid--3 { grid-template-columns: 1fr; }
+	.mb-page-overview .mb-ov-cards .mb-card__title, .mb-page-overview .mb-ov-cards .mb-card__text { max-width: none; }
+	.mb-page-overview .mb-timeline__list { grid-template-columns: 1fr; row-gap: 32px; }
+	.mb-page-overview .mb-timeline__track { display: block; left: 5px; right: auto; width: 2px; height: 100%; top: 0; }
+	.mb-page-overview .mb-timeline__item { padding: 0 0 0 36px; }
+	.mb-page-overview .mb-timeline__dot { top: 8px; }
+	.mb-page-overview .mb-timeline__title, .mb-page-overview .mb-timeline__text { max-width: none; }
+	.mb-page-overview .mb-band { min-height: 0; padding: 80px 0; }
+}
+@media (max-width: 480px) {
+	.mb-page-overview .mb-ov-stats .mb-stats { grid-template-columns: 1fr; }
+	.mb-page-overview #who-we-are .mb-body { font-size: 16px; }
+}

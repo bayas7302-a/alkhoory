@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Careers / Current Vacancies (+ single vacancy) — Figma 114:86
+   ========================================================================== */
+
+/* ---------- Hero (560px, 60px title) ---------- */
+.mb-page-careers .mb-hero { min-height: 560px; padding: 120px 0 96px; }
+.mb-page-careers .mb-hero .mb-eyebrow { margin-bottom: 24px; }
+.mb-page-careers .mb-hero .mb-h1 { font-size: clamp(38px, 4.17vw, 60px); line-height: 1.04; letter-spacing: -.02em; max-width: 760px; }
+.mb-page-careers .mb-hero__text { margin-top: 24px; max-width: 640px; }
+
+/* ---------- Working with us (text left, 560x480 image right) ---------- */
+.mb-page-careers .mb-split { grid-template-columns: minmax(0, 1fr) 560px; gap: 96px; }
+.mb-page-careers .mb-split__text .mb-eyebrow { margin-bottom: 24px; }
+.mb-page-careers .mb-split__text .mb-h2 { font-size: clamp(32px, 3.06vw, 44px); line-height: 1.04; letter-spacing: -.02em; max-width: 560px; margin-bottom: 24px; }
+.mb-page-careers .mb-split__text .mb-body { font-size: 17px; line-height: 1.65; color: #3A3C3D; max-width: 560px; }
+.mb-page-careers .mb-split__media { aspect-ratio: auto; height: 480px; }
+.mb-page-careers .mb-split__media::after { display: none; }
+
+/* ---------- Vacancies ---------- */
+.mb-page-careers #vacancies .mb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-bottom: 32px; }
+.mb-page-careers #vacancies .mb-head .mb-eyebrow { margin-bottom: 16px; }
+.mb-page-careers #vacancies .mb-h2 { font-size: clamp(30px, 3.06vw, 44px); line-height: 1.04; letter-spacing: -.02em; }
+.mb-page-careers .mb-vfilters { display: flex; flex-direction: row; align-items: flex-start; gap: 8px !important; max-width: none; justify-self: auto; }
+.mb-page-careers .mb-vfilter::after { right: 17px; width: 7px; height: 7px; }
+.mb-page-careers .mb-vfilter select { min-width: 0; padding: 12px 44px 12px 16px; font-size: 14px; font-weight: 500; line-height: 18px; border-color: rgba(29, 30, 30, .2); background: #fff; }
+
+.mb-page-careers .mb-vacancies { gap: 12px; }
+.mb-page-careers .mb-vacancy { padding: 24px 28px; gap: 24px; }
+.mb-page-careers .mb-vacancy__title { font-size: 20px; line-height: 1.3; letter-spacing: -.01em; }
+.mb-page-careers .mb-vacancy__meta { margin-top: 6px; font-size: 14px; line-height: 1.3; color: var(--muted); }
+.mb-page-careers .mb-vacancy .mb-btn { font-size: 14px; gap: 10px; padding: 16px 24px; }
+.mb-page-careers .mb-novacancy { padding: 32px; }
+.mb-page-careers .mb-novacancy p { font-size: 16px; line-height: 1.3; color: var(--muted); }
+
+/* ---------- Role detail & application (single vacancy) ---------- */
+.mb-page-careers .mb-role { grid-template-columns: minmax(0, 1fr) 520px; gap: 64px; }
+.mb-page-careers .mb-role__detail { display: flex; flex-direction: column; gap: 24px; }
+.mb-page-careers .mb-role__detail .mb-eyebrow { margin-bottom: 0; }
+.mb-page-careers .mb-role__title { font-size: clamp(30px, 2.78vw, 40px); line-height: 1.04; font-weight: 700; letter-spacing: -.02em; text-transform: uppercase; }
+.mb-page-careers .mb-role__block { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.mb-page-careers .mb-role__h { font-size: 18px; font-weight: 600; line-height: 1.3; margin-bottom: 6px; }
+.mb-page-careers .mb-role__block p, .mb-page-careers .mb-role__block .mb-list li { font-size: 15px; line-height: 1.65; color: var(--muted); }
+.mb-page-careers .mb-role__block p + p { margin-top: 10px; }
+
+.mb-page-careers .mb-role__apply { padding: 40px; }
+.mb-page-careers .mb-role__apply .mb-form__title { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin-bottom: 20px; }
+.mb-page-careers .mb-role__apply .mb-form__grid { gap: 20px; }
+.mb-page-careers .mb-role__apply .mb-field textarea { min-height: 120px; height: 120px; }
+.mb-page-careers .mb-role__apply .mb-select select { padding-right: 44px; }
+.mb-page-careers .mb-drop--input { padding: 14px 16px; border: 1px solid var(--field); background: #fff; gap: 0; }
+.mb-page-careers .mb-drop--input .mb-drop__text { font-size: 15px; line-height: 1.3; color: var(--muted-2); }
+.mb-page-careers .mb-drop--input.is-over, .mb-page-careers .mb-drop--input:hover { border-color: var(--charcoal); background: #fff; }
+.mb-page-careers .mb-role__apply button[type="submit"] { margin-top: 20px; }
+.mb-page-careers .mb-role__apply .mb-form__status { font-size: 13px; line-height: 1.5; }
+.mb-page-careers .mb-role__apply .mb-form__done { padding: 40px; }
+.mb-page-careers .mb-role__apply .mb-form__done [data-done-msg] { font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+	.mb-page-careers .mb-split { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; }
+	.mb-page-careers .mb-role { grid-template-columns: minmax(0, 1fr) 460px; gap: 48px; }
+}
+@media (max-width: 1024px) {
+	.mb-page-careers .mb-split, .mb-page-careers .mb-role { grid-template-columns: 1fr; gap: 48px; }
+	.mb-page-careers .mb-split__media { height: auto; aspect-ratio: 7 / 6; max-width: 720px; }
+	.mb-page-careers .mb-role__apply { max-width: 640px; }
+}
+@media (max-width: 768px) {
+	.mb-page-careers .mb-hero { min-height: 480px; padding: 88px 0 72px; }
+	.mb-page-careers .mb-hero .mb-h1 { font-size: 40px; }
+	.mb-page-careers .mb-hero__text { font-size: 18px; }
+	.mb-page-careers #vacancies .mb-head { flex-direction: column; align-items: flex-start; }
+	.mb-page-careers .mb-vacancy { flex-direction: column; align-items: flex-start; padding: 22px; }
+	.mb-page-careers .mb-role__apply { padding: 28px 22px; }
+}
+@media (max-width: 480px) {
+	.mb-page-careers .mb-hero .mb-h1 { font-size: 34px; }
+	.mb-page-careers .mb-split__text .mb-h2 { font-size: 30px; }
+	.mb-page-careers .mb-vfilters { width: 100%; }
+	.mb-page-careers .mb-vfilters .mb-vfilter { flex: 1 1 0; }
+	.mb-page-careers .mb-vfilter select { width: 100%; }
+	.mb-page-careers .mb-vacancy .mb-btn { width: 100%; justify-content: space-between; }
+	.mb-page-careers .mb-role__title { font-size: 28px; }
+}

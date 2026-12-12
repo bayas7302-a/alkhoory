@@ -7,7 +7,6 @@
 
 defined( 'ABSPATH' ) || exit;
 $current = mb_current_key();
-$blurbs  = mb_nav_blurbs();
 $pages   = mb_pages();
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
@@ -39,24 +38,12 @@ $pages   = mb_pages();
 						<?php if ( $children ) : ?>
 							<button class="mb-nav__link" type="button" aria-expanded="false" aria-controls="mb-sub-<?php echo (int) $i; ?>">
 								<?php echo esc_html( $label ); ?>
-								<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
 							</button>
-							<div class="mb-sub" id="mb-sub-<?php echo (int) $i; ?>">
-								<div class="mb-sub__inner">
-									<p class="mb-sub__label"><?php echo esc_html( $label ); ?></p>
-									<ul>
-										<?php foreach ( $children as $c ) : ?>
-											<li>
-												<a href="<?php echo esc_url( mb_url( $c ) ); ?>"<?php echo $c === $current ? ' aria-current="page"' : ''; ?>>
-													<strong><?php echo esc_html( $pages[ $c ][1] ); ?></strong>
-													<?php if ( isset( $blurbs[ $c ] ) ) : ?><span><?php echo esc_html( $blurbs[ $c ] ); ?></span><?php endif; ?>
-													<?php echo mb_arrow(); // phpcs:ignore ?>
-												</a>
-											</li>
-										<?php endforeach; ?>
-									</ul>
-								</div>
-							</div>
+							<ul class="mb-sub" id="mb-sub-<?php echo (int) $i; ?>">
+								<?php foreach ( $children as $c ) : ?>
+									<li><a href="<?php echo esc_url( mb_url( $c ) ); ?>"<?php echo $c === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $pages[ $c ][1] ); ?></a></li>
+								<?php endforeach; ?>
+							</ul>
 						<?php else : ?>
 							<a class="mb-nav__link" href="<?php echo esc_url( mb_url( $key ) ); ?>"<?php echo $key === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a>
 						<?php endif; ?>

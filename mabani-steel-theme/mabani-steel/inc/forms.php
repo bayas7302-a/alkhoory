@@ -231,5 +231,5 @@ function mb_file_field( $label, $help, $accept, $multiple = true ) {
 /** Privacy consent text. */
 function mb_privacy_link() {
 	$url = mb_opt( 'privacy_url', get_privacy_policy_url() );
-	return $url ? '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">privacy information</a>' : 'privacy information' . mb_todo( 'Link approved privacy information (Settings → Mabani Site).' );
+	return $url ? '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">privacy information</a>' : '';
 }
