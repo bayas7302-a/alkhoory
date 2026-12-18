@@ -842,3 +842,42 @@ html, body { overflow-x: clip; }
 @media (min-width: 1101px) and (max-width: 1600px) {
 	.elementor .sub-subnav .e-button-base:not(.sub-subnav-link), .elementor .sub-subnav .sub-btn { padding-inline: 18px !important; }
 }
+
+/* 20. v1.5.0 Contact page location cards ([subaru_contact_cards], edited in Subaru Settings → Contact page cards). */
+.sa-cx { --cx-blue: var(--sub-blue, #0a5cb8); --cx-navy: var(--sub-navy, #07142a); --cx-ink: var(--sub-ink, #0d1726); --cx-muted: var(--sub-muted, #5b6b80); --cx-line: #e3e8ef; font-family: var(--font-body, inherit); color: var(--cx-ink); }
+.sa-cx * { box-sizing: border-box; }
+.sa-cx__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.sa-cx__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sa-cx__grid--1 { grid-template-columns: minmax(0, 1fr); }
+.sa-cx__card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--cx-line); border-radius: 20px; padding: 28px; box-shadow: 0 18px 40px rgba(7, 20, 42, .06); transition: box-shadow .3s, border-color .3s; }
+.sa-cx__card:hover { border-color: #c9d5e6; box-shadow: 0 22px 48px rgba(7, 20, 42, .1); }
+.sa-cx__head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.sa-cx__ico { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #eaf2fc; color: var(--cx-blue); }
+.sa-cx__ico svg { width: 22px; height: 22px; }
+.sa-cx__eyebrow { display: block; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--cx-blue); margin-bottom: 2px; }
+.sa-cx .sa-cx__title { margin: 0; font-family: var(--font-body, inherit); font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--cx-ink); }
+.sa-cx__hours { background: #f4f6fa; border-radius: 14px; padding: 14px 16px; margin-bottom: 18px; }
+.sa-cx__hours-label { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cx-muted); margin-bottom: 8px; }
+.sa-cx__hours-label svg { width: 14px; height: 14px; }
+.sa-cx__row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.7; }
+.sa-cx__row span:first-child { color: var(--cx-muted); }
+.sa-cx__row span:last-child { font-weight: 600; text-align: right; white-space: nowrap; }
+.sa-cx__group + .sa-cx__group { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--cx-line); }
+.sa-cx__glabel { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cx-muted); margin-bottom: 6px; }
+.sa-cx__link { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: 15px; color: var(--cx-ink); text-decoration: none; overflow-wrap: anywhere; }
+.sa-cx__link svg { flex: none; width: 16px; height: 16px; color: var(--cx-blue); }
+.sa-cx__link:hover { color: var(--cx-blue); }
+.sa-cx__dir { margin-top: auto; padding-top: 22px; }
+.sa-cx__dir a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border: 1.5px solid var(--cx-ink); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--cx-ink); text-decoration: none; transition: background-color .25s, color .25s; }
+.sa-cx__dir a:hover { background: var(--cx-ink); color: #fff; }
+.sa-cx__dir svg { width: 16px; height: 16px; }
+.sa-cx__band { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 24px; padding: 26px 32px; border-radius: 20px; background: var(--cx-navy); color: #fff; }
+.sa-cx__band .sa-cx__eyebrow { color: #7fb2e5; }
+.sa-cx .sa-cx__band .sa-cx__title { color: #fff; font-size: 22px; }
+.sa-cx__band p { margin: 4px 0 0; color: #c8d2e0; font-size: 14px; }
+.sa-cx__pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.sa-cx__pill { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .25s; }
+.sa-cx__pill:hover { background: rgba(255, 255, 255, .18); color: #fff; }
+.sa-cx__pill svg { width: 16px; height: 16px; color: #7fb2e5; }
+@media (max-width: 1024px) { .sa-cx__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sa-cx__band { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 680px) { .sa-cx__grid, .sa-cx__grid--2 { grid-template-columns: minmax(0, 1fr); } .sa-cx__card { padding: 22px; } .sa-cx__band { padding: 22px; } .sa-cx__pill { white-space: normal; } }
