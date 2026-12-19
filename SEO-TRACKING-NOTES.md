@@ -70,5 +70,5 @@ Saved descriptions are kept (not the brief's). Every claim was checked against t
    - Facebook pixel `371406449899398` (old /test-drive/, /suv-test-drive/)
    - Facebook pixel `767445593761171` (old /test-drive/, Contact.php)
 3. Do any running ads point to `/landing/`, `/test-drive/` or `/suv-test-drive/`? (They now redirect to `/book-a-test-drive/`, keeping gclid/utm, but the ads should be updated.)
-4. Please review and approve the draft Privacy Policy and Conditions of Use (drafted from the old site's text, marked where unsure). The old URLs `/privacypolicy.html` and `/conditionsofuse.html` will be redirected to them only after they are published.
+4. Please review and approve the draft Privacy Policy and Conditions of Use: WordPress drafts on subaru-uae.com (Pages → Drafts: "Privacy Policy" id 3, "Conditions of Use" id 1295), review copies in `legal-drafts/`. Yellow [TO CONFIRM] notes mark open points; [NEW – TO CONFIRM] marks text that was not in the old pages. After approval: remove the notes, publish both, then add redirects `/privacypolicy.html` → `/privacy-policy/` and `/conditionsofuse.html` → `/conditions-of-use/` (exact entries in `inc/legacy-redirects.php`). The footer "Conditions of Use" link already points to `/conditions-of-use/` (v1.5.5).
 5. Do you approve the SEO titles and descriptions in section 5 and Elementor → Page Settings → SEO?

@@ -114,7 +114,7 @@ function subaru_fallback_menu( $location ) {
 			return array(
 				subaru_nav_item( __( 'Privacy Policy', 'subaru-alkhoory' ), '/privacy-policy/' ),
 				subaru_nav_item( __( 'Cookie Settings', 'subaru-alkhoory' ), '/#cookie-settings' ), // Reopens the cookie bar (theme.js).
-				subaru_nav_item( __( 'Conditions of Use', 'subaru-alkhoory' ), '/privacy-policy/#terms' ),
+				subaru_nav_item( __( 'Conditions of Use', 'subaru-alkhoory' ), '/conditions-of-use/' ),
 			);
 	}
 	return array();
