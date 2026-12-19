@@ -106,26 +106,6 @@
       var b = $('.mby-srow__sum', r); if (b) b.addEventListener('click', function () { openRow(r); });
     });
 
-    /* ---- systems: meters fill when visible ---- */
-    if ('IntersectionObserver' in window) {
-      var mo = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          $$('.mby-meter', e.target).forEach(function (m, mi) {
-            var v = +m.getAttribute('data-v');
-            $$('i', m).forEach(function (seg, i) { if (i < v) setTimeout(function () { seg.classList.add('on'); }, reduce ? 0 : 300 + mi * 120 + i * 90); });
-          });
-          mo.unobserve(e.target);
-        });
-      }, { threshold: 0.4 });
-      $$('.mby-meters').forEach(function (m) { mo.observe(m); });
-    } else $$('.mby-meter').forEach(function (m) { $$('i', m).forEach(function (s, i) { if (i < +m.getAttribute('data-v')) s.classList.add('on'); }); });
-
-    /* ---- systems: one card is highlighted (navy); hover moves it ---- */
-    var sys = $$('.mby-sys');
-    if (sys[0]) sys[0].classList.add('is-hot');
-    sys.forEach(function (c) { c.addEventListener('mouseenter', function () { sys.forEach(function (x) { x.classList.toggle('is-hot', x === c); }); }); });
-
     /* ---- process: hovering a step makes it the highlighted one ---- */
     var steps = $$('.mby-step');
     steps.forEach(function (s) { s.addEventListener('mouseenter', function () { steps.forEach(function (x) { x.classList.toggle('is-active', x === s); }); }); });
