@@ -59,6 +59,8 @@ function subaru_register_widgets( $widgets_manager ) {
 		'class-spec-strip.php'          => 'Subaru_Spec_Strip_Widget',
 		'class-model-card.php'          => 'Subaru_Model_Card_Widget',
 		'class-feature-hotspots.php'    => 'Subaru_Feature_Hotspots_Widget',
+		'class-contact-cards.php'       => 'Subaru_Contact_Cards_Widget',
+		'class-video.php'               => 'Subaru_Video_Widget',
 	);
 	foreach ( $widgets as $file => $class ) {
 		require_once __DIR__ . '/widgets/' . $file;

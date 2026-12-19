@@ -881,3 +881,7 @@ html, body { overflow-x: clip; }
 .sa-cx__pill svg { width: 16px; height: 16px; color: #7fb2e5; }
 @media (max-width: 1024px) { .sa-cx__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sa-cx__band { flex-direction: column; align-items: flex-start; } }
 @media (max-width: 680px) { .sa-cx__grid, .sa-cx__grid--2 { grid-template-columns: minmax(0, 1fr); } .sa-cx__card { padding: 22px; } .sa-cx__band { padding: 22px; } .sa-cx__pill { white-space: normal; } }
+
+/* 21. v1.5.2 Subaru Video widget (Media Gallery films). */
+.sa-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: #000; object-fit: cover; }
+.sa-film--empty { display: grid; place-items: center; color: #c8d2e0; font: 600 15px/1.4 var(--font-body, sans-serif); }

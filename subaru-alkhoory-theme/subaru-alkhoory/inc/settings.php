@@ -119,8 +119,6 @@ function subaru_settings_sanitize( $input ) {
 			$out['showrooms'] = $clean ? wp_json_encode( $clean, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : '';
 		}
 	}
-	$out = array_merge( $out, subaru_contact_cards_sanitize( $input ) );
-
 	return $out;
 }
 
@@ -275,8 +273,6 @@ function subaru_settings_page() {
 				);
 				?>
 			</table>
-
-			<?php subaru_contact_cards_settings_section(); ?>
 
 			<h2><?php esc_html_e( 'Site experience', 'subaru-alkhoory' ); ?></h2>
 			<table class="form-table" role="presentation">
