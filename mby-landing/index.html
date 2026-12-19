@@ -1,0 +1,1181 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MBY Scaffolding Contracting L.L.C – Dubai scaffolding contractor</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;0,900;1,900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><style>/* MBY Scaffolding – single page. Tokens from Figma: Navy #0B2A4A · Ink #061628 · Safety Yellow #F5C518 · Mist #F3F5F8 · Slate #5B6B80 */
+:root{--mby-navy:#0b2a4a;--mby-ink:#061628;--mby-y:#f5c518;--mby-gold:#c99a00;--mby-mist:#f3f5f8;--mby-slate:#5b6b80;--mby-line:#e2e7ee;--mby-ease:cubic-bezier(.22,1,.36,1);--mby-fh:"Archivo",system-ui,sans-serif;--mby-fb:"Manrope",system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;-webkit-font-smoothing:antialiased}
+.mby-hero,.mby-ticker,.mby-sec,.mby-cta-sec,.mby-foot,.mby-wa{font-family:var(--mby-fb);line-height:normal;color:var(--mby-navy);box-sizing:border-box}
+.mby-hero *,.mby-ticker *,.mby-sec *,.mby-cta-sec *,.mby-foot *{box-sizing:border-box}
+.mby-hero h1,.mby-sec h2,.mby-sec h3,.mby-cta-sec h2,.mby-foot h4{margin:0;font-family:var(--mby-fh)}
+.mby-hero p,.mby-sec p,.mby-cta-sec p,.mby-foot p{margin:0}
+:where(.mby-hero,.mby-sec,.mby-cta-sec,.mby-foot) :is(h1,h2,h3,h4,h5,h6){line-height:normal}
+.mby-sec ul,.mby-hero ul,.mby-cta-sec ul,.mby-foot ul{list-style:none;margin:0;padding:0}
+.mby-hero a,.mby-sec a,.mby-cta-sec a,.mby-foot a{text-decoration:none;color:inherit}
+.mby-sec img,.mby-hero img,.mby-cta-sec img,.mby-foot img{display:block;max-width:none}
+.mby-sec button{font:inherit;cursor:pointer}
+.mby-wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 80px}
+.mby-sec{position:relative;overflow:hidden}
+.mby-dark{color:#fff}
+
+/* type */
+.mby-h{font-weight:800;letter-spacing:-.025em;line-height:1.04;color:inherit}
+.mby-h em{font-style:normal;color:var(--mby-y)}
+.mby-h em.mby-gold,.mby-gold{color:var(--mby-gold)}
+.mby-h--60{font-size:60px}.mby-h--58{font-size:58px;line-height:1.02}.mby-h--56{font-size:56px}.mby-h--52{font-size:52px}
+.mby-eyebrow{display:flex;align-items:center;gap:12px;font:700 13px/1 var(--mby-fb);letter-spacing:.18em;text-transform:uppercase;color:var(--mby-navy)}
+.mby-eyebrow:before{content:"";width:36px;height:3px;border-radius:2px;background:var(--mby-y)}
+.mby-eyebrow--both:after{content:"";width:36px;height:3px;border-radius:2px;background:var(--mby-y)}
+.mby-eyebrow--y{color:var(--mby-y)}
+.mby-eyebrow--light{color:#fff;letter-spacing:.12em}
+.mby-eyebrow--navy:before{background:var(--mby-navy);border-radius:0}
+.mby-muted{color:var(--mby-slate);font-size:17px;line-height:1.7}
+.mby-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.mby-head>div:first-child{display:flex;flex-direction:column;gap:24px}
+.mby-head__side{display:flex;flex-direction:column;align-items:flex-start;gap:28px;max-width:420px;flex-shrink:0}
+.mby-head__side p{font-size:17px;line-height:1.7;color:var(--mby-slate)}
+.mby-dark .mby-head__side p{color:#ffffffe6;font-size:18px}
+.mby-head__side--sm{gap:20px;max-width:400px}.mby-head__side--sm p{font-size:16px}
+.mby-head__p{font-size:17px;line-height:1.7;flex-shrink:0}
+.mby-center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+
+/* buttons */
+.mby-btn{position:relative;display:inline-flex;align-items:center;gap:22px;padding-left:26px;border-radius:10px;overflow:hidden;background:var(--mby-y);color:var(--mby-navy)!important;font:700 14px/1 var(--mby-fh);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:inset 0 -3px 0 #0000002e;transition:transform .35s var(--mby-ease),box-shadow .35s var(--mby-ease),background-color .35s}
+.mby-btn i{width:54px;height:54px;display:grid;place-items:center;background:var(--mby-navy);transition:background-color .35s}
+.mby-btn i img{transition:transform .35s var(--mby-ease)}
+.mby-btn:hover{box-shadow:inset 0 -3px 0 #0000002e,0 12px 30px -8px #f5c518a6;transform:translateY(-2px)}
+.mby-btn:hover i img{transform:rotate(-45deg)}
+.mby-btn--outline{background:#ffffff0f;color:#fff!important;border:1.5px solid #ffffff66;backdrop-filter:blur(6px)}
+.mby-btn--outline i{background:#ffffff24}
+.mby-btn--outline:hover{background:#ffffff1f;box-shadow:inset 0 -3px 0 #0000002e,0 12px 30px -8px #0006}
+.mby-btn--dark{background:var(--mby-navy);color:#fff!important}
+.mby-btn--dark i{background:var(--mby-y)}
+.mby-btn--dark:hover{box-shadow:inset 0 -3px 0 #0000002e,0 12px 30px -8px #0b2a4a80}
+.mby-link{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--mby-navy)}
+.mby-link i{width:36px;height:36px;border-radius:50%;background:var(--mby-y);display:grid;place-items:center;transition:transform .35s var(--mby-ease)}
+.mby-link:hover i{transform:translateX(4px) rotate(-45deg)}
+.mby-circ{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;transition:transform .35s var(--mby-ease)}
+.mby-circ--y{background:var(--mby-y)}.mby-circ:hover{transform:rotate(45deg) scale(1.06)}
+.mby-chip{position:absolute;left:24px;top:24px;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 14px;border-radius:100px;background:#ffffff29;border:1px solid #ffffff4d;backdrop-filter:blur(8px);color:#fff;font:700 12px/1 var(--mby-fb);letter-spacing:.06em;text-transform:uppercase;z-index:2}
+
+/* ===== 01 HERO ===== */
+.mby-hero{position:relative;height:960px;min-height:100vh;max-height:1100px;background:var(--mby-ink);color:#fff;overflow:hidden;isolation:isolate}
+.mby-hero__bg{position:absolute;inset:0;z-index:-3;overflow:hidden}
+.mby-hero__bg img{width:100%;height:100%;object-fit:cover;animation:mbyKen 14s ease-in-out infinite alternate}
+@keyframes mbyKen{from{transform:scale(1)}to{transform:scale(1.08)}}
+.mby-hero__ov1{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#061628f5,#0b2a4ad1 45%,#0b2a4a26)}
+.mby-hero__ov2{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#0616288c 0,#06162800 25%,#06162800 70%,#061628f2 100%)}
+.mby-hero__grid{position:absolute;inset:0;z-index:-1;max-width:1440px;margin:0 auto;pointer-events:none}
+.mby-hero__grid i{position:absolute;top:0;bottom:0;width:1px;background:#ffffff0d}
+.mby-hero__grid i:nth-child(1){left:80px}.mby-hero__grid i:nth-child(2){left:440px}.mby-hero__grid i:nth-child(3){left:800px}.mby-hero__grid i:nth-child(4){left:1160px}
+.mby-topbar{display:flex;justify-content:space-between;align-items:center;padding:11px max(80px,calc((100% - 1280px)/2));background:#0616288c;border-bottom:1px solid #ffffff14;font:500 13px/1 var(--mby-fb);color:#ffffffbf}
+.mby-topbar span,.mby-topbar__l{display:flex;align-items:center;gap:8px}.mby-topbar__l{gap:28px}
+.mby-topbar a:hover{color:var(--mby-y)}
+.mby-nav{position:absolute;top:58px;left:50%;transform:translateX(-50%);width:min(1280px,calc(100% - 160px));display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 14px;border-radius:20px;border:1px solid #ffffff24;background:linear-gradient(90deg,#061628c7,#0b2a4a9e);backdrop-filter:blur(12px);box-shadow:0 20px 40px -12px #00000059;z-index:50;transition:padding .4s var(--mby-ease),top .4s var(--mby-ease),background .4s}
+.mby-nav.is-stuck{position:fixed;top:14px;padding:6px 8px 6px 12px;background:#0b2a4ad9;backdrop-filter:blur(20px)}
+.mby-nav.is-stuck .mby-nav__logo img{height:54px;width:auto}
+.mby-nav__logo img{height:68px;width:auto;transition:height .4s var(--mby-ease)}
+.mby-nav__links{position:relative;display:flex;gap:4px;padding:5px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff14}
+.mby-nav__links a{position:relative;z-index:1;padding:11px 18px;border-radius:10px;font:600 15px/1.2 var(--mby-fb);color:#ffffffeb;transition:color .3s,background-color .3s}
+.mby-nav__links a:hover{background:#ffffff1a}
+.mby-nav__links a.is-active{color:var(--mby-navy);font-weight:700;background:transparent}
+.mby-nav__pill{position:absolute;z-index:0;top:5px;height:calc(100% - 10px);border-radius:10px;background:var(--mby-y);box-shadow:0 6px 18px -4px #f5c51873;transition:left .45s var(--mby-ease),width .45s var(--mby-ease)}
+.mby-nav__burger{display:none;width:48px;height:48px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff14;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.mby-nav__burger span{width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s}
+.mby-hero__content{position:absolute;left:max(80px,calc((100% - 1280px)/2));top:232px;display:flex;flex-direction:column;align-items:flex-start;gap:30px;max-width:900px}
+.mby-hero__title{font-size:76px;font-weight:800;line-height:1.02;letter-spacing:-.025em;display:flex;flex-direction:column}
+.mby-mask{display:block;overflow:hidden;padding-bottom:.04em}
+.mby-mask>span{display:block;transform:translateY(105%);transition:transform 1s var(--mby-ease)}
+.mby-mask+.mby-mask>span{transition-delay:.12s}
+.mby-y{color:var(--mby-y)}
+.is-in .mby-mask>span,.mby-hero.is-in .mby-mask>span{transform:none}
+.mby-hero__lead{font-size:19px;line-height:1.65;color:#fffffff0;max-width:600px}
+.mby-hero__ctas{display:flex;gap:16px;padding-top:6px;flex-wrap:wrap}
+.mby-hero__checks{display:flex;gap:28px;padding-top:8px;flex-wrap:wrap}
+.mby-hero__checks li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:#ffffffd9}
+.mby-hero__checks b{width:22px;height:22px;border-radius:50%;background:#f5c5182e;display:grid;place-items:center}
+.mby-hero__checks--sm{gap:22px}.mby-hero__checks--sm b{width:20px;height:20px;background:#f5c51833}
+.mby-play{position:absolute;right:max(120px,calc((100% - 1280px)/2 + 40px));top:250px;width:132px;height:132px;display:grid;place-items:center}
+.mby-play__ring{position:absolute;inset:0;width:132px;height:132px;animation:mbySpin 20s linear infinite}
+.mby-play__disc{width:84px;height:84px;border-radius:50%;background:var(--mby-y);display:grid;place-items:center;box-shadow:0 0 44px #f5c51880;transition:transform .4s var(--mby-ease)}
+.mby-play:hover .mby-play__disc{transform:scale(1.08)}
+@keyframes mbySpin{to{transform:rotate(360deg)}}
+.mby-watch{position:absolute;right:max(80px,calc((100% - 1280px)/2));top:392px;padding:8px 14px;border-radius:8px;background:#061628e0;font-weight:700;font-size:15px}
+.mby-est{position:absolute;right:max(80px,calc((100% - 1280px)/2));top:454px;width:340px;padding:24px;border-radius:24px;background:#061628e0;border:1px solid #ffffff33;backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:18px;animation:mbyFloat 6s ease-in-out infinite}
+@keyframes mbyFloat{50%{transform:translateY(-8px)}}
+.mby-est__head{display:flex;gap:14px;align-items:center}
+.mby-est__head strong{display:block;font:700 18px/1.2 var(--mby-fh)}
+.mby-est__head small{display:block;font-weight:500;font-size:15px;color:#ffffffe0;margin-top:3px}
+.mby-est__ic{width:52px;height:52px;border-radius:14px;background:var(--mby-y);display:grid;place-items:center;flex-shrink:0}
+.mby-est hr{border:0;height:1px;background:#ffffff24;margin:0}
+.mby-est__phone{font:800 28px/1 var(--mby-fh)}
+.mby-est__phone:hover{color:var(--mby-y)}
+.mby-est__alt{font-weight:600;font-size:16px;color:#ffffffeb;margin-top:-10px!important}
+.mby-est__note{font-weight:700;font-size:15px;color:var(--mby-y)}
+.mby-scroll{position:absolute;right:21px;top:405px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.mby-scroll span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:11px;letter-spacing:.4em;color:#ffffffe6}
+.mby-scroll i{width:1px;height:70px;background:linear-gradient(#f5c518,#f5c51800);animation:mbyDrip 2s ease-in-out infinite;transform-origin:top}
+@keyframes mbyDrip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.mby-stats{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;width:min(1280px,calc(100% - 160px));display:flex;justify-content:space-between;align-items:center;padding:26px 40px;border-radius:24px;background:#061628e0;border:1px solid #ffffff33;backdrop-filter:blur(12px)}
+.mby-stats>i{width:1px;height:56px;background:#ffffff26}
+.mby-stat{display:flex;align-items:center;gap:16px;white-space:nowrap}
+.mby-stat b{font:800 44px/1 var(--mby-fh);color:var(--mby-y);letter-spacing:-.02em}
+.mby-stat strong{display:block;font-weight:700;font-size:17px}
+.mby-stat span{display:block;font-weight:500;font-size:15px;line-height:21px;color:#ffffffe0;margin-top:3px}
+
+/* ===== 02 TICKER ===== */
+.mby-ticker{background:var(--mby-y);height:84px;overflow:hidden;display:flex;align-items:center}
+.mby-ticker__track{display:flex;width:max-content;animation:mbyMarq 40s linear infinite}
+.mby-ticker:hover .mby-ticker__track{animation-play-state:paused}
+.mby-ticker__set{display:flex;align-items:center;gap:36px;padding-right:36px}
+.mby-ticker span{font:800 26px/1 var(--mby-fh);letter-spacing:.01em;text-transform:uppercase;color:var(--mby-navy);white-space:nowrap}
+.mby-ticker span.dim{color:#0b2a4a8c}
+@keyframes mbyMarq{to{transform:translateX(-50%)}}
+
+/* ===== 03 ABOUT ===== */
+.mby-about{background:#fff;padding:140px 0}
+.mby-about .mby-head>div:first-child{gap:6px}
+.mby-about__hl .mby-eyebrow{margin-bottom:18px}
+.mby-about__h{font-size:68px;line-height:1;letter-spacing:-.03em;display:flex;flex-direction:column;gap:6px;color:var(--mby-navy)}
+.mby-about__line{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.mby-about__line{column-gap:0}.mby-about__line>*{margin-right:18px}
+.mby-w{display:inline-block;opacity:0;transform:translateY(40%);transition:opacity .7s var(--mby-ease),transform .8s var(--mby-ease)}
+.mby-hl{background:var(--mby-y);border-radius:100px;padding:0 26px 4px 22px}
+.is-in .mby-w{opacity:1;transform:none}
+.mby-ipill{display:inline-block;width:0;height:76px;border-radius:100px;overflow:hidden;transition:width 1s var(--mby-ease) .5s}
+.mby-ipill img{width:var(--w);height:76px;object-fit:cover}
+.is-in .mby-ipill{width:var(--w)}
+.mby-bento{display:grid;grid-template-columns:400px 1fr 1fr;grid-template-rows:310px 310px;gap:20px;margin-top:64px}
+.mby-tile{position:relative;border-radius:28px;overflow:hidden;isolation:isolate}
+.mby-tile h3{font-weight:800}
+.mby-tile--a{grid-row:1/3;color:#fff}
+.mby-par{position:absolute;left:0;top:-30px;width:100%;height:calc(100% + 60px);object-fit:cover;z-index:-2;will-change:transform}
+.mby-tile__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#06162800 45%,#061628eb)}
+.mby-tile--c .mby-tile__shade{background:linear-gradient(180deg,#06162800 30%,#061628e6)}
+.mby-tile__btm{position:absolute;left:30px;right:30px;bottom:30px;display:flex;flex-direction:column;gap:10px}
+.mby-tile__btm h3{font-size:28px;line-height:1.15}
+.mby-tile__btm p{font-size:15px;line-height:1.6;color:#ffffffbf}
+.mby-tile--b{background:var(--mby-navy);color:#fff;padding:30px}
+.mby-tile__glow{position:absolute;left:220px;top:-120px;width:300px;height:300px;transform:scale(1.6);pointer-events:none}
+.mby-ictile{width:52px;height:52px;border-radius:16px;background:var(--mby-y);display:grid;place-items:center;position:relative}
+.mby-ictile--navy{background:var(--mby-navy)}
+.mby-tile__big{display:block;font:800 84px/1 var(--mby-fh);letter-spacing:-.04em;margin:38px 0 10px -4px}
+.mby-tile--b p{font-size:15px;line-height:1.55;color:#ffffffb3;max-width:340px}
+.mby-tile--c{color:#fff}
+.mby-tile__row{position:absolute;left:30px;right:30px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.mby-tile__row h3{font-weight:700;font-size:22px;line-height:1.18;max-width:270px}
+.mby-tile--d{background:var(--mby-y);padding:30px}
+.mby-tile__hazard{position:absolute;left:240px;top:150px;width:260px;height:260px;opacity:.1;animation:mbyHz 6s linear infinite}
+@keyframes mbyHz{to{transform:translateX(-40px)}}
+.mby-tile--d h3{font-size:28px;line-height:1.12;letter-spacing:-.01em;margin:30px 0 14px;max-width:330px;position:relative}
+.mby-tile--d p{font-size:15px;line-height:1.55;color:#0b2a4abf;max-width:320px;position:relative}
+.mby-tile--e{background:var(--mby-mist);padding:32px 30px 30px}
+.mby-tile--e small{display:block;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mby-slate)}
+.mby-tile--e ul{display:flex;flex-direction:column;gap:10px;width:196px;margin-top:30px}
+.mby-tile--e li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;font:700 17px/1.2 var(--mby-fh);transition:transform .35s var(--mby-ease)}
+.mby-tile--e li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mby-y)}
+.mby-tile--e li:hover{transform:translateX(6px)}
+.mby-tile__worker{position:absolute;left:240px;top:76px;width:150px;height:172px;border-radius:20px;object-fit:cover}
+.mby-tile--e p{position:absolute;left:30px;bottom:30px;font-weight:600;font-size:13px;color:#0b2a4ab3}
+
+/* ===== 04 SERVICES ===== */
+.mby-services{background:var(--mby-ink);padding:150px 0}
+.mby-services__glow{position:absolute;left:-520px;top:280px;width:1240px;height:1240px;pointer-events:none}
+.mby-services .mby-head>div:first-child{gap:26px}
+.mby-srows{display:flex;flex-direction:column;margin-top:56px}
+.mby-srow{position:relative;display:grid;grid-template-columns:1fr 200px 56px;align-items:center;gap:24px;height:152px;border-bottom:1px solid #ffffff33;border-radius:0;transition:height .6s var(--mby-ease),background-color .5s var(--mby-ease),border-radius .5s var(--mby-ease),grid-template-columns .6s var(--mby-ease),padding .6s var(--mby-ease)}
+.mby-srow__body{display:grid;grid-template-columns:64px 380px 1fr;align-items:center;gap:0 44px;min-width:0}
+.mby-srow__ic{width:64px;height:64px;border-radius:16px;background:var(--mby-y);display:grid;place-items:center;transition:background-color .4s}
+.mby-srow__ic img{grid-area:1/1;transition:opacity .3s}
+.mby-srow__ic .i-y{opacity:0}
+.mby-srow h3{font-size:30px;line-height:1.12;letter-spacing:-.01em;font-weight:800;color:#fff;transition:font-size .5s var(--mby-ease),color .3s}
+.mby-srow__body>p{font-weight:500;font-size:17px;line-height:1.5;color:#ffffffe0;max-width:420px;transition:color .3s}
+.mby-srow__feat{display:none;gap:24px}
+.mby-srow__feat li{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;line-height:1.3;color:var(--mby-navy)}
+.mby-srow__feat li:before{content:"";width:18px;height:18px;background:url("assets/ic-check-navy.svg") center/contain no-repeat}
+.mby-srow__ph{height:108px;border-radius:14px;overflow:hidden;transition:height .6s var(--mby-ease),border-radius .6s var(--mby-ease)}
+.mby-srow__ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--mby-ease)}
+.mby-srow__go{width:56px;height:56px;border-radius:28px;border:1px solid #ffffff66;background:#ffffff1a;display:grid;place-items:center;transition:background-color .3s,border-color .3s,transform .35s var(--mby-ease)}
+.mby-srow__go img{grid-area:1/1;transition:opacity .3s}.mby-srow__go .i-y{opacity:0}
+.mby-srow__go:hover{transform:rotate(45deg)}
+/* open state = yellow feature panel */
+.mby-srow.is-open{height:380px;background:var(--mby-y);border-radius:24px;border-bottom-color:transparent;grid-template-columns:1fr 560px 0;gap:0;overflow:hidden}
+.mby-srow.is-open .mby-srow__body{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto;gap:14px;height:100%;padding:40px 44px;align-content:stretch}
+.mby-srow.is-open .mby-srow__ic{background:var(--mby-navy)}
+.mby-srow.is-open .mby-srow__ic .i-y{opacity:1}.mby-srow.is-open .mby-srow__ic .i-n{opacity:0}
+.mby-srow.is-open h3{font-size:42px;line-height:1.06;letter-spacing:-.015em;color:var(--mby-navy);max-width:580px;align-self:end}
+.mby-srow.is-open .mby-srow__body>p{color:var(--mby-navy);max-width:560px}
+.mby-srow.is-open .mby-srow__feat{display:flex;flex-wrap:wrap;margin-top:12px}
+.mby-srow.is-open .mby-srow__ph{height:380px;border-radius:0}
+.mby-srow.is-open .mby-srow__go{position:absolute;right:604px;top:40px;background:var(--mby-navy);border-color:var(--mby-navy)}
+.mby-srow.is-open .mby-srow__go .i-y{opacity:1}.mby-srow.is-open .mby-srow__go .i-w{opacity:0}
+.mby-srow.is-open .mby-srow__body>*{grid-column:1/-1!important;animation:mbyFade .5s var(--mby-ease) both}
+@keyframes mbyFade{from{opacity:0;transform:translateY(10px)}}
+.mby-usp{display:flex;justify-content:space-between;align-items:center;padding-top:68px;gap:24px;flex-wrap:wrap}
+.mby-usp ul{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.mby-usp li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:#fff}
+.mby-usp li+li:before{content:"";width:1px;height:22px;background:#ffffff26;margin-right:18px}
+
+/* ===== 05 SYSTEMS ===== */
+.mby-systems{background:var(--mby-mist);padding:140px 0}
+.mby-blueprint{position:absolute;left:0;right:0;top:0;height:420px;background-image:linear-gradient(#0b2a4a0d 1px,transparent 1px),linear-gradient(90deg,#0b2a4a0d 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.mby-systems .mby-center .mby-h{max-width:1120px}
+.mby-syscards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
+.mby-sys{display:flex;flex-direction:column;padding:12px;border-radius:30px;background:#fff;border:1px solid var(--mby-line);min-height:832px;transition:background-color .45s var(--mby-ease),box-shadow .45s var(--mby-ease),border-color .45s,transform .45s var(--mby-ease)}
+.mby-sys__ph{position:relative;height:280px;border-radius:22px;overflow:hidden}
+.mby-sys__ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--mby-ease)}
+.mby-sys__ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0616288c,#06162800 50%,#06162840)}
+.mby-sys__num{position:absolute;left:22px;top:10px;z-index:1;font:italic 900 64px/1.15 var(--mby-fh);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:2px #fff}
+.mby-sys__tag{position:absolute;right:18px;top:24px;z-index:1;padding:7px 12px;border-radius:100px;background:#0616288c;border:1px solid #ffffff59;backdrop-filter:blur(8px);color:#fff;font:700 11px/1 var(--mby-fb);letter-spacing:.08em;text-transform:uppercase}
+.mby-sys__body{flex:1;display:flex;flex-direction:column;gap:22px;padding:28px 16px 12px}
+.mby-sys h3{display:flex;align-items:baseline;gap:10px;font-size:32px;font-weight:800;letter-spacing:-.01em;color:var(--mby-navy);transition:color .4s}
+.mby-sys h3 small{font:600 15px/1 var(--mby-fb);letter-spacing:0;color:var(--mby-slate);transition:color .4s}
+.mby-sys__body>p{font-size:15px;line-height:1.65;color:#0b2a4acc;transition:color .4s}
+.mby-meters{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:18px;background:var(--mby-mist);transition:background-color .4s}
+.mby-meter{display:flex;align-items:center;gap:4px}
+.mby-meter span{flex:1;font-weight:700;font-size:13px;color:var(--mby-navy);transition:color .4s}
+.mby-meter i{position:relative;width:26px;height:6px;border-radius:3px;background:#0b2a4a1a;overflow:hidden;transition:background-color .4s}
+.mby-meter i:after{content:"";position:absolute;inset:0;background:var(--mby-y);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--mby-ease)}
+.mby-meter i.on:after{transform:scaleX(1)}
+.mby-sys__bf{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mby-slate);margin-bottom:-12px;transition:color .4s}
+.mby-tags{display:flex;flex-wrap:wrap;gap:8px}
+.mby-tags li{padding:7px 12px;border-radius:100px;background:#fff;border:1px solid var(--mby-line);font-weight:600;font-size:13px;color:var(--mby-navy);transition:background-color .4s,color .4s,border-color .4s}
+.mby-sys__foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid var(--mby-line);font-weight:700;font-size:15px;color:var(--mby-navy);transition:color .4s,border-color .4s}
+.mby-sys__foot i{width:46px;height:46px;border-radius:50%;background:var(--mby-navy);display:grid;place-items:center;transition:background-color .4s,transform .35s var(--mby-ease)}
+.mby-sys__foot i img{grid-area:1/1;transition:opacity .3s}.mby-sys__foot i img:first-child{opacity:0}
+.mby-sys__foot:hover i{transform:rotate(45deg)}
+/* hover → navy */
+.mby-sys:hover,.mby-sys.is-hot{background:var(--mby-navy);border-color:var(--mby-navy);box-shadow:0 40px 70px -20px #0b2a4a59}
+.mby-sys:hover .mby-sys__ph img,.mby-sys.is-hot .mby-sys__ph img{transform:scale(1.06)}
+.mby-sys:hover h3,.mby-sys.is-hot h3,.mby-sys:hover .mby-sys__foot,.mby-sys.is-hot .mby-sys__foot{color:#fff}
+.mby-sys:hover h3 small,.mby-sys.is-hot h3 small,.mby-sys:hover .mby-sys__bf,.mby-sys.is-hot .mby-sys__bf{color:var(--mby-y)}
+.mby-sys:hover .mby-sys__body>p,.mby-sys.is-hot .mby-sys__body>p{color:#ffffffb3}
+.mby-sys:hover .mby-meters,.mby-sys.is-hot .mby-meters{background:#ffffff0f}
+.mby-sys:hover .mby-meter span,.mby-sys.is-hot .mby-meter span{color:#ffffffd9}
+.mby-sys:hover .mby-meter i,.mby-sys.is-hot .mby-meter i{background:#ffffff24}
+.mby-sys:hover .mby-tags li,.mby-sys.is-hot .mby-tags li{background:#ffffff1a;border-color:transparent;color:#fff}
+.mby-sys:hover .mby-sys__foot,.mby-sys.is-hot .mby-sys__foot{border-color:#ffffff1f}
+.mby-sys:hover .mby-sys__foot i,.mby-sys.is-hot .mby-sys__foot i{background:var(--mby-y)}
+.mby-sys:hover .mby-sys__foot i img:first-child,.mby-sys.is-hot .mby-sys__foot i img:first-child{opacity:1}
+.mby-sys:hover .mby-sys__foot i img:last-child,.mby-sys.is-hot .mby-sys__foot i img:last-child{opacity:0}
+.mby-advice{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:64px;padding:16px 16px 16px 36px;border-radius:100px;background:#fff;border:1px solid var(--mby-line)}
+.mby-advice__l{display:flex;align-items:center;gap:16px}
+.mby-advice__l>span{width:48px;height:48px;border-radius:50%;background:var(--mby-y);display:grid;place-items:center;flex-shrink:0}
+.mby-advice strong{display:block;font:700 19px/1.2 var(--mby-fh)}
+.mby-advice small{display:block;font-size:14px;color:var(--mby-slate);margin-top:2px}
+
+/* ===== 06 WHERE WE WORK ===== */
+.mby-where{background:#fff;padding:120px 0}
+.mby-where .mby-head>div:first-child{gap:22px}
+.mby-pills{position:relative;display:flex;flex-direction:column;gap:16px;margin-top:56px;overflow:hidden}
+.mby-pills:before,.mby-pills:after{content:"";position:absolute;top:0;bottom:0;width:180px;z-index:2;pointer-events:none}
+.mby-pills:before{left:0;background:linear-gradient(90deg,#fff,#fff0)}.mby-pills:after{right:0;background:linear-gradient(270deg,#fff,#fff0)}
+.mby-pills__row{display:flex;width:max-content;animation:mbyMarq 40s linear infinite}
+.mby-pills__row[data-dir=right]{animation-direction:reverse}
+.mby-pills__row:hover{animation-play-state:paused}
+.mby-pills__set{display:flex;gap:16px;padding-right:16px}
+.mby-pill{display:flex;align-items:center;gap:16px;padding:8px 30px 8px 8px;border-radius:100px;background:var(--mby-mist);border:1px solid var(--mby-line);white-space:nowrap;transition:background-color .35s,padding .35s var(--mby-ease),box-shadow .35s,border-color .35s}
+.mby-pill>img{width:64px;height:64px;border-radius:50%;object-fit:cover;transition:transform .45s var(--mby-ease)}
+.mby-pill b{font:800 14px/1 var(--mby-fh);color:var(--mby-gold);transition:color .3s}
+.mby-pill span{font:700 24px/1 var(--mby-fh);letter-spacing:-.005em;color:var(--mby-navy);transition:color .3s}
+.mby-pill i{width:0;height:52px;border-radius:50%;background:var(--mby-y);display:grid;place-items:center;overflow:hidden;margin-left:-16px;transition:width .4s var(--mby-ease),margin .4s var(--mby-ease)}
+.mby-pill:hover{background:var(--mby-navy);border-color:var(--mby-navy);padding-right:8px;box-shadow:0 16px 30px -8px #0b2a4a4d}
+.mby-pill:hover>img{transform:scale(1.12)}
+.mby-pill:hover b{color:var(--mby-y)}.mby-pill:hover span{color:#fff}
+.mby-pill:hover i{width:52px;margin-left:0}
+
+/* ===== 07 PROCESS ===== */
+.mby-process{background:var(--mby-navy);padding:140px 0 0}
+.mby-stairs{position:relative;height:632px;margin-top:72px}
+.mby-frame{position:absolute;bottom:2px;left:calc(var(--n)*(25.39% + 0px));width:23.83%;height:var(--h);overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--mby-ease) calc(var(--n)*.25s + .15s)}
+.mby-frame:before,.mby-frame:after{content:"";position:absolute;top:0;bottom:0;width:4px;background:#ffffff38}
+.mby-frame:before{left:9.18%}.mby-frame:after{left:89.5%}
+.mby-frame>img{position:absolute;inset:0;width:100%;height:100%}
+.mby-frame .lg{position:absolute;left:9.8%;right:9.8%;height:3px;background:#ffffff24}
+.mby-frame s{position:absolute;border-radius:2px;text-decoration:none}
+.mby-frame .pv{width:4px;height:60px;background:linear-gradient(#f5c518,#f5c51800);box-shadow:0 0 10px #f5c518cc;animation:mbyPv 3s linear infinite}
+.mby-frame .pv.s{height:46px;animation-delay:-1.4s}.mby-frame .pv.d{animation-delay:-.4s}
+.mby-frame .ph{height:3px;width:70px;background:linear-gradient(270deg,#f5c518,#f5c51800);box-shadow:0 0 8px #f5c518cc;animation:mbyPh 4s linear infinite}
+.mby-frame .ph.r{background:linear-gradient(90deg,#f5c518,#f5c51800);animation-name:mbyPhR;animation-delay:-2s}.mby-frame .ph.d{animation-delay:-1s}
+.mby-frame .pv{left:9.18%!important}.mby-frame .pv.s{left:89.5%!important}
+@keyframes mbyPv{from{transform:translateY(260px);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateY(-200px);opacity:0}}
+@keyframes mbyPh{from{transform:translateX(-90px);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateX(200px);opacity:0}}
+@keyframes mbyPhR{from{transform:translateX(120px);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateX(-140px);opacity:0}}
+.mby-step{position:absolute;left:calc(var(--n)*25.39%);bottom:calc(98px + var(--n)*80px);width:23.83%;height:292px;padding:24px 26px;border-radius:28px;display:flex;flex-direction:column;gap:16px;border:1.5px solid #ffffff80;background:linear-gradient(136deg,#ffffff2e,#ffffff0a 71%);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #ffffff2e,0 30px 60px -14px #00051473;color:#fff;opacity:0;transform:translateY(60px);transition:opacity .8s var(--mby-ease) calc(var(--n)*.25s + .5s),transform .9s var(--mby-ease) calc(var(--n)*.25s + .5s),background .4s,border-color .4s,color .4s}
+.mby-step__top{display:flex;justify-content:space-between;align-items:center}
+.mby-step__top b{font:italic 900 56px/1 var(--mby-fh);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--mby-y)}
+.mby-step__top span{width:48px;height:48px;border-radius:50%;background:var(--mby-y);display:grid;place-items:center;box-shadow:0 0 20px #f5c4178c}
+.mby-step h3{font-size:21px;font-weight:800;line-height:1.15}
+.mby-step p{font-size:14px;line-height:1.55;color:#ffffff9e}
+.mby-step em{align-self:flex-start;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:100px;background:#ffffff1f;border:1px solid #ffffff40;font:normal 700 12px/1.2 var(--mby-fb);color:#fff}
+.mby-step.is-active{background:linear-gradient(136deg,#ffdb4df2,#f5c417d1 71%);border-color:#ffffffcc;color:var(--mby-navy);box-shadow:inset 0 1px 0 #ffffff80,0 30px 60px -14px #00051473}
+.mby-step.is-active .mby-step__top b{color:var(--mby-navy);-webkit-text-stroke:0}
+.mby-step.is-active .mby-step__top span{background:var(--mby-navy);box-shadow:none}
+.mby-step.is-active p{color:#0b2a4acc}
+.mby-step.is-active em{background:var(--mby-navy);border-color:var(--mby-navy)}
+.mby-ground{position:absolute;left:0;right:0;bottom:0;height:2px;background:#f5c51880;overflow:hidden}
+.mby-ground s{position:absolute;top:0;left:0;width:160px;height:2px;background:linear-gradient(270deg,#f5c518,#f5c51800);box-shadow:0 0 8px #f5c518cc;animation:mbyGround 5s linear infinite}
+@keyframes mbyGround{from{transform:translateX(-160px)}to{transform:translateX(1440px)}}
+.mby-stairs.is-in .mby-frame{clip-path:inset(0 0 0 0)}
+.mby-stairs.is-in .mby-step{opacity:1;transform:none}
+.mby-stairs .mby-step:hover{transform:translateY(-6px)}
+
+/* ===== 08 PROJECTS ===== */
+.mby-projects{background:#fff;padding:110px 0}
+.mby-projects .mby-head>div:first-child{gap:20px}
+.mby-prj__ctrl{display:flex;align-items:center;gap:12px}
+.mby-filters{display:flex;gap:4px;padding:5px;border-radius:100px;background:var(--mby-mist);margin-right:12px}
+.mby-filters button{border:0;background:transparent;padding:10px 16px;border-radius:100px;font:700 13px/1 var(--mby-fb);color:var(--mby-slate);transition:background-color .3s,color .3s}
+.mby-filters button:hover{color:var(--mby-navy)}
+.mby-filters button.is-on{background:var(--mby-navy);color:#fff}
+.mby-arw{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--mby-line);background:#fff;display:grid;place-items:center;transition:transform .3s var(--mby-ease),background-color .3s}
+.mby-arw:hover{transform:scale(1.06)}
+.mby-arw--dark{background:var(--mby-navy);border-color:var(--mby-navy)}
+.mby-track{display:flex;gap:20px;margin-top:44px;padding:0 0 0 max(80px,calc((100% - 1280px)/2));overflow-x:auto;scrollbar-width:none;cursor:grab;scroll-behavior:smooth;outline:0}
+.mby-track::-webkit-scrollbar{display:none}
+.mby-track.is-drag{cursor:grabbing;scroll-behavior:auto}
+.mby-track:after{content:"";flex:0 0 60px}
+.mby-prj{position:relative;flex:0 0 340px;height:440px;border-radius:28px;overflow:hidden;isolation:isolate;transition:flex-basis .6s var(--mby-ease),opacity .4s;user-select:none}
+.mby-prj.is-hide{display:none}
+.mby-prj>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--mby-ease)}
+.mby-prj:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#06162873,#06162800 35%,#06162826 60%,#061628d9)}
+.mby-prj .mby-chip{left:20px;top:20px;padding:7px 14px 7px 12px;font-size:11px;letter-spacing:.1em}
+.mby-prj .mby-chip i{width:7px;height:7px;border-radius:50%;background:var(--mby-y)}
+.mby-prj__num{position:absolute;right:20px;top:10px;font:italic 900 44px/1.2 var(--mby-fh);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px #fff}
+.mby-prj__panel{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:14px;padding:16px 14px 16px 20px;border-radius:20px;border:1px solid #ffffff99;background:linear-gradient(162deg,#ffffff38,#ffffff14 71%);backdrop-filter:blur(12px);color:#fff;transition:transform .5s var(--mby-ease),background .4s,color .4s}
+.mby-prj__panel>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.mby-prj h3{font-size:20px;font-weight:800;line-height:1.15;transition:font-size .4s var(--mby-ease)}
+.mby-prj__panel p{display:flex;align-items:center;gap:8px;font-weight:600;font-size:12px;color:#ffffffa6;white-space:nowrap}
+.mby-prj__panel p strong{font-weight:700;color:#fff}
+.mby-prj__panel p i{width:4px;height:4px;border-radius:50%;background:var(--mby-y)}
+.mby-prj__go{width:44px;height:44px;border-radius:50%;background:var(--mby-y);display:grid;place-items:center;flex-shrink:0;transition:width .4s,height .4s,background-color .4s}
+.mby-prj__go img{grid-area:1/1;transition:opacity .3s}.mby-prj__go .y{opacity:0}
+.mby-prj.is-active{flex-basis:520px}
+.mby-prj.is-active>img{transform:scale(1.06)}
+.mby-prj.is-active .mby-prj__panel{transform:translateY(-6px);background:#f5c518f2;color:var(--mby-navy)}
+.mby-prj.is-active h3{font-size:24px}
+.mby-prj.is-active .mby-prj__panel p{color:#0b2a4aa6}.mby-prj.is-active .mby-prj__panel p strong{color:var(--mby-navy)}
+.mby-prj.is-active .mby-prj__panel p i{background:var(--mby-navy)}
+.mby-prj.is-active .mby-prj__go{width:52px;height:52px;background:var(--mby-navy)}
+.mby-prj.is-active .mby-prj__go .y{opacity:1}.mby-prj.is-active .mby-prj__go .n{opacity:0}
+.mby-prj__foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;margin-top:44px}
+.mby-prog{display:flex;align-items:center;gap:16px;font:800 16px/1 var(--mby-fh)}
+.mby-prog .tot{color:var(--mby-slate)}
+.mby-prog span{position:relative;width:260px;height:3px;border-radius:2px;background:var(--mby-line);overflow:hidden}
+.mby-prog span i{position:absolute;left:0;top:0;height:3px;width:20%;border-radius:2px;background:var(--mby-y);transition:transform .5s var(--mby-ease)}
+.mby-projects .mby-link i{width:40px;height:40px}
+
+/* ===== 09 SAFETY ===== */
+.mby-safety{background:var(--mby-y);padding:120px 0}
+.mby-safety .mby-head>div:first-child{gap:22px}
+.mby-safety__body{display:flex;gap:24px;margin-top:56px}
+.mby-safety__ph{position:relative;flex:0 0 500px;height:440px;border-radius:28px;overflow:hidden;isolation:isolate}
+.mby-safety__ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.mby-safety__ph:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#06162800 45%,#061628d9)}
+.mby-promise{position:absolute;left:24px;right:24px;bottom:24px;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:20px;background:#ffffff24;border:1px solid #ffffff4d;backdrop-filter:blur(12px)}
+.mby-promise>span{width:48px;height:48px;border-radius:14px;background:var(--mby-y);display:grid;place-items:center;flex-shrink:0}
+.mby-promise strong{display:block;font:700 17px/1.25 var(--mby-fh);color:#fff}
+.mby-promise small{display:block;font-weight:600;font-size:13px;color:var(--mby-y);margin-top:4px}
+.mby-commit{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mby-cc{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:24px;background:#fff;box-shadow:0 16px 32px -10px #0b2a4a1a;transition:transform .45s var(--mby-ease),box-shadow .45s var(--mby-ease)}
+.mby-cc:hover{transform:translateY(-6px);box-shadow:0 26px 40px -12px #0b2a4a33}
+.mby-cc__top{display:flex;justify-content:space-between;align-items:center}
+.mby-cc__top span{width:52px;height:52px;border-radius:16px;background:var(--mby-navy);display:grid;place-items:center}
+.mby-cc__top b{font:800 16px/1 var(--mby-fh);color:#0b2a4a4d}
+.mby-cc h3{font-size:22px;font-weight:800;letter-spacing:-.005em}
+.mby-cc p{font-size:15px;line-height:1.6;color:#0b2a4ab8}
+
+/* ===== 10 CTA ===== */
+.mby-cta-sec{background:#fff;padding:110px 0}
+.mby-cta{position:relative;height:500px;border-radius:40px;overflow:hidden;background:var(--mby-ink);color:#fff;isolation:isolate}
+.mby-cta__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;z-index:-3}
+.mby-cta__ov{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#061628,#0b2a4ae6 50%,#0b2a4ab3)}
+.mby-cta__grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:64px 100%}
+.mby-cta__ghost{position:absolute;left:-20px;top:350px;font:italic 900 190px/1 var(--mby-fh);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #ffffff14;white-space:nowrap;pointer-events:none;z-index:-1}
+.mby-cta__hz{position:absolute;right:0;top:0;width:220px;height:40px;opacity:.9}
+.mby-cta__c{position:absolute;left:72px;top:74px;display:flex;flex-direction:column;align-items:flex-start;gap:26px;max-width:600px}
+.mby-cta__c>p{font-size:17px;line-height:1.65;color:#ffffffbf;margin-top:-4px}
+.mby-cta__btns{display:flex;gap:14px;flex-wrap:wrap}
+.mby-cta__ph{position:absolute;border:6px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 50px -10px #00000073;transition:transform .6s var(--mby-ease)}
+.mby-cta__ph img{width:100%;height:100%;object-fit:cover}
+.mby-cta__ph--a{left:63.7%;top:72px;width:250px;height:330px;transform:rotate(-4deg);animation:mbyFloatA 6s ease-in-out infinite}
+.mby-cta__ph--b{left:77.5%;top:160px;width:230px;height:280px;transform:rotate(5deg);animation:mbyFloatB 7s ease-in-out infinite}
+@keyframes mbyFloatA{50%{transform:rotate(-4deg) translateY(-10px)}}
+@keyframes mbyFloatB{50%{transform:rotate(5deg) translateY(8px)}}
+.mby-cta__phone{position:absolute;left:59.4%;top:360px;display:flex;align-items:center;gap:14px;padding:14px 22px 14px 16px;border-radius:20px;background:#ffffff24;border:1px solid #ffffff59;backdrop-filter:blur(12px);box-shadow:0 16px 30px -8px #0000004d}
+.mby-cta__phone>span{width:46px;height:46px;border-radius:50%;background:var(--mby-y);display:grid;place-items:center}
+.mby-cta__phone small{display:block;font-weight:600;font-size:12px;color:#ffffffb3}
+.mby-cta__phone strong{display:block;font:800 19px/1.2 var(--mby-fh);margin-top:2px}
+.mby-cta__badge{position:absolute;left:89.8%;top:40px;width:110px;height:110px;border-radius:50%;background:var(--mby-y);box-shadow:0 0 40px 2px #f5c51880;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mby-navy)!important;transition:transform .8s var(--mby-ease)}
+.mby-cta__badge b{font:800 14px/1 var(--mby-fh)}.mby-cta__badge small{font:700 10px/1 var(--mby-fb);letter-spacing:.14em}
+.mby-cta__badge:hover{transform:rotate(360deg)}
+
+/* ===== 11 FOOTER ===== */
+.mby-foot{position:relative;background:#040f1d;color:#fff;padding:80px 0 32px}
+.mby-foot:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#f5c51800,#f5c518,#f5c51800)}
+.mby-foot__top{display:flex;justify-content:space-between;align-items:center;gap:40px;padding-bottom:48px;border-bottom:1px solid #ffffff14}
+.mby-foot__brand{display:flex;flex-direction:column;gap:18px}
+.mby-foot__brand img{width:252px;height:auto}
+.mby-foot__brand p{max-width:380px;font-size:15px;line-height:1.7;color:#ffffff99}
+.mby-foot__tiles{display:flex;gap:14px;flex-wrap:wrap}
+.mby-foot__tiles a{display:flex;align-items:center;gap:14px;padding:16px 22px 16px 16px;border-radius:20px;background:#ffffff0a;border:1px solid #ffffff1a;transition:border-color .3s,background-color .3s,transform .35s var(--mby-ease)}
+.mby-foot__tiles a:hover{border-color:#f5c51880;background:#ffffff12;transform:translateY(-3px)}
+.mby-foot__tiles span{width:46px;height:46px;border-radius:14px;background:var(--mby-y);display:grid;place-items:center}
+.mby-foot__tiles small{display:block;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#ffffff8c}
+.mby-foot__tiles strong{display:block;font:700 17px/1.2 var(--mby-fh);margin-top:3px}
+.mby-foot__cols{display:flex;gap:40px;padding:48px 0}
+.mby-foot__cols>div{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mby-foot__cols h4{font:700 13px/1 var(--mby-fb);letter-spacing:.16em;text-transform:uppercase;color:var(--mby-y);margin-bottom:2px}
+.mby-foot__cols>div>a:not(.mby-btn){display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:#ffffffbf;transition:color .3s,gap .3s}
+.mby-foot__cols>div>a:not(.mby-btn):before{content:"";width:8px;height:2px;background:#f5c51880;transition:width .3s}
+.mby-foot__cols>div>a:not(.mby-btn):hover{color:#fff}.mby-foot__cols>div>a:not(.mby-btn):hover:before{width:14px;background:var(--mby-y)}
+.mby-foot__cols .mby-foot__promise{flex:0 0 300px;align-self:flex-start;gap:16px;padding:24px;border-radius:22px;background:var(--mby-navy);border:1px solid #ffffff14}
+.mby-foot__promise .mby-btn{align-self:flex-start}
+.mby-foot__promise p{font:800 20px/1.25 var(--mby-fh)}
+.mby-foot__bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:24px;border-top:1px solid #ffffff14;flex-wrap:wrap}
+.mby-foot__bar p{font-size:13px;color:#ffffff80}
+.mby-foot__bar>div{display:flex;align-items:center;gap:24px}
+.mby-foot__bar a{font-weight:500;font-size:13px;color:#ffffff99}.mby-foot__bar a:hover{color:#fff}
+.mby-totop{display:flex;align-items:center;gap:10px;font-weight:600!important;color:#ffffffbf!important}
+.mby-totop span{width:40px;height:40px;border-radius:50%;background:var(--mby-y);display:grid;place-items:center}
+
+/* floating */
+.mby-wa{position:fixed;right:24px;bottom:24px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px #25d36680}
+.mby-wa:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:mbyPulse 3s ease-out infinite}
+@keyframes mbyPulse{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(1.6);opacity:0}}
+.mby-progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--mby-y);transform-origin:left;transform:scaleX(0);z-index:100}
+
+/* reveal */
+.mby-up{opacity:0;transform:translateY(40px);transition:opacity .8s var(--mby-ease),transform .9s var(--mby-ease)}
+.mby-slide-l{opacity:0;transform:translateX(-60px);transition:opacity .8s var(--mby-ease),transform 1s var(--mby-ease)}
+.mby-up.is-in,.mby-slide-l.is-in{opacity:1;transform:none}
+.mby-srow.mby-up.is-in{transform:none}
+.mby-no-js .mby-up,.mby-no-js .mby-slide-l,.mby-no-js .mby-w,.mby-no-js .mby-step{opacity:1;transform:none}
+.mby-no-js .mby-mask>span{transform:none}.mby-no-js .mby-frame{clip-path:none}.mby-no-js .mby-ipill{width:var(--w)}
+
+/* ===== responsive ===== */
+@media (max-width:1280px){
+  .mby-wrap{padding:0 40px}
+  .mby-nav{width:calc(100% - 80px)}.mby-stats{width:calc(100% - 80px)}
+  .mby-topbar{padding:11px 40px}.mby-hero__content{left:40px}
+  .mby-nav__links a{padding:11px 13px;font-size:14px}
+  .mby-hero__title{font-size:64px}
+  .mby-play,.mby-watch{display:none}
+  .mby-est{right:40px;top:300px}
+  .mby-srow__body{grid-template-columns:64px 300px 1fr;gap:0 28px}
+  .mby-srow h3{font-size:26px}
+  .mby-srow.is-open{grid-template-columns:1fr 440px 0}.mby-srow.is-open .mby-srow__go{right:484px}
+  .mby-h--60,.mby-h--58{font-size:52px}.mby-h--56,.mby-h--52{font-size:48px}
+  .mby-about__h{font-size:58px}
+  .mby-bento{grid-template-columns:1fr 1fr 1fr}
+  .mby-tile__worker{left:auto;right:30px}
+  .mby-track{padding-left:40px}
+  .mby-cta__ph--b,.mby-cta__badge{display:none}
+}
+@media (max-width:1024px){
+  .mby-nav__links{display:none}
+  .mby-nav__burger{display:flex}
+  .mby-nav.is-open .mby-nav__links{display:flex;flex-direction:column;position:absolute;top:calc(100% + 10px);left:0;right:0;padding:10px;background:#0b2a4af2;backdrop-filter:blur(20px);border-radius:16px}
+  .mby-nav.is-open .mby-nav__links a{padding:14px 16px}
+  .mby-nav.is-open .mby-nav__burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .mby-nav.is-open .mby-nav__burger span:nth-child(2){opacity:0}
+  .mby-nav.is-open .mby-nav__burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mby-nav__pill{display:none}.mby-nav__links a.is-active{background:var(--mby-y)}
+  .mby-topbar>span{display:none}
+  .mby-topbar{position:absolute;top:0;left:0;right:0}
+  .mby-hero{height:auto;max-height:none;min-height:0;padding:200px 0 40px}
+  .mby-hero__content{position:relative;left:auto;top:auto;padding:0 40px}
+  .mby-est{position:relative;right:auto;top:auto;margin:48px 40px 0;animation:none}
+  .mby-stats{position:relative;left:auto;bottom:auto;transform:none;margin:24px 40px 0;width:auto;flex-wrap:wrap;gap:24px}
+  .mby-stats>i{display:none}.mby-stat{flex:1 1 40%}
+  .mby-scroll{display:none}
+  .mby-head{flex-direction:column;align-items:flex-start}
+  .mby-head__side,.mby-head__p{max-width:640px!important}
+  .mby-bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .mby-tile--a{grid-row:auto;grid-column:1/3;height:480px}
+  .mby-tile--b,.mby-tile--c,.mby-tile--d,.mby-tile--e{min-height:310px}
+  .mby-srow,.mby-srow.is-open{grid-template-columns:1fr;height:auto;gap:0;padding:28px 0}
+  .mby-srow__body{grid-template-columns:64px 1fr;gap:16px 24px}
+  .mby-srow__body>p{grid-column:2}
+  .mby-srow__ph,.mby-srow__go{display:none}
+  .mby-srow.is-open{padding:0}
+  .mby-srow.is-open .mby-srow__body{padding:32px 28px}
+  .mby-srow.is-open .mby-srow__ph{display:block;height:260px}
+  .mby-srow.is-open .mby-srow__go{display:grid;right:28px;top:32px}
+  .mby-srow.is-open h3{font-size:34px}
+  .mby-syscards{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
+  .mby-sys{min-height:0}
+  .mby-advice{border-radius:28px;flex-direction:column;align-items:flex-start;padding:24px}
+  .mby-stairs{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:80px}
+  .mby-frame,.mby-ground{display:none}
+  .mby-step{position:relative;left:auto;bottom:auto;width:auto;height:auto}
+  .mby-prj__ctrl{flex-wrap:wrap}
+  .mby-safety__body{flex-direction:column}.mby-safety__ph{flex-basis:auto}
+  .mby-cta{height:auto;padding:56px 40px}
+  .mby-cta__c{position:relative;left:auto;top:auto}
+  .mby-cta__ph,.mby-cta__phone{display:none}
+  .mby-foot__top{flex-direction:column;align-items:flex-start}
+  .mby-foot__cols{flex-wrap:wrap}.mby-foot__cols>div{flex:1 1 40%}.mby-foot__cols .mby-foot__promise{flex:1 1 100%}
+}
+@media (max-width:640px){
+  .mby-wrap{padding:0 20px}
+  .mby-nav{width:calc(100% - 40px);top:20px}
+  .mby-topbar{display:none}
+  .mby-nav__logo img{height:52px}
+  .mby-hero{padding-top:140px}
+  .mby-hero__content{padding:0 20px;gap:24px}
+  .mby-hero__title{font-size:42px}
+  .mby-hero__lead{font-size:17px}
+  .mby-btn{font-size:13px;gap:16px;padding-left:20px}.mby-btn i{width:48px;height:48px}
+  .mby-est,.mby-stats{margin-left:20px;margin-right:20px}
+  .mby-stats{padding:22px}.mby-stat{flex:1 1 100%}.mby-stat b{font-size:36px;min-width:84px}
+  .mby-h--60,.mby-h--58,.mby-h--56,.mby-h--52{font-size:36px}
+  .mby-about__h{font-size:40px}.mby-ipill{display:none}.mby-about__line>*{margin-right:12px}
+  .mby-srow.is-open .mby-srow__go{display:none}
+  .mby-about,.mby-services,.mby-systems,.mby-where,.mby-projects,.mby-safety{padding:80px 0}
+  .mby-process{padding-top:80px}
+  .mby-bento{grid-template-columns:1fr;margin-top:40px}
+  .mby-tile--a{grid-column:auto;height:440px}
+  .mby-tile__worker{display:none}
+  .mby-srow h3{font-size:22px}.mby-srow__body{grid-template-columns:52px 1fr;gap:12px 16px}.mby-srow__ic{width:52px;height:52px}
+  .mby-srow__body>p{grid-column:1/3;font-size:15px}
+  .mby-srow.is-open h3{font-size:26px}.mby-srow.is-open .mby-srow__body{padding:24px 20px}
+  .mby-usp{padding-top:40px}.mby-usp li+li:before{display:none}
+  .mby-pill span{font-size:18px}.mby-pill>img{width:48px;height:48px}.mby-pills:before,.mby-pills:after{width:40px}
+  .mby-stairs{grid-template-columns:1fr}
+  .mby-filters{overflow-x:auto;max-width:100%;margin-right:0}
+  .mby-track{padding-left:20px}.mby-prj{flex-basis:280px;height:400px}.mby-prj.is-active{flex-basis:300px}
+  .mby-prog span{width:140px}
+  .mby-commit{grid-template-columns:1fr}.mby-safety__ph{height:380px}
+  .mby-cta-sec{padding:60px 0}.mby-cta{padding:44px 24px;border-radius:28px}.mby-cta__ghost{display:none}
+  .mby-foot__cols>div{flex:1 1 100%}
+  .mby-foot__tiles a{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .mby-hero *,.mby-sec *,.mby-ticker *,.mby-cta-sec *,.mby-wa:before{animation:none!important;transition:none!important}
+  .mby-up,.mby-slide-l,.mby-w,.mby-step{opacity:1!important;transform:none!important}
+  .mby-mask>span{transform:none!important}.mby-frame{clip-path:none!important}.mby-ipill{width:var(--w)!important}
+}
+</style></head><body><!-- 01 · Hero (includes top bar + floating nav) -->
+<section class="mby-hero" id="home">
+  <div class="mby-hero__bg"><img src="assets/hero.png" alt="" fetchpriority="high"></div>
+  <div class="mby-hero__ov1"></div><div class="mby-hero__ov2"></div>
+  <div class="mby-hero__grid"><i></i><i></i><i></i><i></i></div>
+
+  <div class="mby-topbar">
+    <div class="mby-topbar__l">
+      <span><img src="assets/ic-pin.svg" alt="" width="15" height="15">Dubai – United Arab Emirates</span>
+      <span><img src="assets/ic-mail.svg" alt="" width="15" height="15"><a href="mailto:info@mby.ae">info@mby.ae</a>&nbsp;·&nbsp;<a href="mailto:sales@mby.ae">sales@mby.ae</a></span>
+    </div>
+    <span><img src="assets/ic-shield-top.svg" alt="" width="15" height="15">Health, Safety &amp; Environment — our first priority on every site</span>
+  </div>
+
+  <header class="mby-nav" id="mbyNav">
+    <a class="mby-nav__logo" href="#home" aria-label="MBY Scaffolding Contracting L.L.C – home"><img src="assets/logo.svg" alt="MBY Scaffolding Contracting L.L.C" width="186" height="68"></a>
+    <nav class="mby-nav__links" aria-label="Main">
+      <span class="mby-nav__pill" aria-hidden="true"></span>
+      <a href="#home" class="is-active">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#systems">Systems</a><a href="#projects">Projects</a><a href="#safety">Safety</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="mby-nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <div class="mby-hero__content">
+    <div class="mby-eyebrow mby-eyebrow--light mby-up">Dubai's trusted scaffolding contractor</div>
+    <h1 class="mby-hero__title"><span class="mby-mask"><span>Support you can trust.</span></span><span class="mby-mask mby-y"><span>Heights you can reach.</span></span></h1>
+    <p class="mby-hero__lead mby-up">Erection, dismantling and rental of Cuplock, H-Frame and Tube &amp; Fitting scaffolding — delivered turnkey for construction sites, industrial shutdowns and maintenance across the UAE.</p>
+    <div class="mby-hero__ctas mby-up">
+      <a class="mby-btn" href="#contact"><span>Request a Free Quote</span><i><img src="assets/arrow-navy.svg" alt="" width="20" height="20"></i></a>
+      <a class="mby-btn mby-btn--outline" href="#services"><span>Explore Services</span><i><img src="assets/arrow-white.svg" alt="" width="20" height="20"></i></a>
+    </div>
+    <ul class="mby-hero__checks mby-up">
+      <li><b><img src="assets/ic-check-y.svg" alt="" width="13" height="13"></b>Certified crews</li>
+      <li><b><img src="assets/ic-check-y.svg" alt="" width="13" height="13"></b>Turnkey shutdown support</li>
+      <li><b><img src="assets/ic-check-y.svg" alt="" width="13" height="13"></b>Materials on rent</li>
+    </ul>
+  </div>
+
+  <a class="mby-play" href="#projects" aria-label="Watch our crews at work">
+    <img class="mby-play__ring" src="assets/play-ring.png" alt="" width="132" height="132">
+    <span class="mby-play__disc"><img src="assets/ic-play.svg" alt="" width="30" height="30"></span>
+  </a>
+  <div class="mby-watch">Watch our crews at work</div>
+
+  <div class="mby-est">
+    <div class="mby-est__head"><span class="mby-est__ic"><img src="assets/ic-helmet.svg" alt="" width="26" height="26"></span><div><strong>Talk to an estimator</strong><small>From drawings to dismantle</small></div></div>
+    <hr>
+    <a class="mby-est__phone" href="tel:+971501291988">+971 50 129 1988</a>
+    <p class="mby-est__alt">Also&nbsp; <a href="tel:+971569352799">056 935 2799</a>&nbsp; ·&nbsp; <a href="tel:+971585357161">058 535 7161</a></p>
+    <p class="mby-est__note">Any project size — big or small</p>
+  </div>
+
+  <div class="mby-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+
+  <div class="mby-stats">
+    <div class="mby-stat"><b data-count="3">3</b><div><strong>Scaffolding systems</strong><span>Cuplock · H-Frame ·<br>Tube &amp; Fittings</span></div></div>
+    <i></i>
+    <div class="mby-stat"><b data-count="11" data-suffix="+">11+</b><div><strong>Sectors served</strong><span>Building, industrial,<br>marine, events</span></div></div>
+    <i></i>
+    <div class="mby-stat"><b data-count="100" data-suffix="%">100%</b><div><strong>Certified professionals</strong><span>Trained to current<br>industry standards</span></div></div>
+    <i></i>
+    <div class="mby-stat"><b>HSE</b><div><strong>Safety-first culture</strong><span>On every site,<br>every shift</span></div></div>
+  </div>
+</section>
+
+<!-- 02 · Ticker -->
+<div class="mby-ticker" aria-hidden="true">
+  <div class="mby-ticker__track">
+    <div class="mby-ticker__set"><img src="assets/star.svg" alt="" width="18" height="18"><span>Erection</span><img src="assets/star.svg" alt="" width="18" height="18"><span class="dim">Dismantle</span><img src="assets/star.svg" alt="" width="18" height="18"><span>Scaffolding on Rent</span><img src="assets/star.svg" alt="" width="18" height="18"><span class="dim">Manpower Supply</span><img src="assets/star.svg" alt="" width="18" height="18"><span>Cuplock</span><img src="assets/star.svg" alt="" width="18" height="18"><span class="dim">H-Frame</span><img src="assets/star.svg" alt="" width="18" height="18"><span>Tube &amp; Fittings</span><img src="assets/star.svg" alt="" width="18" height="18"><span class="dim">Shutdown &amp; Maintenance</span></div>
+  </div>
+</div>
+<!-- 03 · About — Bento -->
+<section class="mby-about mby-sec" id="about">
+  <div class="mby-wrap">
+    <div class="mby-head">
+      <div class="mby-about__hl">
+        <div class="mby-eyebrow mby-up">Who we are</div>
+        <h2 class="mby-h mby-about__h">
+          <span class="mby-about__line"><span class="mby-w">A</span> <span class="mby-w">refreshingly</span> <span class="mby-ipill" style="--w:190px"><img src="assets/about-crew.png" alt="" loading="lazy"></span></span>
+          <span class="mby-about__line"><span class="mby-w mby-hl">different</span> <span class="mby-w">approach</span></span>
+          <span class="mby-about__line"><span class="mby-w">to</span> <span class="mby-w">scaffolding.</span> <span class="mby-ipill" style="--w:120px"><img src="assets/about-pill2.png" alt="" loading="lazy"></span></span>
+        </h2>
+      </div>
+      <div class="mby-head__side mby-up">
+        <p>MBY Scaffolding Contracting L.L.C owes its continued growth to one thing — client satisfaction. We provide secure, safe and flexible scaffolding services, and our staff is always ready for any kind of job.</p>
+        <a class="mby-btn mby-btn--dark" href="#services"><span>More About Us</span><i><img src="assets/arrow-navy-on-y.svg" alt="" width="20" height="20"></i></a>
+      </div>
+    </div>
+
+    <div class="mby-bento">
+      <div class="mby-tile mby-tile--a mby-up">
+        <img class="mby-par" src="assets/about-crew.png" alt="Certified MBY crew erecting scaffolding" loading="lazy">
+        <div class="mby-tile__shade"></div>
+        <span class="mby-chip"><img src="assets/ic-pin-w.svg" alt="" width="14" height="14">On site · UAE</span>
+        <div class="mby-tile__btm"><h3>Experienced, certified crews on every job.</h3><p>Industry experts, always ready to take up any job you’ve got.</p></div>
+      </div>
+      <div class="mby-tile mby-tile--b mby-up">
+        <img class="mby-tile__glow" src="assets/about-glow.svg" alt="">
+        <span class="mby-ictile"><img src="assets/ic-helmet.svg" alt="" width="26" height="26"></span>
+        <b class="mby-tile__big" data-count="100" data-suffix="%">100%</b>
+        <p>Certified professionals — trained to current industry standards and tools.</p>
+      </div>
+      <div class="mby-tile mby-tile--c mby-up">
+        <img class="mby-par" src="assets/about-planning.png" alt="Scaffolders planning on site" loading="lazy">
+        <div class="mby-tile__shade"></div>
+        <span class="mby-chip"><img src="assets/ic-plan-w.svg" alt="" width="14" height="14">Project planning</span>
+        <div class="mby-tile__row"><h3>Planned &amp; designed from drawings to completion.</h3><a class="mby-circ mby-circ--y" href="#process" aria-label="Our process"><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></a></div>
+      </div>
+      <div class="mby-tile mby-tile--d mby-up">
+        <img class="mby-tile__hazard" src="assets/hazard.svg" alt="">
+        <span class="mby-ictile mby-ictile--navy"><img src="assets/ic-shield-y.svg" alt="" width="26" height="26"></span>
+        <h3>Safety is the core of our working framework.</h3>
+        <p>Healthy &amp; safe sites for employees, contractors and visitors.</p>
+      </div>
+      <div class="mby-tile mby-tile--e mby-up">
+        <small>Systems we work with</small>
+        <ul><li>Cuplock</li><li>H-Frame</li><li>Tube &amp; Fittings</li></ul>
+        <img class="mby-tile__worker" src="assets/about-worker.png" alt="Scaffolder at work" loading="lazy">
+        <p>Easy erection &amp; dismantle — we do it all for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 04 · Services — rows open on hover -->
+<section class="mby-services mby-sec mby-dark" id="services">
+  <img class="mby-services__glow" src="assets/svc-glow.svg" alt="">
+  <div class="mby-wrap">
+    <div class="mby-head">
+      <div>
+        <div class="mby-eyebrow mby-eyebrow--y mby-up">What we do</div>
+        <h2 class="mby-h mby-h--60 mby-up" style="max-width:760px">Complete scaffolding solutions — from <em>first tube</em> to final dismantle.</h2>
+      </div>
+      <div class="mby-head__side mby-up">
+        <p>For infrastructure projects, operating industrial works, maintenance and shutdowns — one partner for every height.</p>
+        <a class="mby-btn mby-btn--outline" href="#contact"><span>View All Services</span><i><img src="assets/arrow-white.svg" alt="" width="20" height="20"></i></a>
+      </div>
+    </div>
+
+    <div class="mby-srows">
+      <article class="mby-srow is-open mby-up">
+        <div class="mby-srow__body">
+          <span class="mby-srow__ic"><img class="i-y" src="assets/ic-construction-y.svg" alt="" width="28" height="28"><img class="i-n" src="assets/ic-construction-navy.svg" alt="" width="28" height="28"></span>
+          <h3>Scaffolding Erection &amp; Dismantle</h3>
+          <p>Safe, fast erection and clean dismantling of scaffolding for any structure — planned, built and inspected by our own certified crews.</p>
+          <ul class="mby-srow__feat"><li>Turnkey basis</li><li>With or without materials</li><li>Certified crews</li></ul>
+        </div>
+        <div class="mby-srow__ph"><img src="assets/svc-erection.png" alt="Scaffolding erection on a building facade" loading="lazy"></div>
+        <a class="mby-srow__go" href="#contact" aria-label="Enquire about scaffolding erection &amp; dismantle"><img class="i-w" src="assets/ic-diag-white.svg" alt="" width="22" height="22"><img class="i-y" src="assets/ic-diag-y.svg" alt="" width="22" height="22"></a>
+      </article>
+      <article class="mby-srow mby-up">
+        <div class="mby-srow__body">
+          <span class="mby-srow__ic"><img class="i-y" src="assets/ic-truck-y.svg" alt="" width="28" height="28"><img class="i-n" src="assets/ic-truck.svg" alt="" width="28" height="28"></span>
+          <h3>Scaffolding Materials on Rent</h3>
+          <p>Quality scaffolding materials supplied on rent for infrastructure projects, construction sites and industrial works.</p>
+          <ul class="mby-srow__feat"><li>Infrastructure projects</li><li>Industrial works</li><li>Cuplock · H-Frame · Tube &amp; Fittings</li></ul>
+        </div>
+        <div class="mby-srow__ph"><img src="assets/svc-rent.png" alt="Scaffolding materials on a building" loading="lazy"></div>
+        <a class="mby-srow__go" href="#contact" aria-label="Enquire about materials on rent"><img class="i-w" src="assets/ic-diag-white.svg" alt="" width="22" height="22"><img class="i-y" src="assets/ic-diag-y.svg" alt="" width="22" height="22"></a>
+      </article>
+      <article class="mby-srow mby-up">
+        <div class="mby-srow__body">
+          <span class="mby-srow__ic"><img class="i-y" src="assets/ic-wrench-y.svg" alt="" width="28" height="28"><img class="i-n" src="assets/ic-wrench.svg" alt="" width="28" height="28"></span>
+          <h3>Shutdown &amp; Maintenance</h3>
+          <p>Complete scaffolding packages on a turnkey basis during shutdown and maintenance phases of operating industrial plants.</p>
+          <ul class="mby-srow__feat"><li>Turnkey basis</li><li>Shutdown phases</li><li>Maintenance phases</li></ul>
+        </div>
+        <div class="mby-srow__ph"><img src="assets/svc-shutdown.png" alt="Industrial plant at dusk" loading="lazy"></div>
+        <a class="mby-srow__go" href="#contact" aria-label="Enquire about shutdown &amp; maintenance"><img class="i-w" src="assets/ic-diag-white.svg" alt="" width="22" height="22"><img class="i-y" src="assets/ic-diag-y.svg" alt="" width="22" height="22"></a>
+      </article>
+      <article class="mby-srow mby-up">
+        <div class="mby-srow__body">
+          <span class="mby-srow__ic"><img class="i-y" src="assets/ic-users-y.svg" alt="" width="28" height="28"><img class="i-n" src="assets/ic-users.svg" alt="" width="28" height="28"></span>
+          <h3>Scaffolding Manpower Supply</h3>
+          <p>Supply and placement of skilled, certified scaffolding manpower to strengthen your own site teams.</p>
+          <ul class="mby-srow__feat"><li>Supply or placement</li><li>Certified scaffolders</li><li>Any project size</li></ul>
+        </div>
+        <div class="mby-srow__ph"><img src="assets/svc-manpower.png" alt="Scaffolder silhouetted on a frame" loading="lazy"></div>
+        <a class="mby-srow__go" href="#contact" aria-label="Enquire about manpower supply"><img class="i-w" src="assets/ic-diag-white.svg" alt="" width="22" height="22"><img class="i-y" src="assets/ic-diag-y.svg" alt="" width="22" height="22"></a>
+      </article>
+    </div>
+
+    <div class="mby-usp mby-up">
+      <ul><li><img src="assets/ic-check-y2.svg" alt="" width="18" height="18">With or without materials</li><li><img src="assets/ic-check-y2.svg" alt="" width="18" height="18">Turnkey for shutdowns</li><li><img src="assets/ic-check-y2.svg" alt="" width="18" height="18">Any project size</li></ul>
+      <a class="mby-btn" href="#contact"><span>Talk to an Expert</span><i><img src="assets/arrow-navy.svg" alt="" width="20" height="20"></i></a>
+    </div>
+  </div>
+</section>
+<!-- 05 · Systems — spec cards -->
+<section class="mby-systems mby-sec" id="systems">
+  <div class="mby-blueprint" aria-hidden="true"></div>
+  <div class="mby-wrap">
+    <div class="mby-center">
+      <div class="mby-eyebrow mby-eyebrow--both mby-up">Systems we master</div>
+      <h2 class="mby-h mby-h--60 mby-up">Three systems. <em class="mby-gold">One expert team.</em></h2>
+      <p class="mby-muted mby-up" style="max-width:620px">We supply and work with multiple scaffolding systems — and choose the right one for your structure, load and timeline.</p>
+    </div>
+
+    <div class="mby-syscards">
+      <article class="mby-sys mby-up">
+        <div class="mby-sys__ph"><img src="assets/sys-cuplock.png" alt="Cuplock scaffolding on a building" loading="lazy"><b class="mby-sys__num">01</b><span class="mby-sys__tag">Modular system</span></div>
+        <div class="mby-sys__body">
+          <h3>Cuplock <small>System</small></h3>
+          <p>Node-point locking for fast, rigid erection — ideal for heavy-duty, repetitive and high-rise work.</p>
+          <div class="mby-meters">
+            <div class="mby-meter" data-v="5"><span>Erection speed</span><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mby-meter" data-v="5"><span>Load capacity</span><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mby-meter" data-v="3"><span>Flexibility</span><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <small class="mby-sys__bf">Best for</small>
+          <ul class="mby-tags"><li>Façades</li><li>Slab casting</li><li>Falsework</li><li>High-rise</li></ul>
+          <a class="mby-sys__foot" href="#contact"><span>Enquire about Cuplock</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"><img src="assets/ic-diag-y-sm.svg" alt="" width="20" height="20"></i></a>
+        </div>
+      </article>
+      <article class="mby-sys mby-up">
+        <div class="mby-sys__ph"><img src="assets/sys-hframe.jpg" alt="H-Frame scaffolding on a building" loading="lazy"><b class="mby-sys__num">02</b><span class="mby-sys__tag">Frame system</span></div>
+        <div class="mby-sys__body">
+          <h3>H-Frame <small>System</small></h3>
+          <p>Pre-fabricated frames that go up quickly — simple, sturdy access for everyday building work.</p>
+          <div class="mby-meters">
+            <div class="mby-meter" data-v="4"><span>Erection speed</span><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mby-meter" data-v="3"><span>Load capacity</span><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mby-meter" data-v="2"><span>Flexibility</span><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <small class="mby-sys__bf">Best for</small>
+          <ul class="mby-tags"><li>Painting</li><li>Roof &amp; wall repairs</li><li>Interiors</li><li>Low-rise</li></ul>
+          <a class="mby-sys__foot" href="#contact"><span>Enquire about H-Frame</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"><img src="assets/ic-diag-y-sm.svg" alt="" width="20" height="20"></i></a>
+        </div>
+      </article>
+      <article class="mby-sys mby-up">
+        <div class="mby-sys__ph"><img src="assets/sys-tube.png" alt="Tube and fittings scaffolding inside an industrial structure" loading="lazy"><b class="mby-sys__num">03</b><span class="mby-sys__tag">Adaptable system</span></div>
+        <div class="mby-sys__body">
+          <h3>Tube &amp; Fittings <small>System</small></h3>
+          <p>Tubes and couplers that fit any shape — the go-to for complex industrial and irregular structures.</p>
+          <div class="mby-meters">
+            <div class="mby-meter" data-v="2"><span>Erection speed</span><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mby-meter" data-v="4"><span>Load capacity</span><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mby-meter" data-v="5"><span>Flexibility</span><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <small class="mby-sys__bf">Best for</small>
+          <ul class="mby-tags"><li>Industrial plants</li><li>Tank farms</li><li>Ship repair</li><li>Irregular shapes</li></ul>
+          <a class="mby-sys__foot" href="#contact"><span>Enquire about Tube &amp; Fittings</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"><img src="assets/ic-diag-y-sm.svg" alt="" width="20" height="20"></i></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="mby-advice mby-up">
+      <div class="mby-advice__l"><span><img src="assets/ic-clipboard-navy.svg" alt="" width="22" height="22"></span><div><strong>Not sure which system fits your project?</strong><small>Our planners design the scaffold around your structure, load and schedule.</small></div></div>
+      <a class="mby-btn" href="#contact"><span>Get Expert Advice</span><i><img src="assets/arrow-navy.svg" alt="" width="20" height="20"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · Where we work — pill marquee -->
+<section class="mby-where mby-sec" id="sectors">
+  <div class="mby-wrap">
+    <div class="mby-head">
+      <div>
+        <div class="mby-eyebrow mby-up">Where we work</div>
+        <h2 class="mby-h mby-h--56 mby-up" style="max-width:720px">Scaffolding for <em class="mby-gold">every structure</em> &amp; sector.</h2>
+      </div>
+      <div class="mby-head__side mby-head__side--sm mby-up">
+        <p>External falsework or slab casting, a ship hull or a stadium stage — we design scaffolding that is safe and delivered on time.</p>
+        <a class="mby-link" href="#contact">…and a lot more — ask about your project <i><img src="assets/ic-arrow-navy-sm.svg" alt="" width="16" height="16"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="mby-pills">
+    <div class="mby-pills__row" data-dir="left"><div class="mby-pills__set">
+      <a class="mby-pill" href="#contact"><img src="assets/pill-0.png" alt=""><b>01</b><span>Painting &amp; external work</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></i></a>
+      <a class="mby-pill" href="#contact"><img src="assets/pill-1.png" alt=""><b>02</b><span>New building construction</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></i></a>
+      <a class="mby-pill" href="#contact"><img src="assets/pill-3.png" alt=""><b>03</b><span>Building extensions</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></i></a>
+      <a class="mby-pill" href="#contact"><img src="assets/pill-2.png" alt=""><b>04</b><span>Roof &amp; wall repairs</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></i></a>
+      <a class="mby-pill" href="#contact"><img src="assets/pill-4.png" alt=""><b>05</b><span>Electrotechnical &amp; MEP</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></i></a>
+      <a class="mby-pill" href="#contact"><img src="assets/pill-5.png" alt=""><b>06</b><span>Demolition of buildings</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></i></a>
+    </div></div>
+    <div class="mby-pills__row" data-dir="right"><div class="mby-pills__set">
+      <a class="mby-pill" href="#contact"><img src="assets/pill-8.png" alt=""><b>07</b><span>Events &amp; stages</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></i></a>
+      <a class="mby-pill" href="#contact"><img src="assets/pill-9.png" alt=""><b>08</b><span>Ship building &amp; repair</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></i></a>
+      <a class="mby-pill" href="#contact"><img src="assets/pill-10.png" alt=""><b>09</b><span>Sign boards &amp; LED screens</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></i></a>
+      <a class="mby-pill" href="#contact"><img src="assets/pill-6.png" alt=""><b>10</b><span>Tank farms &amp; oil fields</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></i></a>
+      <a class="mby-pill" href="#contact"><img src="assets/pill-7.png" alt=""><b>11</b><span>General remedial work</span><i><img src="assets/ic-diag-navy.svg" alt="" width="20" height="20"></i></a>
+    </div></div>
+  </div>
+</section>
+<!-- 07 · Process — scaffold staircase -->
+<section class="mby-process mby-sec mby-dark" id="process">
+  <div class="mby-wrap">
+    <div class="mby-head">
+      <div>
+        <div class="mby-eyebrow mby-eyebrow--y mby-up">How we work</div>
+        <h2 class="mby-h mby-h--60 mby-up" style="max-width:720px">Step by step, we take you <em>higher</em> — safely.</h2>
+      </div>
+      <p class="mby-head__p mby-up" style="color:#ffffffa6;max-width:400px;font-size:16px">From the first site visit to the last tube taken down — one accountable team plans, builds, inspects and clears your scaffold.</p>
+    </div>
+
+    <div class="mby-stairs">
+      <div class="mby-frame" style="--h:98px;--n:0"><img src="assets/brace-1.svg" alt=""><i class="lg" style="top:36px"></i><i class="lg" style="top:92px"></i><s class="pv" style="left:28px;top:54px"></s><s class="pv s" style="left:273px;top:20px"></s><s class="ph" style="left:70px;top:36px"></s></div>
+      <div class="mby-frame" style="--h:178px;--n:1"><img src="assets/brace-2.svg" alt=""><i class="lg" style="top:36px"></i><i class="lg" style="top:92px"></i><i class="lg" style="top:148px"></i><s class="pv" style="left:28px;top:78px"></s><s class="pv s" style="left:273px;top:46px"></s><s class="ph" style="left:82px;top:92px"></s></div>
+      <div class="mby-frame" style="--h:258px;--n:2"><img src="assets/brace-3.svg" alt=""><i class="lg" style="top:36px"></i><i class="lg" style="top:92px"></i><i class="lg" style="top:148px"></i><i class="lg" style="top:204px"></i><s class="pv" style="left:28px;top:102px"></s><s class="pv s" style="left:273px;top:72px"></s><s class="pv s d" style="left:273px;top:192px"></s><s class="ph" style="left:70px;top:36px"></s><s class="ph r" style="left:145px;top:148px"></s></div>
+      <div class="mby-frame" style="--h:338px;--n:3"><img src="assets/brace-4.svg" alt=""><i class="lg" style="top:36px"></i><i class="lg" style="top:92px"></i><i class="lg" style="top:148px"></i><i class="lg" style="top:204px"></i><i class="lg" style="top:260px"></i><i class="lg" style="top:316px"></i><s class="pv" style="left:28px;top:126px"></s><s class="pv s" style="left:273px;top:98px"></s><s class="pv s d" style="left:273px;top:218px"></s><s class="ph" style="left:82px;top:92px"></s><s class="ph r" style="left:135px;top:204px"></s><s class="ph d" style="left:130px;top:316px"></s></div>
+
+      <article class="mby-step is-active" style="--n:0">
+        <div class="mby-step__top"><b>01</b><span><img src="assets/ic-step1.svg" alt="" width="22" height="22"></span></div>
+        <h3>Site Survey &amp; Consultation</h3>
+        <p>Our estimators visit your site and assess the structure, access and load needs.</p>
+        <em><img src="assets/ic-check-sm.svg" alt="" width="12" height="12">Site visit &amp; quotation</em>
+      </article>
+      <article class="mby-step" style="--n:1">
+        <div class="mby-step__top"><b>02</b><span><img src="assets/ic-step2.svg" alt="" width="22" height="22"></span></div>
+        <h3>Planning &amp; Design</h3>
+        <p>The key stage of every project — a safe scaffold designed from plans to completion.</p>
+        <em><img src="assets/ic-check-sm.svg" alt="" width="12" height="12">Scaffold design</em>
+      </article>
+      <article class="mby-step" style="--n:2">
+        <div class="mby-step__top"><b>03</b><span><img src="assets/ic-step3.svg" alt="" width="22" height="22"></span></div>
+        <h3>Erection &amp; Inspection</h3>
+        <p>Certified crews erect to standard, then inspect every platform before handover.</p>
+        <em><img src="assets/ic-check-sm.svg" alt="" width="12" height="12">Safe handover</em>
+      </article>
+      <article class="mby-step" style="--n:3">
+        <div class="mby-step__top"><b>04</b><span><img src="assets/ic-step4.svg" alt="" width="22" height="22"></span></div>
+        <h3>Support &amp; Dismantle</h3>
+        <p>Modifications whenever you need them — then clean, safe dismantling on schedule.</p>
+        <em><img src="assets/ic-check-sm.svg" alt="" width="12" height="12">Site left clear</em>
+      </article>
+      <div class="mby-ground"><s></s></div>
+    </div>
+  </div>
+</section>
+<!-- 08 · Projects — draggable carousel -->
+<section class="mby-projects mby-sec" id="projects">
+  <div class="mby-wrap">
+    <div class="mby-head">
+      <div>
+        <div class="mby-eyebrow mby-up">Some of our projects</div>
+        <h2 class="mby-h mby-h--52 mby-up" style="max-width:640px">Safe platforms on <em class="mby-gold">every kind</em> of project.</h2>
+      </div>
+      <div class="mby-prj__ctrl mby-up">
+        <div class="mby-filters" role="tablist" aria-label="Filter projects">
+          <button class="is-on" data-f="all">All</button><button data-f="construction">Construction</button><button data-f="industrial">Industrial</button><button data-f="marine">Marine</button><button data-f="events">Events</button>
+        </div>
+        <button class="mby-arw" data-dir="-1" aria-label="Previous project"><img src="assets/ic-prev.svg" alt="" width="20" height="20"></button>
+        <button class="mby-arw mby-arw--dark" data-dir="1" aria-label="Next project"><img src="assets/ic-next.svg" alt="" width="20" height="20"></button>
+      </div>
+    </div>
+  </div>
+  <div class="mby-track" tabindex="0" aria-label="Projects carousel">
+    <article class="mby-prj is-active" data-cat="industrial">
+      <img src="assets/svc-shutdown.png" alt="Refinery with scaffolding for a shutdown" loading="lazy" draggable="false">
+      <span class="mby-chip"><i></i>Industrial</span><b class="mby-prj__num">01</b>
+      <div class="mby-prj__panel"><div><h3>Refinery shutdown &amp; maintenance</h3><p>System <strong>Tube &amp; Fittings</strong><i></i><strong>Dubai, UAE</strong></p></div><span class="mby-prj__go"><img class="n" src="assets/ic-diag-navy18.svg" alt="" width="18" height="18"><img class="y" src="assets/ic-diag-y22.svg" alt="" width="22" height="22"></span></div>
+    </article>
+    <article class="mby-prj" data-cat="construction">
+      <img src="assets/prj-highrise.jpg" alt="High-rise building wrapped in Cuplock scaffolding" loading="lazy" draggable="false">
+      <span class="mby-chip"><i></i>Construction</span><b class="mby-prj__num">02</b>
+      <div class="mby-prj__panel"><div><h3>High-rise façade access</h3><p>System <strong>Cuplock</strong><i></i><strong>Dubai, UAE</strong></p></div><span class="mby-prj__go"><img class="n" src="assets/ic-diag-navy18.svg" alt="" width="18" height="18"><img class="y" src="assets/ic-diag-y22.svg" alt="" width="22" height="22"></span></div>
+    </article>
+    <article class="mby-prj" data-cat="marine">
+      <img src="assets/prj-ship.jpg" alt="Ship in dry dock with hull access scaffolding" loading="lazy" draggable="false">
+      <span class="mby-chip"><i></i>Marine</span><b class="mby-prj__num">03</b>
+      <div class="mby-prj__panel"><div><h3>Ship repair &amp; hull access</h3><p>System <strong>Tube &amp; Fittings</strong><i></i><strong>Dubai, UAE</strong></p></div><span class="mby-prj__go"><img class="n" src="assets/ic-diag-navy18.svg" alt="" width="18" height="18"><img class="y" src="assets/ic-diag-y22.svg" alt="" width="22" height="22"></span></div>
+    </article>
+    <article class="mby-prj" data-cat="events">
+      <img src="assets/prj-event.jpg" alt="Event stage structure with LED screen" loading="lazy" draggable="false">
+      <span class="mby-chip"><i></i>Events</span><b class="mby-prj__num">04</b>
+      <div class="mby-prj__panel"><div><h3>Event stage &amp; LED screen</h3><p>System <strong>Stage structure</strong><i></i><strong>Dubai, UAE</strong></p></div><span class="mby-prj__go"><img class="n" src="assets/ic-diag-navy18.svg" alt="" width="18" height="18"><img class="y" src="assets/ic-diag-y22.svg" alt="" width="22" height="22"></span></div>
+    </article>
+    <article class="mby-prj" data-cat="construction">
+      <img src="assets/prj-facade.jpg" alt="Building facade with H-Frame scaffolding for painting" loading="lazy" draggable="false">
+      <span class="mby-chip"><i></i>Construction</span><b class="mby-prj__num">05</b>
+      <div class="mby-prj__panel"><div><h3>Building façade painting</h3><p>System <strong>H-Frame</strong><i></i><strong>Dubai, UAE</strong></p></div><span class="mby-prj__go"><img class="n" src="assets/ic-diag-navy18.svg" alt="" width="18" height="18"><img class="y" src="assets/ic-diag-y22.svg" alt="" width="22" height="22"></span></div>
+    </article>
+  </div>
+  <div class="mby-wrap">
+    <div class="mby-prj__foot">
+      <div class="mby-prog"><b class="cur">01</b><span><i></i></span><b class="tot">05</b></div>
+      <a class="mby-link" href="#contact">View all projects <i><img src="assets/ic-diag-navy18.svg" alt="" width="18" height="18"></i></a>
+    </div>
+  </div>
+</section>
+<!-- 09 · Safety & Health -->
+<section class="mby-safety mby-sec" id="safety">
+  <div class="mby-wrap">
+    <div class="mby-head">
+      <div>
+        <div class="mby-eyebrow mby-eyebrow--navy mby-up">Safety &amp; health</div>
+        <h2 class="mby-h mby-h--56 mby-up" style="max-width:680px">Safety isn't a checklist. It's how we're built.</h2>
+      </div>
+      <p class="mby-head__p mby-up" style="color:#0b2a4acc;max-width:440px">Health, security and safety is the main priority of every scaffolding project. Our working process engages the whole workforce, and every staff member works to current industry standards.</p>
+    </div>
+    <div class="mby-safety__body">
+      <div class="mby-safety__ph mby-slide-l">
+        <img src="assets/safety.jpg" alt="Scaffolding platforms against the sky" loading="lazy">
+        <div class="mby-promise"><span><img src="assets/ic-shield-navy24.svg" alt="" width="24" height="24"></span><div><strong>“Support you can trust, heights you can reach.”</strong><small>The MBY promise on every site</small></div></div>
+      </div>
+      <div class="mby-commit">
+        <div class="mby-cc mby-up"><div class="mby-cc__top"><span><img src="assets/ic-saf1.svg" alt="" width="24" height="24"></span><b>01</b></div><h3>Certified crews</h3><p>Experienced, certified scaffolders only — trained to current standards.</p></div>
+        <div class="mby-cc mby-up"><div class="mby-cc__top"><span><img src="assets/ic-saf2.svg" alt="" width="24" height="24"></span><b>02</b></div><h3>Planned before built</h3><p>Every scaffold is planned and designed before a single tube goes up.</p></div>
+        <div class="mby-cc mby-up"><div class="mby-cc__top"><span><img src="assets/ic-saf3.svg" alt="" width="24" height="24"></span><b>03</b></div><h3>Safe for everyone</h3><p>A healthy, safe site for employees, contractors and visitors.</p></div>
+        <div class="mby-cc mby-up"><div class="mby-cc__top"><span><img src="assets/ic-saf4.svg" alt="" width="24" height="24"></span><b>04</b></div><h3>Inspected platforms</h3><p>Platforms checked for every type of project before use.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 10 · Call to action -->
+<section class="mby-cta-sec" id="contact">
+  <div class="mby-wrap">
+    <div class="mby-cta mby-up">
+      <img class="mby-cta__bg" src="assets/hero.png" alt="" loading="lazy">
+      <div class="mby-cta__ov"></div>
+      <div class="mby-cta__grid" aria-hidden="true"></div>
+      <span class="mby-cta__ghost" aria-hidden="true">LET'S BUILD</span>
+      <img class="mby-cta__hz" src="assets/hazard-stripe.svg" alt="">
+      <div class="mby-cta__c">
+        <div class="mby-eyebrow mby-eyebrow--y">Let's build safely</div>
+        <h2 class="mby-h mby-h--58">Need scaffolding for your <em>next project?</em></h2>
+        <p>See what we’ve built — or talk to our estimators about yours.</p>
+        <div class="mby-cta__btns">
+          <a class="mby-btn mby-mag" href="tel:+971501291988"><span>Contact Us</span><i><img src="assets/arrow-navy.svg" alt="" width="20" height="20"></i></a>
+          <a class="mby-btn mby-btn--outline mby-mag" href="#projects"><span>View Our Projects</span><i><img src="assets/arrow-white.svg" alt="" width="20" height="20"></i></a>
+        </div>
+        <ul class="mby-hero__checks mby-hero__checks--sm"><li><b><img src="assets/ic-check-sm.svg" alt="" width="12" height="12"></b>Certified crews</li><li><b><img src="assets/ic-check-sm.svg" alt="" width="12" height="12"></b>Turnkey support</li><li><b><img src="assets/ic-check-sm.svg" alt="" width="12" height="12"></b>Any project size</li></ul>
+      </div>
+      <div class="mby-cta__ph mby-cta__ph--a"><img src="assets/about-crew.png" alt="MBY scaffolder on a frame" loading="lazy"></div>
+      <div class="mby-cta__ph mby-cta__ph--b"><img src="assets/svc-shutdown.png" alt="Industrial plant" loading="lazy"></div>
+      <a class="mby-cta__phone" href="tel:+971501291988"><span><img src="assets/ic-phone.svg" alt="" width="20" height="20"></span><div><small>Talk to an estimator</small><strong>+971 50 129 1988</strong></div></a>
+      <a class="mby-cta__badge" href="https://wa.me/971501291988" target="_blank" rel="noopener"><img src="assets/ic-diag-navy26.svg" alt="" width="26" height="26"><b>Free</b><small>QUOTE</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Footer -->
+<footer class="mby-foot">
+  <div class="mby-wrap">
+    <div class="mby-foot__top">
+      <div class="mby-foot__brand">
+        <a href="#home"><img src="assets/logo.svg" alt="MBY Scaffolding Contracting L.L.C" width="252" height="92"></a>
+        <p>Secure, safe and flexible scaffolding for construction, industrial, marine and event projects across the UAE.</p>
+      </div>
+      <div class="mby-foot__tiles">
+        <a href="tel:+971501291988"><span><img src="assets/ic-phone.svg" alt="" width="20" height="20"></span><div><small>Call us</small><strong>+971 50 129 1988</strong></div></a>
+        <a href="mailto:info@mby.ae"><span><img src="assets/ic-mail-navy.svg" alt="" width="20" height="20"></span><div><small>Email us</small><strong>info@mby.ae</strong></div></a>
+        <a href="https://maps.google.com/?q=Dubai,UAE" target="_blank" rel="noopener"><span><img src="assets/ic-pin-navy.svg" alt="" width="20" height="20"></span><div><small>Visit us</small><strong>Dubai – UAE</strong></div></a>
+      </div>
+    </div>
+    <div class="mby-foot__cols">
+      <div><h4>Company</h4><a href="#home">Home</a><a href="#about">About Us</a><a href="#projects">Projects</a><a href="#safety">Safety &amp; Health</a><a href="#contact">Contact</a></div>
+      <div><h4>Services</h4><a href="#services">Erection &amp; Dismantle</a><a href="#services">Materials on Rent</a><a href="#services">Shutdown &amp; Maintenance</a><a href="#services">Manpower Supply</a></div>
+      <div><h4>Systems</h4><a href="#systems">Cuplock</a><a href="#systems">H-Frame</a><a href="#systems">Tube &amp; Fittings</a></div>
+      <div><h4>Contact</h4><a href="tel:+971501291988">00971 50 129 1988</a><a href="tel:+971569352799">00971 56 935 2799</a><a href="tel:+971585357161">00971 58 535 7161</a><a href="mailto:sales@mby.ae">sales@mby.ae</a><a href="https://www.mbyscaffolding.ae" target="_blank" rel="noopener">www.mbyscaffolding.ae</a></div>
+      <div class="mby-foot__promise"><p>“Support you can trust, heights you can reach.”</p><a class="mby-btn mby-mag" href="tel:+971501291988"><span>Get a Quote</span><i><img src="assets/arrow-navy.svg" alt="" width="20" height="20"></i></a></div>
+    </div>
+    <div class="mby-foot__bar">
+      <p>© 2026 MBY Scaffolding Contracting L.L.C. All rights reserved.</p>
+      <div><a href="#home">Privacy Policy</a><a href="#home">Terms of Use</a><a class="mby-totop mby-mag" href="#home">Back to top <span><img src="assets/ic-up.svg" alt="" width="16" height="16"></span></a></div>
+    </div>
+  </div>
+</footer>
+
+<a class="mby-wa" href="https://wa.me/971501291988" target="_blank" rel="noopener" aria-label="Chat with MBY on WhatsApp"><img src="assets/ic-whatsapp.svg" alt="" width="28" height="28"></a>
+<div class="mby-progress" aria-hidden="true"></div>
+<script>/* MBY Scaffolding – page interactions (vanilla JS, no dependencies) */
+(function () {
+  if (window.__mbyInit) return; window.__mbyInit = true;
+  var d = document, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, c) { return (c || d).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
+
+  function init() {
+    var hero = $('.mby-hero');
+    if (!hero) return;
+    requestAnimationFrame(function () { hero.classList.add('is-in'); });
+
+    /* ---- reveal on scroll (stagger siblings) ---- */
+    var revealSel = '.mby-up,.mby-slide-l,.mby-about__h,.mby-stairs';
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target, sib = el.parentNode ? $$(':scope > .mby-up', el.parentNode) : [];
+          var i = sib.indexOf(el);
+          el.style.transitionDelay = (i > 0 ? Math.min(i, 6) * 0.09 : 0) + 's';
+          el.classList.add('is-in');
+          io.unobserve(el);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      $$(revealSel).forEach(function (el) { io.observe(el); });
+      // headline words
+      $$('.mby-about__h .mby-w').forEach(function (w, i) { w.style.transitionDelay = (i * 0.07) + 's'; });
+    } else {
+      d.documentElement.classList.add('mby-no-js');
+      $$(revealSel).forEach(function (el) { el.classList.add('is-in'); });
+    }
+    // clear stagger delay after reveal so hover transitions stay snappy
+    d.addEventListener('transitionend', function (e) { if (e.target.classList && e.target.classList.contains('is-in')) e.target.style.transitionDelay = ''; });
+
+    /* ---- count-up ---- */
+    function countUp(el) {
+      var to = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', t0 = null;
+      if (reduce) return;
+      function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v + suf; if (p < 1) requestAnimationFrame(step); }
+      el.textContent = '0' + suf; requestAnimationFrame(step);
+    }
+    if ('IntersectionObserver' in window) {
+      var co = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } }); }, { threshold: 0.6 });
+      $$('[data-count]').forEach(function (el) { co.observe(el); });
+    }
+
+    /* ---- nav: sticky glass, sliding active pill, scrollspy, burger ---- */
+    var nav = $('#mbyNav'), links = $$('.mby-nav__links a'), pill = $('.mby-nav__pill'), bar = $('.mby-progress');
+    function movePill(a) { if (!pill || !a) return; pill.style.left = a.offsetLeft + 'px'; pill.style.width = a.offsetWidth + 'px'; }
+    function setActive(id) { links.forEach(function (a) { var on = a.getAttribute('href') === '#' + id; a.classList.toggle('is-active', on); if (on) movePill(a); }); }
+    setActive('home');
+    var sections = links.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    function onScroll() {
+      var y = window.scrollY || window.pageYOffset;
+      if (nav) nav.classList.toggle('is-stuck', y > 80);
+      if (bar) { var h = d.documentElement.scrollHeight - window.innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')'; }
+      var cur = 'home';
+      sections.forEach(function (s) { if (s.getBoundingClientRect().top < window.innerHeight * 0.35) cur = s.id; });
+      setActive(cur);
+      parallax();
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { movePill($('.mby-nav__links a.is-active')); });
+    var burger = $('.mby-nav__burger');
+    if (burger) burger.addEventListener('click', function () { var o = nav.classList.toggle('is-open'); burger.setAttribute('aria-expanded', o); });
+    links.forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('is-open'); }); });
+
+    /* ---- parallax on bento photos ---- */
+    var par = $$('.mby-par');
+    function parallax() {
+      if (reduce) return;
+      par.forEach(function (img) {
+        var r = img.parentNode.getBoundingClientRect(), vh = window.innerHeight;
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+        img.style.transform = 'translateY(' + (-p * 30).toFixed(1) + 'px)';
+      });
+    }
+
+    /* ---- services: hover/focus a row → it opens, previous closes ---- */
+    var rows = $$('.mby-srow');
+    function openRow(r) { rows.forEach(function (x) { x.classList.toggle('is-open', x === r); }); }
+    rows.forEach(function (r) {
+      r.addEventListener('mouseenter', function () { if (window.matchMedia('(hover:hover)').matches) openRow(r); });
+      r.addEventListener('click', function (e) { if (!r.classList.contains('is-open')) { e.preventDefault(); openRow(r); } });
+      r.addEventListener('focusin', function () { openRow(r); });
+    });
+
+    /* ---- systems: meters fill when visible ---- */
+    if ('IntersectionObserver' in window) {
+      var mo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          $$('.mby-meter', e.target).forEach(function (m, mi) {
+            var v = +m.getAttribute('data-v');
+            $$('i', m).forEach(function (seg, i) { if (i < v) setTimeout(function () { seg.classList.add('on'); }, reduce ? 0 : 300 + mi * 120 + i * 90); });
+          });
+          mo.unobserve(e.target);
+        });
+      }, { threshold: 0.4 });
+      $$('.mby-meters').forEach(function (m) { mo.observe(m); });
+    } else $$('.mby-meter').forEach(function (m) { $$('i', m).forEach(function (s, i) { if (i < +m.getAttribute('data-v')) s.classList.add('on'); }); });
+
+    /* ---- systems: one card is highlighted (navy); hover moves it ---- */
+    var sys = $$('.mby-sys');
+    if (sys[0]) sys[0].classList.add('is-hot');
+    sys.forEach(function (c) { c.addEventListener('mouseenter', function () { sys.forEach(function (x) { x.classList.toggle('is-hot', x === c); }); }); });
+
+    /* ---- process: hovering a step makes it the highlighted one ---- */
+    var steps = $$('.mby-step');
+    steps.forEach(function (s) { s.addEventListener('mouseenter', function () { steps.forEach(function (x) { x.classList.toggle('is-active', x === s); }); }); });
+
+    /* ---- projects carousel: drag, arrows, filters, progress, active card ---- */
+    var track = $('.mby-track');
+    if (track) {
+      var cards = $$('.mby-prj', track), fill = $('.mby-prog span i'), cur = $('.mby-prog .cur'), tot = $('.mby-prog .tot');
+      var vis = function () { return cards.filter(function (c) { return !c.classList.contains('is-hide'); }); };
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      function activate(c) { cards.forEach(function (x) { x.classList.toggle('is-active', x === c); }); }
+      function update() {
+        var v = vis(), max = track.scrollWidth - track.clientWidth, p = max > 0 ? track.scrollLeft / max : 0;
+        var idx = Math.round(p * (v.length - 1));
+        if (cur) cur.textContent = pad(idx + 1); if (tot) tot.textContent = pad(v.length);
+        if (fill) { fill.style.width = (100 / Math.max(v.length, 1)) + '%'; fill.style.transform = 'translateX(' + (idx * 100) + '%)'; }
+      }
+      track.addEventListener('scroll', update, { passive: true });
+      cards.forEach(function (c) { c.addEventListener('mouseenter', function () { activate(c); }); });
+      $$('.mby-arw').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = vis(), a = v.indexOf($('.mby-prj.is-active', track)), n = Math.max(0, Math.min(v.length - 1, a + (+b.getAttribute('data-dir'))));
+          activate(v[n]); track.scrollTo({ left: v[n].offsetLeft - track.firstElementChild.offsetLeft, behavior: 'smooth' });
+        });
+      });
+      $$('.mby-filters button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = b.getAttribute('data-f');
+          $$('.mby-filters button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+          cards.forEach(function (c) { c.classList.toggle('is-hide', f !== 'all' && c.getAttribute('data-cat') !== f); });
+          var v = vis(); if (v[0]) activate(v[0]); track.scrollLeft = 0; update();
+        });
+      });
+      // mouse drag
+      var down = false, sx = 0, sl = 0, moved = false;
+      track.addEventListener('mousedown', function (e) { down = true; moved = false; sx = e.pageX; sl = track.scrollLeft; track.classList.add('is-drag'); });
+      window.addEventListener('mouseup', function () { down = false; track.classList.remove('is-drag'); });
+      track.addEventListener('mousemove', function (e) { if (!down) return; var dx = e.pageX - sx; if (Math.abs(dx) > 4) moved = true; track.scrollLeft = sl - dx; });
+      track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+      track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); $('.mby-arw[data-dir="' + (e.key === 'ArrowRight' ? 1 : -1) + '"]').click(); } });
+      update();
+    }
+
+    /* ---- magnetic buttons (desktop) ---- */
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
+      $$('.mby-mag, .mby-hero__ctas .mby-btn').forEach(function (b) {
+        b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) / r.width * 12).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) / r.height * 12).toFixed(1) + 'px)'; });
+        b.addEventListener('mouseleave', function () { b.style.transform = ''; });
+      });
+    }
+
+    onScroll();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script></body></html>
