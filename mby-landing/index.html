@@ -225,26 +225,31 @@ body{margin:0;background:#fff;-webkit-font-smoothing:antialiased}
 
 /* ===== 05 SYSTEMS ===== */
 .mby-systems{background:var(--mby-mist);padding:140px 0}
-.mby-sx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 72px;margin-top:72px;border-top:1px solid var(--mby-navy)}
-.mby-sx__i{position:relative;display:flex;flex-direction:column;padding:22px 0 4px}
-.mby-sx__i+.mby-sx__i:before{content:"";position:absolute;left:-36px;top:0;bottom:0;width:1px;background:#0b2a4a1f}
-.mby-sx__top{display:flex;justify-content:space-between;align-items:baseline;font:700 12px/1 var(--mby-fb);letter-spacing:.16em;text-transform:uppercase;color:var(--mby-slate)}
-.mby-sx__top b{font-weight:800;color:var(--mby-navy)}
-.mby-sx__ph{margin:22px 0 30px;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--mby-line)}
-.mby-sx__ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.7);transition:filter .8s ease,transform 1.4s var(--mby-ease)}
-.mby-sx__i:hover .mby-sx__ph img{filter:saturate(1);transform:scale(1.035)}
-.mby-sx h3{margin:0 0 14px;font:800 34px/1.1 var(--mby-fh);letter-spacing:-.02em;color:var(--mby-navy)}
-.mby-sx h3 span{background:linear-gradient(var(--mby-y),var(--mby-y)) 0 88%/0 .3em no-repeat;transition:background-size .7s var(--mby-ease)}
-.mby-sx__i:hover h3 span{background-size:100% .3em}
-.mby-sx__i>p{margin:0 0 28px;font-size:15.5px;line-height:1.65;color:var(--mby-slate);max-width:36ch}
-.mby-sx__spec{margin:0 0 30px;border-top:1px solid #0b2a4a1f}
-.mby-sx__spec div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #0b2a4a1f}
-.mby-sx__spec dt{font:700 11px/1.7 var(--mby-fb);letter-spacing:.14em;text-transform:uppercase;color:var(--mby-slate)}
-.mby-sx__spec dd{margin:0;font:600 14.5px/1.5 var(--mby-fb);color:var(--mby-navy)}
-.mby-sx__i .mby-link{margin-top:auto}
-.mby-sx__note{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:72px;padding-top:30px;border-top:1px solid #0b2a4a1f}
-.mby-sx__note p{margin:0;font:700 20px/1.35 var(--mby-fh);color:var(--mby-navy)}
-.mby-sx__note p span{display:block;margin-top:4px;font:500 15px/1.6 var(--mby-fb);color:var(--mby-slate)}
+.mby-scs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:64px}
+.mby-sc{display:flex;flex-direction:column;padding:12px;border-radius:28px;background:#fff;box-shadow:0 16px 32px -10px #0b2a4a1a}
+.mby-sc.mby-up{transition:opacity .8s var(--mby-ease),transform .7s var(--mby-ease),box-shadow .5s var(--mby-ease)}
+.mby-sc.mby-up.is-in:hover{transform:translateY(-6px);box-shadow:0 30px 50px -16px #0b2a4a38}
+.mby-sc__ph{position:relative;height:260px;border-radius:20px;overflow:hidden}
+.mby-sc__ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--mby-ease)}
+.mby-sc__ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0616286b,#06162800 45%)}
+.mby-sc:hover .mby-sc__ph img{transform:scale(1.05)}
+.mby-sc__ph .mby-chip{left:18px;top:18px}
+.mby-sc__body{flex:1;display:flex;flex-direction:column;gap:18px;padding:26px 16px 14px}
+.mby-sc__top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mby-sc h3{font-size:28px;font-weight:800;letter-spacing:-.01em;color:var(--mby-navy)}
+.mby-sc__top b{font:800 16px/1 var(--mby-fh);color:#0b2a4a4d}
+.mby-sc__body>p{font-size:15px;line-height:1.65;color:#0b2a4ab8}
+.mby-sc__bf{padding:18px;border-radius:18px;background:var(--mby-mist)}
+.mby-sc__bf small{display:block;margin-bottom:12px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mby-slate)}
+.mby-sc__bf ul{display:flex;flex-wrap:wrap;gap:8px}
+.mby-sc__bf li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:#fff;font:700 13.5px/1.2 var(--mby-fh);color:var(--mby-navy)}
+.mby-sc__bf li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mby-y)}
+.mby-sc .mby-link{margin-top:auto;padding-top:6px}
+.mby-scnote{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:40px;padding:22px 22px 22px 26px;border-radius:24px;background:var(--mby-navy);color:#fff}
+.mby-scnote__l{display:flex;align-items:center;gap:18px}
+.mby-scnote__l>span{width:52px;height:52px;border-radius:16px;background:var(--mby-y);display:grid;place-items:center;flex-shrink:0}
+.mby-scnote strong{display:block;font:700 19px/1.25 var(--mby-fh)}
+.mby-scnote small{display:block;margin-top:3px;font-size:14px;color:#ffffffb3}
 
 /* ===== 06 WHERE WE WORK ===== */
 .mby-where{background:#fff;padding:120px 0}
@@ -516,7 +521,7 @@ body{margin:0;background:#fff;-webkit-font-smoothing:antialiased}
 
 /* ===== responsive ===== */
 @media (max-width:1280px){
-  .mby-sx{gap:0 48px}.mby-sx__i+.mby-sx__i:before{left:-24px}
+  .mby-scs{gap:16px}.mby-sc__ph{height:220px}
   .mby-wrap{padding:0 40px}
   .mby-nav{width:calc(100% - 80px)}.mby-stats{width:calc(100% - 80px)}
   .mby-topbar{padding:11px 40px}.mby-hero__content{left:40px}
@@ -552,11 +557,9 @@ body{margin:0;background:#fff;-webkit-font-smoothing:antialiased}
   .mby-bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}
   .mby-tile--a{grid-row:auto;grid-column:1/3;height:480px}
   .mby-tile--b,.mby-tile--c,.mby-tile--d,.mby-tile--e{min-height:310px}
-  .mby-sx{grid-template-columns:1fr;margin-top:48px}
-  .mby-sx__i{padding:26px 0 44px}.mby-sx__i+.mby-sx__i:before{display:none}
-  .mby-sx__i+.mby-sx__i{border-top:1px solid #0b2a4a1f}
-  .mby-sx__ph{aspect-ratio:16/10}
-  .mby-sx__note{flex-direction:column;align-items:flex-start;margin-top:24px}
+  .mby-scs{grid-template-columns:1fr;max-width:560px;margin:48px auto 0}
+  .mby-sc__ph{height:260px}
+  .mby-scnote{flex-direction:column;align-items:flex-start;max-width:560px;margin-left:auto;margin-right:auto}
   .mby-stairs{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:80px}
   .mby-frame,.mby-ground{display:none}
   .mby-step{position:relative;left:auto;bottom:auto;width:auto;height:auto}
@@ -841,7 +844,7 @@ body{margin:0;background:#fff;-webkit-font-smoothing:antialiased}
     </div>
   </div>
 </section>
-<!-- 05 · Systems — editorial columns -->
+<!-- 05 · Systems — photo cards -->
 <section class="mby-systems mby-sec" id="systems">
   <div class="mby-wrap">
     <div class="mby-head">
@@ -849,50 +852,42 @@ body{margin:0;background:#fff;-webkit-font-smoothing:antialiased}
         <div class="mby-eyebrow mby-up">Systems we master</div>
         <h2 class="mby-h mby-h--56 mby-up">Three systems. <em class="mby-gold">One expert team.</em></h2>
       </div>
-      <div class="mby-head__side mby-head__side--sm mby-up">
-        <p>We supply and work with all three — and pick the right one for your structure, load and timeline.</p>
-      </div>
+      <p class="mby-head__p mby-up" style="color:var(--mby-slate);max-width:440px">We supply and work with all three, and pick the right one for your structure, load and timeline.</p>
     </div>
 
-    <div class="mby-sx">
-      <article class="mby-sx__i mby-up">
-        <div class="mby-sx__top"><b>01</b><span>Modular</span></div>
-        <div class="mby-sx__ph"><img src="assets/sys-cuplock.png" alt="Cuplock scaffolding on a building" loading="lazy"></div>
-        <h3><span>Cuplock</span></h3>
-        <p>Node-point locking for fast, rigid erection. Our first choice for heavy-duty, repetitive and high-rise work.</p>
-        <dl class="mby-sx__spec">
-          <div><dt>Best for</dt><dd>Façades, slab casting, falsework, high-rise</dd></div>
-          <div><dt>Strengths</dt><dd>Fast to erect, heavy loads</dd></div>
-        </dl>
-        <a class="mby-link" href="#quote">Enquire about Cuplock <i><img src="assets/ic-arrow-navy-sm.svg" alt="" width="16" height="16"></i></a>
+    <div class="mby-scs">
+      <article class="mby-sc mby-up">
+        <div class="mby-sc__ph"><img src="assets/sys-cuplock.png" alt="Cuplock scaffolding on a building" loading="lazy"><span class="mby-chip">Modular system</span></div>
+        <div class="mby-sc__body">
+          <div class="mby-sc__top"><h3>Cuplock</h3><b>01</b></div>
+          <p>Node-point locking for fast, rigid erection. Ideal for heavy-duty, repetitive and high-rise work.</p>
+          <div class="mby-sc__bf"><small>Best for</small><ul><li>Façades</li><li>Slab casting</li><li>Falsework</li><li>High-rise</li></ul></div>
+          <a class="mby-link" href="#quote">Enquire about Cuplock <i><img src="assets/ic-arrow-navy-sm.svg" alt="" width="16" height="16"></i></a>
+        </div>
       </article>
-      <article class="mby-sx__i mby-up">
-        <div class="mby-sx__top"><b>02</b><span>Frame</span></div>
-        <div class="mby-sx__ph"><img src="assets/sys-hframe.jpg" alt="H-Frame scaffolding on a building" loading="lazy"></div>
-        <h3><span>H-Frame</span></h3>
-        <p>Pre-fabricated frames that go up quickly. Simple, sturdy access for everyday building work.</p>
-        <dl class="mby-sx__spec">
-          <div><dt>Best for</dt><dd>Painting, roof and wall repairs, interiors, low-rise</dd></div>
-          <div><dt>Strengths</dt><dd>Quick set-up, low cost</dd></div>
-        </dl>
-        <a class="mby-link" href="#quote">Enquire about H-Frame <i><img src="assets/ic-arrow-navy-sm.svg" alt="" width="16" height="16"></i></a>
+      <article class="mby-sc mby-up">
+        <div class="mby-sc__ph"><img src="assets/sys-hframe.jpg" alt="H-Frame scaffolding on a building" loading="lazy"><span class="mby-chip">Frame system</span></div>
+        <div class="mby-sc__body">
+          <div class="mby-sc__top"><h3>H-Frame</h3><b>02</b></div>
+          <p>Pre-fabricated frames that go up quickly. Simple, sturdy access for everyday building work.</p>
+          <div class="mby-sc__bf"><small>Best for</small><ul><li>Painting</li><li>Roof &amp; wall repairs</li><li>Interiors</li><li>Low-rise</li></ul></div>
+          <a class="mby-link" href="#quote">Enquire about H-Frame <i><img src="assets/ic-arrow-navy-sm.svg" alt="" width="16" height="16"></i></a>
+        </div>
       </article>
-      <article class="mby-sx__i mby-up">
-        <div class="mby-sx__top"><b>03</b><span>Tube &amp; coupler</span></div>
-        <div class="mby-sx__ph"><img src="assets/sys-tube.png" alt="Tube and fittings scaffolding inside an industrial structure" loading="lazy"></div>
-        <h3><span>Tube &amp; Fittings</span></h3>
-        <p>Tubes and couplers that follow any shape. The go-to for complex industrial and irregular structures.</p>
-        <dl class="mby-sx__spec">
-          <div><dt>Best for</dt><dd>Industrial plants, tank farms, ship repair, irregular shapes</dd></div>
-          <div><dt>Strengths</dt><dd>Fits any geometry, strong</dd></div>
-        </dl>
-        <a class="mby-link" href="#quote">Enquire about Tube &amp; Fittings <i><img src="assets/ic-arrow-navy-sm.svg" alt="" width="16" height="16"></i></a>
+      <article class="mby-sc mby-up">
+        <div class="mby-sc__ph"><img src="assets/sys-tube.png" alt="Tube and fittings scaffolding inside an industrial structure" loading="lazy"><span class="mby-chip">Adaptable system</span></div>
+        <div class="mby-sc__body">
+          <div class="mby-sc__top"><h3>Tube &amp; Fittings</h3><b>03</b></div>
+          <p>Tubes and couplers that follow any shape. The go-to for complex industrial and irregular structures.</p>
+          <div class="mby-sc__bf"><small>Best for</small><ul><li>Industrial plants</li><li>Tank farms</li><li>Ship repair</li><li>Irregular shapes</li></ul></div>
+          <a class="mby-link" href="#quote">Enquire about Tube &amp; Fittings <i><img src="assets/ic-arrow-navy-sm.svg" alt="" width="16" height="16"></i></a>
+        </div>
       </article>
     </div>
 
-    <div class="mby-sx__note mby-up">
-      <p>Not sure which system fits?<span>Our planners design the scaffold around your structure, load and schedule.</span></p>
-      <a class="mby-link" href="#quote">Talk to a planner <i><img src="assets/ic-arrow-navy-sm.svg" alt="" width="16" height="16"></i></a>
+    <div class="mby-scnote mby-up">
+      <div class="mby-scnote__l"><span><img src="assets/ic-clipboard-navy.svg" alt="" width="24" height="24"></span><div><strong>Not sure which system fits your project?</strong><small>Our planners design the scaffold around your structure, load and schedule.</small></div></div>
+      <a class="mby-btn" href="#quote"><span>Get Expert Advice</span><i><img src="assets/arrow-navy.svg" alt="" width="20" height="20"></i></a>
     </div>
   </div>
 </section>
