@@ -487,9 +487,10 @@ body{margin:0;background:#fff;-webkit-font-smoothing:antialiased}
 .mby-quote .mby-f__foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:4px}
 .mby-quote .mby-f__foot>small{max-width:300px;font-size:12.5px;line-height:1.5;color:var(--mby-slate)}
 .mby-quote .mby-f__sub{position:relative;display:inline-flex;flex-shrink:0;transition:transform .35s var(--mby-ease)}
-.mby-quote .mby-f__sub:after{content:"";position:absolute;right:4px;top:4px;width:46px;height:46px;border-radius:9px;background:var(--mby-navy) url("{{A}}/arrow-navy.svg") center/20px no-repeat;pointer-events:none;transition:transform .35s var(--mby-ease)}
+.mby-quote .mby-f__sub:after{content:"";position:absolute;right:4px;top:4px;width:46px;height:46px;border-radius:9px;background:var(--mby-navy);pointer-events:none}
+.mby-quote .mby-f__sub:before{content:"";position:absolute;z-index:1;right:4px;top:4px;width:46px;height:46px;background:url("{{A}}/arrow-navy.svg") center/20px no-repeat;pointer-events:none;transition:transform .35s var(--mby-ease)}
 .mby-quote .mby-f__sub:hover{transform:translateY(-2px)}
-.mby-quote .mby-f__sub:hover:after{transform:rotate(-45deg)}
+.mby-quote .mby-f__sub:hover:before{transform:rotate(-45deg)}
 .mby-quote .wpcf7-submit{-webkit-appearance:none;appearance:none;height:54px;margin:0;padding:0 78px 0 26px;border:0;border-radius:12px;background:var(--mby-y);color:var(--mby-navy);font:700 14px/1 var(--mby-fh);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:box-shadow .35s var(--mby-ease),opacity .3s}
 .mby-quote .wpcf7-submit,.mby-quote .wpcf7-submit:hover,.mby-quote .wpcf7-submit:focus,.mby-quote .wpcf7-submit:active,.mby-quote .wpcf7-submit:disabled{background:var(--mby-y)!important;color:var(--mby-navy)!important;border:0!important;outline:0}
 .mby-quote .wpcf7-submit:focus-visible{box-shadow:0 0 0 4px #f5c51859}
