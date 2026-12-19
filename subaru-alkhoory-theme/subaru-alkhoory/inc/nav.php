@@ -295,8 +295,9 @@ function subaru_is_mega( $node ) {
  */
 function subaru_menu_item_thumb( $node ) {
 	$slug = subaru_model_from_url( $node['url'] );
-	if ( $slug && file_exists( SUBARU_DIR . '/assets/img/models/' . $slug . '-cutout.png' ) ) {
-		return SUBARU_URI . '/assets/img/models/' . $slug . '-cutout.png?v=' . SUBARU_VERSION;
+	$model_img = $slug ? subaru_model_image_url( $slug ) : '';
+	if ( $model_img ) {
+		return $model_img; // Subaru Settings → Model images, else the bundled cut-out.
 	}
 	$id = ! empty( $node['object_id'] ) ? (int) $node['object_id'] : url_to_postid( $node['url'] );
 	if ( $id && has_post_thumbnail( $id ) ) {
@@ -377,7 +378,8 @@ function subaru_render_mega( $node, $sub_id ) {
 		echo '<li class="sa-mega__item' . ( $child['current'] ? ' is-current' : '' ) . '"><a' . subaru_link_attrs( $child, 'sa-mega__card' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<span class="sa-mega__media">';
 		if ( $thumb ) {
-			echo '<img src="' . esc_url( $thumb ) . '" alt="" loading="lazy" decoding="async">';
+			$is_model = $slug && subaru_model_image_url( $slug ) === $thumb;
+			echo '<img' . ( $is_model ? ' class="sa-mega__model"' : '' ) . ' src="' . esc_url( $thumb ) . '" alt="" loading="lazy" decoding="async">';
 		} else {
 			echo '<span class="sa-mega__placeholder" aria-hidden="true">' . esc_html( $slug ? $models[ $slug ]['name'] : $child['title'] ) . '</span>';
 		}

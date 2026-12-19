@@ -785,7 +785,7 @@ html, body { overflow-x: clip; }
 @media (max-width: 767px) { .sa-footer__inner .sa-footer__group-band { padding: 40px 0 28px; } .sa-footer__inner .sa-footer__group-band .sa-footer__group { width: 80px; } }
 
 /* v1.4.0 — Mega menu: transparent model cutouts, shown whole on the tinted card. */
-.sa-mega__media img[src*="/assets/img/models/"] { object-fit: contain; object-position: center bottom; padding: 6% 6% 2%; box-sizing: border-box; }
+.sa-mega__media img[src*="/assets/img/models/"], .sa-mega__media img.sa-mega__model { object-fit: contain; object-position: center bottom; padding: 6% 6% 2%; box-sizing: border-box; }
 
 /* v1.4.0 — WRX: only the tS EyeSight grade remains, so its grade card sits centred on its own. */
 .page-id-67 .elementor-element-193c241a { grid-template-columns: minmax(0, 460px) !important; justify-content: center; }

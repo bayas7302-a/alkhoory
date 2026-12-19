@@ -368,7 +368,7 @@ function subaru_brochures() {
 		$out[ $slug ] = array(
 			'name'    => 'Subaru ' . $name,
 			'url'     => $url,
-			'image'   => file_exists( SUBARU_DIR . '/assets/img/models/' . $slug . '-cutout.png' ) ? SUBARU_URI . '/assets/img/models/' . $slug . '-cutout.png?v=' . SUBARU_VERSION : '',
+			'image'   => subaru_model_image_url( $slug ), // Same picture as the Our Range menu.
 			'request' => add_query_arg(
 				array(
 					'enquiry' => 'brochure',

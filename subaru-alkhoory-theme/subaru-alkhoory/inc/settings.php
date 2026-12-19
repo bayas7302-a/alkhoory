@@ -80,6 +80,7 @@ function subaru_settings_sanitize( $input ) {
 	$out['recaptcha_site_key']   = isset( $input['recaptcha_site_key'] ) ? sanitize_text_field( $input['recaptcha_site_key'] ) : '';
 	$out['recaptcha_secret_key'] = isset( $input['recaptcha_secret_key'] ) ? sanitize_text_field( $input['recaptcha_secret_key'] ) : '';
 	$out['from_name']        = isset( $input['from_name'] ) ? sanitize_text_field( $input['from_name'] ) : '';
+	$out['from_email']       = isset( $input['from_email'] ) && is_email( trim( $input['from_email'] ) ) ? sanitize_email( trim( $input['from_email'] ) ) : '';
 	$out['whatsapp_number']  = isset( $input['whatsapp_number'] ) ? preg_replace( '/[^0-9]/', '', (string) $input['whatsapp_number'] ) : '';
 	$out['whatsapp_message'] = isset( $input['whatsapp_message'] ) ? sanitize_text_field( $input['whatsapp_message'] ) : '';
 	$out['cookie_text']      = isset( $input['cookie_text'] ) ? sanitize_textarea_field( $input['cookie_text'] ) : '';
@@ -92,6 +93,7 @@ function subaru_settings_sanitize( $input ) {
 
 	foreach ( array_keys( subaru_brochure_defaults() ) as $slug ) {
 		$out[ 'brochure_' . $slug ] = isset( $input[ 'brochure_' . $slug ] ) ? esc_url_raw( trim( $input[ 'brochure_' . $slug ] ) ) : '';
+		$out[ 'model_image_' . $slug ] = isset( $input[ 'model_image_' . $slug ] ) ? esc_url_raw( trim( $input[ 'model_image_' . $slug ] ) ) : '';
 	}
 
 	// Showrooms: JSON array of objects. Sanitise every field.
@@ -140,6 +142,18 @@ function subaru_settings_field( $key, $label, $help = '', $type = 'text' ) {
 		echo '<label><input type="checkbox" id="' . esc_attr( 'sa-' . $key ) . '" name="' . esc_attr( $name ) . '" value="1" ' . checked( ! empty( $val ), true, false ) . '> ' . esc_html( $help ) . '</label>';
 	} elseif ( 'textarea' === $type || 'code' === $type ) {
 		echo '<textarea id="' . esc_attr( 'sa-' . $key ) . '" name="' . esc_attr( $name ) . '" rows="' . ( 'code' === $type ? 14 : 3 ) . '" class="large-text' . ( 'code' === $type ? ' code' : '' ) . '">' . esc_textarea( $val ) . '</textarea>';
+		if ( $help ) {
+			echo '<p class="description">' . wp_kses_post( $help ) . '</p>';
+		}
+	} elseif ( 'media-image' === $type || 'media-pdf' === $type ) {
+		$is_img = 'media-image' === $type;
+		echo '<input type="url" id="' . esc_attr( 'sa-' . $key ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $val ) . '" class="regular-text"> ';
+		echo '<button type="button" class="button sa-media-pick" data-target="' . esc_attr( 'sa-' . $key ) . '" data-kind="' . ( $is_img ? 'image' : 'application/pdf' ) . '">' . esc_html( $is_img ? __( 'Choose image', 'subaru-alkhoory' ) : __( 'Choose PDF', 'subaru-alkhoory' ) ) . '</button> ';
+		echo '<button type="button" class="button-link sa-media-clear" data-target="' . esc_attr( 'sa-' . $key ) . '">' . esc_html__( 'Use default', 'subaru-alkhoory' ) . '</button>';
+		if ( $is_img ) {
+			$shown = $val ? $val : subaru_model_image_url( str_replace( 'model_image_', '', $key ), true );
+			echo '<p><img class="sa-media-preview" data-for="' . esc_attr( 'sa-' . $key ) . '" src="' . esc_url( $shown ) . '" alt="" style="max-width:220px;height:auto;background:#eef2f7;border-radius:8px;padding:6px"></p>';
+		}
 		if ( $help ) {
 			echo '<p class="description">' . wp_kses_post( $help ) . '</p>';
 		}
@@ -193,6 +207,7 @@ function subaru_settings_page() {
 				}
 				subaru_settings_field( 'autoreply', __( 'Customer auto-reply', 'subaru-alkhoory' ), __( 'Send a confirmation email to the customer', 'subaru-alkhoory' ), 'checkbox' );
 				subaru_settings_field( 'from_name', __( 'Email "from" name', 'subaru-alkhoory' ) );
+				subaru_settings_field( 'from_email', __( 'Email "from" address', 'subaru-alkhoory' ), __( 'The sender address on enquiry and auto-reply emails. Use an address on the site\'s own domain (e.g. info@subaru-uae.com). If emails still show another sender, the hosting mail server is replacing it: ask the host, or connect an SMTP plugin to this mailbox.', 'subaru-alkhoory' ), 'email' );
 				?>
 			</table>
 
@@ -230,7 +245,17 @@ function subaru_settings_page() {
 			<table class="form-table" role="presentation">
 				<?php
 				foreach ( subaru_brochures() as $subaru_slug => $subaru_b ) {
-					subaru_settings_field( 'brochure_' . $subaru_slug, $subaru_b['name'], '', 'url' );
+					subaru_settings_field( 'brochure_' . $subaru_slug, $subaru_b['name'], '', 'media-pdf' );
+				}
+				?>
+			</table>
+
+			<h2><?php esc_html_e( 'Model images', 'subaru-alkhoory' ); ?></h2>
+			<p><?php esc_html_e( 'The car picture for each model in the "Our Range" menu and in the brochure pop-up. Best: a car on a transparent background (PNG), all models at the same angle, about 800 × 500 px. Leave empty to use the built-in picture.', 'subaru-alkhoory' ); ?></p>
+			<table class="form-table" role="presentation">
+				<?php
+				foreach ( subaru_brochures() as $subaru_slug => $subaru_b ) {
+					subaru_settings_field( 'model_image_' . $subaru_slug, $subaru_b['name'], '', 'media-image' );
 				}
 				?>
 			</table>
@@ -290,3 +315,36 @@ function subaru_apply_confirmed_recipients() {
 	update_option( 'subaru_recipients_confirmed_v149', 1, false );
 }
 add_action( 'init', 'subaru_apply_confirmed_recipients' );
+
+/**
+ * Media Library picker for the image/PDF fields on the Subaru Settings page.
+ *
+ * @param string $hook Admin page hook.
+ */
+function subaru_settings_media_picker( $hook ) {
+	if ( 'toplevel_page_subaru-settings' !== $hook ) {
+		return;
+	}
+	wp_enqueue_media();
+	$js = <<<'JS'
+jQuery(function ($) {
+	$(document).on('click', '.sa-media-pick', function (e) {
+		e.preventDefault();
+		var btn = $(this), input = $('#' + btn.data('target')), kind = btn.data('kind');
+		var frame = wp.media({ title: btn.text(), button: { text: btn.text() }, library: { type: kind }, multiple: false });
+		frame.on('select', function () {
+			var file = frame.state().get('selection').first().toJSON();
+			input.val(file.url).trigger('change');
+			$('.sa-media-preview[data-for="' + btn.data('target') + '"]').attr('src', file.url);
+		});
+		frame.open();
+	});
+	$(document).on('click', '.sa-media-clear', function (e) {
+		e.preventDefault();
+		$('#' + $(this).data('target')).val('').trigger('change');
+	});
+});
+JS;
+	wp_add_inline_script( 'media-editor', $js );
+}
+add_action( 'admin_enqueue_scripts', 'subaru_settings_media_picker' );

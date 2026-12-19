@@ -29,6 +29,7 @@ function subaru_setting_defaults() {
 		'recipient_offer'      => SUBARU_DEFAULT_RECIPIENT,
 		'autoreply'            => 1,
 		'from_name'            => 'Subaru UAE – Al Khoory Automobiles',
+		'from_email'           => 'info@subaru-uae.com',
 		'whatsapp_number'      => '',
 		'whatsapp_message'     => 'Hello Subaru UAE, I would like more information.',
 		'cookie_notice'        => 1,
@@ -338,3 +339,38 @@ function subaru_is_elementor_page( $post_id = 0 ) {
 	}
 	return 'builder' === get_post_meta( $post_id, '_elementor_edit_mode', true );
 }
+
+/**
+ * Model picture for the "Our Range" menu and the brochure pop-up:
+ * Subaru Settings → Model images, else the bundled transparent cut-out.
+ *
+ * @param string $slug         Model slug (forester, crosstrek, wrx, brz).
+ * @param bool   $default_only Ignore the setting (used to preview the built-in picture).
+ * @return string URL or ''.
+ */
+function subaru_model_image_url( $slug, $default_only = false ) {
+	$custom = $default_only ? '' : (string) subaru_setting( 'model_image_' . $slug, '' );
+	if ( '' !== $custom ) {
+		return $custom;
+	}
+	if ( $slug && file_exists( SUBARU_DIR . '/assets/img/models/' . $slug . '-cutout.png' ) ) {
+		return SUBARU_URI . '/assets/img/models/' . $slug . '-cutout.png?v=' . SUBARU_VERSION;
+	}
+	return '';
+}
+
+/**
+ * Sender address for site emails (Subaru Settings → Email "from" address). WordPress's default
+ * would be wordpress@<domain>; only that default is replaced, so other plugins keep their own.
+ *
+ * @param string $email Address.
+ * @return string
+ */
+function subaru_mail_from_address( $email ) {
+	$from = (string) subaru_setting( 'from_email', '' );
+	if ( $from && is_email( $from ) && 0 === strpos( $email, 'wordpress@' ) ) {
+		return $from;
+	}
+	return $email;
+}
+add_filter( 'wp_mail_from', 'subaru_mail_from_address' );
