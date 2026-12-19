@@ -1,7 +1,7 @@
 # MBY Scaffolding: single page (Figma → WordPress/Elementor)
 
 Built from Figma `kWi8bkto4pMWooHOL7XEdH` (MBY, node 0:1). Content is supplemented from the MBY brochure (services, systems, contacts).
-Live: https://soharon.co.uk/mby/mby-scaffolding/ (page 7, Elementor Canvas template).
+Live: https://soharon.co.uk/mby/ (static front page = page 7 "MBY Scaffolding", Elementor Canvas template).
 
 ## Files
 - `src/*.html`: one file per section, in page order: hero, about, services, systems + sectors, process, projects, safety, CTA + footer.
