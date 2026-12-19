@@ -32,3 +32,8 @@ curl -u 'admin:<application password>' -X POST https://soharon.co.uk/mby/wp-json
   -H 'Content-Type: application/json' --data-binary @/tmp/put.json
 ```
 Then clear the Elementor cache (Elementor → Tools → Regenerate CSS).
+
+## Site identity
+- Site title: "MBY Scaffolding Contracting L.L.C"; tagline: "Support you can trust, heights you can reach."
+- Site icon: `assets/site-icon-512.png` (media ID 38), made by `node site-icon.js` (navy tile, Archivo Black Italic "MBY", hazard band).
+  WordPress uses it for the browser tab, bookmarks, the Apple touch icon and the Windows tile.
