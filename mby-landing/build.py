@@ -41,7 +41,7 @@ def scope(css, pre=':root '):
         elif 'kf' in depth:
             depth.append('r'); out.append(sel + '{')
         else:
-            keep = lambda p: p.split(' ')[0].split(':')[0] in ('html', 'body') or p.startswith(':root')
+            keep = lambda p: re.match(r'(html|body)(?![\w-])', p) or p.startswith((':root', '::'))
             parts = [p if keep(p) else pre + p for p in (x.strip() for x in re.split(r',(?![^()]*\))', head))]
             depth.append('r'); out.append(sel[:len(sel) - len(sel.lstrip())] + ','.join(parts) + '{')
         i = j + 1

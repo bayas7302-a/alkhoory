@@ -84,10 +84,20 @@
 
     /* ---- services: hover/focus a row → it opens, previous closes ---- */
     var rows = $$('.mby-srow');
-    function openRow(r) { rows.forEach(function (x) { x.classList.toggle('is-open', x === r); }); }
+    var swapT;
+    function openRow(r) {
+      var cur = rows.filter(function (x) { return x.classList.contains('is-open'); })[0];
+      if (cur === r) return;
+      clearTimeout(swapT);
+      rows.forEach(function (x) { x.classList.remove('is-closing'); });
+      function swap() { rows.forEach(function (x) { x.classList.remove('is-closing'); x.classList.toggle('is-open', x === r); }); }
+      if (!cur || reduce) return swap();
+      cur.classList.add('is-closing');
+      swapT = setTimeout(swap, 160);
+    }
     rows.forEach(function (r) {
       var t;
-      r.addEventListener('mouseenter', function () { if (!window.matchMedia('(hover:hover)').matches) return; clearTimeout(t); t = setTimeout(function () { openRow(r); }, 160); });
+      r.addEventListener('mouseenter', function () { if (!window.matchMedia('(hover:hover)').matches) return; clearTimeout(t); t = setTimeout(function () { openRow(r); }, 120); });
       r.addEventListener('mouseleave', function () { clearTimeout(t); });
       r.addEventListener('click', function (e) { if (!r.classList.contains('is-open')) { e.preventDefault(); openRow(r); } });
       r.addEventListener('focusin', function () { openRow(r); });
@@ -142,6 +152,7 @@
         b.addEventListener('click', function () {
           var f = b.getAttribute('data-f');
           $$('.mby-filters button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+          var bar = b.parentNode; if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft += b.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - b.offsetWidth) / 2;
           cards.forEach(function (c) { c.classList.toggle('is-hide', f !== 'all' && c.getAttribute('data-cat') !== f); });
           var v = vis(); if (v[0]) activate(v[0]); track.scrollLeft = 0; update();
         });
