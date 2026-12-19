@@ -82,25 +82,28 @@
       });
     }
 
-    /* ---- services: hover/focus a row → it opens, previous closes ---- */
-    var rows = $$('.mby-srow');
-    var swapT;
+    /* ---- services: one row is open; hovering (desktop) or tapping a row opens it.
+       While a row is animating, further hovers wait, so rows never chain-open as the layout moves. ---- */
+    var rows = $$('.mby-srow'), lockUntil = 0, lockT;
     function openRow(r) {
-      var cur = rows.filter(function (x) { return x.classList.contains('is-open'); })[0];
-      if (cur === r) return;
-      clearTimeout(swapT);
-      rows.forEach(function (x) { x.classList.remove('is-closing'); });
-      function swap() { rows.forEach(function (x) { x.classList.remove('is-closing'); x.classList.toggle('is-open', x === r); }); }
-      if (!cur || reduce) return swap();
-      cur.classList.add('is-closing');
-      swapT = setTimeout(swap, 160);
+      if (r.classList.contains('is-open')) return;
+      rows.forEach(function (x) {
+        var on = x === r; x.classList.toggle('is-open', on);
+        var b = $('.mby-srow__sum', x); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      lockUntil = Date.now() + 900;
+      clearTimeout(lockT);
+      lockT = setTimeout(function () { var h = rows.filter(function (x) { return x.matches(':hover'); })[0]; if (h && canHover()) openRow(h); }, 920);
     }
+    function canHover() { return window.matchMedia('(hover:hover) and (min-width:1025px)').matches; }
     rows.forEach(function (r) {
       var t;
-      r.addEventListener('mouseenter', function () { if (!window.matchMedia('(hover:hover)').matches) return; clearTimeout(t); t = setTimeout(function () { openRow(r); }, 120); });
+      r.addEventListener('mouseenter', function () {
+        if (!canHover()) return; clearTimeout(t);
+        t = setTimeout(function () { if (Date.now() >= lockUntil) openRow(r); }, 180);
+      });
       r.addEventListener('mouseleave', function () { clearTimeout(t); });
-      r.addEventListener('click', function (e) { if (!r.classList.contains('is-open')) { e.preventDefault(); openRow(r); } });
-      r.addEventListener('focusin', function () { openRow(r); });
+      var b = $('.mby-srow__sum', r); if (b) b.addEventListener('click', function () { openRow(r); });
     });
 
     /* ---- systems: meters fill when visible ---- */
