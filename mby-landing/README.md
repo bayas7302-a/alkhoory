@@ -40,7 +40,7 @@ Then clear the Elementor cache (Elementor → Tools → Regenerate CSS).
 
 ## Enquiry form (Contact Form 7)
 - Plugin: Contact Form 7, form ID 40 "MBY Enquiry". Its template, mail and messages are in `wp/cf7-form.json`.
-  - Mail goes to `admin@soharon.co.uk` while the site is a demo; change the recipient to `info@mby.ae` / `sales@mby.ae` at go-live.
+  - Mail goes to `admin@soharon.co.uk` while the site is a demo; change the recipient to `info@mbyuae.com` / `sales@mbyuae.com` at go-live.
 - To update the form through the REST API, add `"context":"save"` to the JSON, otherwise CF7 does not persist it:
   `POST /wp-json/contact-form-7/v1/contact-forms/40`.
 - On the page, an Elementor Shortcode widget (`.mby-cf7-src`) renders `[contact-form-7 id="40"]`, and `mby.js` moves the form into `#mbyFormSlot` in the "Request a free quote" card (`#quote`).
