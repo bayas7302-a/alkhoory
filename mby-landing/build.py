@@ -20,6 +20,14 @@ def asset(m):
 
 
 r = lambda p: re.sub(r'\{\{A\}\}/([A-Za-z0-9._-]+)', asset, open(os.path.join('src', p)).read())
+CF7 = '[contact-form-7 id="40" title="MBY Enquiry"]'  # form template: wp/cf7-form.json
+
+
+def html(name):
+    h = r(name)
+    if WP:  # the live form comes from Contact Form 7; drop the static preview form
+        h = re.sub(r'<!--FALLBACK-->.*?<!--/FALLBACK-->\n?', '', h, flags=re.S)
+    return h
 css, js = r('mby.css'), r('mby.js')
 
 
@@ -50,7 +58,7 @@ def scope(css, pre=':root '):
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;0,900;1,900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">')
-parts = {s: r(s + '.html') for s in SECTIONS}
+parts = {s: html(s + '.html') for s in SECTIONS}
 
 if not WP:
     html = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -70,6 +78,9 @@ else:
         'elements': [{'id': eid(i + 1), 'elType': 'widget', 'widgetType': 'html', 'isInner': False,
                       'settings': {'html': h, '_title': k}, 'elements': []} for i, (k, h) in enumerate(widgets)],
     }]
+    # Contact Form 7 rendered by a shortcode widget; mby.js moves the form into #mbyFormSlot
+    data[0]['elements'].insert(-1, {'id': 'mbycf7f', 'elType': 'widget', 'widgetType': 'shortcode', 'isInner': False,
+                                    'settings': {'shortcode': CF7, '_css_classes': 'mby-cf7-src', '_title': 'Enquiry form (CF7)'}, 'elements': []})
     os.makedirs('dist', exist_ok=True)
     json.dump(data, open('dist/elementor_data.json', 'w'))
     print('dist/elementor_data.json', [(k, len(h)) for k, h in widgets])

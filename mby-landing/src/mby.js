@@ -175,6 +175,22 @@
       });
     }
 
+    /* ---- enquiry form: move the Contact Form 7 form (Elementor shortcode widget) into the quote card ---- */
+    var slot = $('#mbyFormSlot'), cf = $('.mby-cf7-src .wpcf7');
+    if (slot && cf) {
+      slot.innerHTML = '';
+      slot.appendChild(cf);
+      var src = cf && $('.mby-cf7-src'); if (src) src.style.display = 'none';
+    }
+    // "Enquire" links preselect the service in the form
+    $$('[data-svc]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var sel = $('#quote select'); if (!sel) return;
+        var v = a.getAttribute('data-svc');
+        for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v || sel.options[i].text === v) { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', { bubbles: true })); break; }
+      });
+    });
+
     onScroll();
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();

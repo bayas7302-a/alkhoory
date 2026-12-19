@@ -37,3 +37,13 @@ Then clear the Elementor cache (Elementor → Tools → Regenerate CSS).
 - Site title: "MBY Scaffolding Contracting L.L.C"; tagline: "Support you can trust, heights you can reach."
 - Site icon: `assets/site-icon-512.png` (media ID 38), made by `node site-icon.js` (navy tile, Archivo Black Italic "MBY", hazard band).
   WordPress uses it for the browser tab, bookmarks, the Apple touch icon and the Windows tile.
+
+## Enquiry form (Contact Form 7)
+- Plugin: Contact Form 7, form ID 40 "MBY Enquiry". Its template, mail and messages are in `wp/cf7-form.json`.
+  - Mail goes to `admin@soharon.co.uk` while the site is a demo; change the recipient to `info@mby.ae` / `sales@mby.ae` at go-live.
+- To update the form through the REST API, add `"context":"save"` to the JSON, otherwise CF7 does not persist it:
+  `POST /wp-json/contact-form-7/v1/contact-forms/40`.
+- On the page, an Elementor Shortcode widget (`.mby-cf7-src`) renders `[contact-form-7 id="40"]`, and `mby.js` moves the form into `#mbyFormSlot` in the "Request a free quote" card (`#quote`).
+- `index.html` (local preview) shows a static copy of the form between `<!--FALLBACK-->` markers.
+  The `--wp` build removes that copy.
+- Links with `data-svc` (the service rows' arrow buttons) preselect the service in the form.

@@ -1,0 +1,24 @@
+{
+ "title": "MBY Enquiry",
+ "locale": "en_US",
+ "form": "<div class=\"mby-f mby-f--2\"><label class=\"mby-fld\"><span>Full name *</span>[text* your-name autocomplete:name placeholder \"Your name\"]</label><label class=\"mby-fld\"><span>Phone / WhatsApp *</span>[tel* your-phone autocomplete:tel placeholder \"+971 5X XXX XXXX\"]</label></div><div class=\"mby-f mby-f--2\"><label class=\"mby-fld\"><span>Email *</span>[email* your-email autocomplete:email placeholder \"you@company.com\"]</label><label class=\"mby-fld\"><span>Service needed *</span>[select* your-service first_as_label \"Choose a service\" \"Scaffolding erection & dismantle\" \"Scaffolding materials on rent\" \"Shutdown & maintenance\" \"Scaffolding manpower supply\" \"Not sure yet\"]</label></div><label class=\"mby-fld\"><span>Project details</span>[textarea your-message x4 placeholder \"Location, height, system and timeline, as much as you know\"]</label><div class=\"mby-f__foot\"><small>We reply within working hours. Your details are only used to answer this enquiry.</small><span class=\"mby-f__sub\">[submit class:mby-f__btn \"Send enquiry\"]</span></div>",
+ "mail": {
+  "active": true,
+  "subject": "[MBY website] [your-service] enquiry from [your-name]",
+  "sender": "MBY Website <wordpress@soharon.co.uk>",
+  "recipient": "admin@soharon.co.uk",
+  "body": "New enquiry from the MBY website\n\nName: [your-name]\nPhone / WhatsApp: [your-phone]\nEmail: [your-email]\nService needed: [your-service]\n\nProject details:\n[your-message]\n\n--\nSent from [_site_url] on [_date] at [_time]",
+  "additional_headers": "Reply-To: [your-email]",
+  "attachments": "",
+  "use_html": false,
+  "exclude_blank": false
+ },
+ "mail_2": {
+  "active": false
+ },
+ "messages": {
+  "mail_sent_ok": "Thank you! Your enquiry has been sent. Our team will contact you shortly.",
+  "mail_sent_ng": "Sorry, the message could not be sent. Please call us on +971 50 129 1988 or WhatsApp us.",
+  "validation_error": "Please check the highlighted fields and try again."
+ }
+}
