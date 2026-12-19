@@ -300,7 +300,24 @@ function subaru_map_locations() {
  * @return string
  */
 function subaru_location_map_shortcode() {
-	$locs = subaru_map_locations();
+	return subaru_location_map_html( subaru_map_locations() );
+}
+
+/**
+ * Location map markup, shared by [subaru_location_map] and the "Subaru Location Map" Elementor widget.
+ *
+ * @param array $locs Rows: name (button), query (Google Maps search: address or place name), dir (optional directions URL).
+ * @return string
+ */
+function subaru_location_map_html( $locs ) {
+	$locs = array_values(
+		array_filter(
+			(array) $locs,
+			static function ( $l ) {
+				return ! empty( $l['name'] ) && ! empty( $l['query'] );
+			}
+		)
+	);
 	if ( ! $locs ) {
 		return '';
 	}
@@ -308,21 +325,21 @@ function subaru_location_map_shortcode() {
 	$embed = function ( $q ) {
 		return 'https://maps.google.com/maps?q=' . rawurlencode( $q ) . '&z=15&output=embed';
 	};
-	$dir = function ( $q ) {
-		return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $q );
+	$dir = function ( $q, $custom = '' ) {
+		return '' !== trim( (string) $custom ) ? trim( (string) $custom ) : 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $q );
 	};
 	ob_start();
 	?>
 	<div class="sa-locmap" data-sa-locmap>
 		<div class="sa-locmap__tabs" role="group" aria-label="<?php esc_attr_e( 'Choose a location', 'subaru-alkhoory' ); ?>">
 			<?php foreach ( $locs as $i => $l ) : ?>
-				<button type="button" class="sa-locmap__tab" aria-pressed="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-embed="<?php echo esc_url( $embed( $l['query'] ) ); ?>" data-dir="<?php echo esc_url( $dir( $l['query'] ) ); ?>"><?php echo esc_html( $l['name'] ); ?></button>
+				<button type="button" class="sa-locmap__tab" aria-pressed="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-embed="<?php echo esc_url( $embed( $l['query'] ) ); ?>" data-dir="<?php echo esc_url( $dir( $l['query'], isset( $l['dir'] ) ? $l['dir'] : '' ) ); ?>"><?php echo esc_html( $l['name'] ); ?></button>
 			<?php endforeach; ?>
 		</div>
 		<div class="sa-locmap__frame">
 			<iframe src="<?php echo esc_url( $embed( $locs[0]['query'] ) ); ?>" title="<?php echo esc_attr( sprintf( /* translators: %s: location */ __( 'Map: %s', 'subaru-alkhoory' ), $locs[0]['name'] ) ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 		</div>
-		<a class="sa-btn sa-btn--outline sa-locmap__dir" href="<?php echo esc_url( $dir( $locs[0]['query'] ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Directions', 'subaru-alkhoory' ); ?></a>
+		<a class="sa-btn sa-btn--outline sa-locmap__dir" href="<?php echo esc_url( $dir( $locs[0]['query'], isset( $locs[0]['dir'] ) ? $locs[0]['dir'] : '' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Directions', 'subaru-alkhoory' ); ?></a>
 	</div>
 	<?php
 	return ob_get_clean();
