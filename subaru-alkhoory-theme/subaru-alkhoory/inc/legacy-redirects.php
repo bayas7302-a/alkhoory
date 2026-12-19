@@ -35,6 +35,8 @@ function subaru_legacy_redirect_target( $path ) {
 		'heritage2.html'           => '/subaru-safety/',
 		'news.html'                => '/newsroom/',
 		'sitemap.html'             => '/',
+		'privacypolicy.html'       => '/privacy-policy/',
+		'conditionsofuse.html'     => '/conditions-of-use/',
 	);
 	if ( isset( $exact[ $path ] ) ) {
 		return $exact[ $path ];
