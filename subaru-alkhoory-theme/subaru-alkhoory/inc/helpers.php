@@ -33,7 +33,7 @@ function subaru_setting_defaults() {
 		'whatsapp_number'      => '',
 		'whatsapp_message'     => 'Hello Subaru UAE, I would like more information.',
 		'cookie_notice'        => 1,
-		'cookie_text'          => 'We use cookies to improve your experience on our website. By continuing to browse, you agree to our use of cookies.',
+		'cookie_text'          => 'We use cookies to measure visits and improve our advertising. Choose Accept to allow them, or Decline to use the site with essential cookies only.',
 		'social_instagram'     => '',
 		'social_facebook'      => '',
 		'social_linkedin'      => '',

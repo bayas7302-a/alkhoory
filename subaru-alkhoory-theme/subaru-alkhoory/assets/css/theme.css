@@ -885,3 +885,8 @@ html, body { overflow-x: clip; }
 /* 21. v1.5.2 Subaru Video widget (Media Gallery films). */
 .sa-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: #000; object-fit: cover; }
 .sa-film--empty { display: grid; place-items: center; color: #c8d2e0; font: 600 15px/1.4 var(--font-body, sans-serif); }
+
+/* 22. v1.5.5 Cookie consent: Accept and Decline side by side, same size. */
+.sa-cookie__actions { flex: none; display: flex; gap: 10px; }
+:root .sa-cookie__actions .sa-btn { flex: 1 1 0; min-width: 116px; justify-content: center; }
+@media (max-width: 767px) { .sa-cookie__actions { width: 100%; } }

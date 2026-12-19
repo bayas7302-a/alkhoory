@@ -1028,22 +1028,42 @@
 		els.forEach(function (el) { revealIO.observe(el); });
 	}
 
+	/* Cookie consent: nothing from Google Tag Manager loads until Accept (see inc/tracking.php).
+	   The choice is remembered; any "Cookie settings" link (href containing #cookie-settings or #cookies) reopens the bar. */
 	function initCookie() {
 		var bar = $('.sa-cookie');
 		if (!bar) { return; }
-		var ok = false;
-		try { ok = !!w.localStorage.getItem('saCookieOk'); } catch (e) { ok = false; }
-		if (ok) { bar.remove(); return; }
-		setTimeout(function () {
+		var KEY = 'saConsent';
+		var choice = null;
+		try { choice = w.localStorage.getItem(KEY); } catch (e) { choice = null; }
+		function show() {
 			bar.hidden = false;
 			void bar.offsetWidth;
 			bar.classList.add('is-visible');
-		}, 1200);
-		$('.sa-cookie__ok', bar).addEventListener('click', function () {
-			try { w.localStorage.setItem('saCookieOk', '1'); } catch (e) { /* storage unavailable */ }
+		}
+		function hide() {
 			bar.classList.remove('is-visible');
-			setTimeout(function () { bar.remove(); }, 600);
+			setTimeout(function () { bar.hidden = true; }, 600);
+		}
+		function decide(value) {
+			if (w.saConsent) {
+				if (value === 'granted') { w.saConsent.grant(); } else { w.saConsent.deny(); }
+			} else {
+				try { w.localStorage.setItem(KEY, value); } catch (e) { /* storage unavailable */ }
+			}
+			hide();
+		}
+		$('.sa-cookie__ok', bar).addEventListener('click', function () { decide('granted'); });
+		$('.sa-cookie__no', bar).addEventListener('click', function () { decide('denied'); });
+		d.addEventListener('click', function (e) {
+			var a = e.target.closest && e.target.closest('a[href*="#cookie-settings"], a[href$="#cookies"]');
+			if (!a) { return; }
+			e.preventDefault();
+			show();
+			var btn = $('.sa-cookie__ok', bar);
+			if (btn) { setTimeout(function () { btn.focus(); }, 50); }
 		});
+		if (choice !== 'granted' && choice !== 'denied') { setTimeout(show, 1200); }
 	}
 
 	function initCopy() {

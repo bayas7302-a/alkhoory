@@ -97,10 +97,13 @@ $subaru_wa      = subaru_setting( 'whatsapp_number' );
 <?php endif; ?>
 
 <?php if ( subaru_setting( 'cookie_notice' ) ) : ?>
-	<div class="sa-cookie" role="region" aria-label="<?php esc_attr_e( 'Cookie notice', 'subaru-alkhoory' ); ?>" hidden>
+	<div class="sa-cookie" id="sa-cookie" role="dialog" aria-live="polite" aria-label="<?php esc_attr_e( 'Cookie settings', 'subaru-alkhoory' ); ?>" hidden>
 		<p><?php echo esc_html( subaru_setting( 'cookie_text' ) ); ?>
 			<a href="<?php echo esc_url( get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy Policy', 'subaru-alkhoory' ); ?></a></p>
-		<button type="button" class="sa-btn sa-btn--sm sa-cookie__ok"><?php esc_html_e( 'Accept', 'subaru-alkhoory' ); ?></button>
+		<div class="sa-cookie__actions">
+			<button type="button" class="sa-btn sa-btn--sm sa-btn--outline-light sa-cookie__no"><?php esc_html_e( 'Decline', 'subaru-alkhoory' ); ?></button>
+			<button type="button" class="sa-btn sa-btn--sm sa-cookie__ok"><?php esc_html_e( 'Accept', 'subaru-alkhoory' ); ?></button>
+		</div>
 	</div>
 <?php endif; ?>
 
