@@ -77,6 +77,11 @@ function subaru_settings_sanitize( $input ) {
 	$out['cookie_notice'] = empty( $input['cookie_notice'] ) ? 0 : 1;
 	$out['page_intro']   = empty( $input['page_intro'] ) ? 0 : 1;
 
+	$gtm             = isset( $input['gtm_id'] ) ? strtoupper( trim( (string) $input['gtm_id'] ) ) : '';
+	$out['gtm_id']   = preg_match( '/^GTM-[A-Z0-9]+$/', $gtm ) ? $gtm : '';
+	if ( '' !== $gtm && '' === $out['gtm_id'] && function_exists( 'add_settings_error' ) ) {
+		add_settings_error( SUBARU_OPTION, 'gtm_id', __( 'Google Tag Manager ID must look like GTM-XXXXXXX. It was not saved.', 'subaru-alkhoory' ) );
+	}
 	$out['recaptcha_site_key']   = isset( $input['recaptcha_site_key'] ) ? sanitize_text_field( $input['recaptcha_site_key'] ) : '';
 	$out['recaptcha_secret_key'] = isset( $input['recaptcha_secret_key'] ) ? sanitize_text_field( $input['recaptcha_secret_key'] ) : '';
 	$out['from_name']        = isset( $input['from_name'] ) ? sanitize_text_field( $input['from_name'] ) : '';
@@ -206,6 +211,13 @@ function subaru_settings_page() {
 				subaru_settings_field( 'autoreply', __( 'Customer auto-reply', 'subaru-alkhoory' ), __( 'Send a confirmation email to the customer', 'subaru-alkhoory' ), 'checkbox' );
 				subaru_settings_field( 'from_name', __( 'Email "from" name', 'subaru-alkhoory' ) );
 				subaru_settings_field( 'from_email', __( 'Email "from" address', 'subaru-alkhoory' ), __( 'The sender address on enquiry and auto-reply emails. Use an address on the site\'s own domain (e.g. info@subaru-uae.com). If emails still show another sender, the hosting mail server is replacing it: ask the host, or connect an SMTP plugin to this mailbox.', 'subaru-alkhoory' ), 'email' );
+				?>
+			</table>
+
+			<h2><?php esc_html_e( 'Tracking', 'subaru-alkhoory' ); ?></h2>
+			<table class="form-table" role="presentation">
+				<?php
+				subaru_settings_field( 'gtm_id', __( 'Google Tag Manager ID', 'subaru-alkhoory' ), __( 'e.g. GTM-XXXXXXX. Loads Google Tag Manager on every page for visitors (not for logged-in editors or in the Elementor editor). Analytics, Google Ads and Facebook are managed inside Tag Manager, so do not add their codes anywhere else. Leave empty on test/demo sites.', 'subaru-alkhoory' ) );
 				?>
 			</table>
 

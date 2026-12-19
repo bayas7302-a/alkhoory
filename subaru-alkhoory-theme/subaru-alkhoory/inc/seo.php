@@ -149,10 +149,11 @@ function subaru_meta_description() {
 				$desc = get_bloginfo( 'description' );
 			}
 			if ( ! $desc ) {
-				$text = wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
-				// Elementor pages start with the visual breadcrumb ("Home / Section / Page"): skip it.
-				$text = preg_replace( '/^\s*Home\s*(?:\/[^\/]{1,60}?)+?\s+(?=[A-Z])/u', '', $text );
-				$desc = wp_trim_words( $text, 28, '…' );
+				$desc = subaru_seo_elementor_intro( $post->ID );
+				if ( ! $desc ) {
+					$desc = subaru_seo_strip_breadcrumb( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), get_the_title( $post ) );
+				}
+				$desc = wp_trim_words( $desc, 28, '…' );
 			}
 		}
 	} elseif ( '' === $desc && ( is_category() || is_tax() ) ) {
@@ -166,6 +167,62 @@ function subaru_meta_description() {
 	}
 	$desc = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $desc ) ) );
 	return apply_filters( 'subaru_meta_description', $desc );
+}
+
+/**
+ * First real paragraph of an Elementor page (80+ characters), skipping the breadcrumb, small
+ * labels and headings at the top. Used when the page has no SEO description or excerpt.
+ *
+ * @param int $post_id Post ID.
+ * @return string
+ */
+function subaru_seo_elementor_intro( $post_id ) {
+	$data = json_decode( (string) get_post_meta( $post_id, '_elementor_data', true ), true );
+	if ( ! is_array( $data ) ) {
+		return '';
+	}
+	$stack = $data;
+	while ( $stack ) {
+		$el = array_shift( $stack );
+		if ( ! is_array( $el ) ) {
+			continue;
+		}
+		$type = isset( $el['widgetType'] ) ? $el['widgetType'] : ( isset( $el['elType'] ) ? $el['elType'] : '' );
+		if ( in_array( $type, array( 'e-paragraph', 'text-editor' ), true ) && ! empty( $el['settings'] ) ) {
+			$val = isset( $el['settings']['paragraph'] ) ? $el['settings']['paragraph'] : ( isset( $el['settings']['editor'] ) ? $el['settings']['editor'] : '' );
+			while ( is_array( $val ) && isset( $val['value'] ) ) {
+				$val = $val['value'];
+			}
+			$text = is_string( $val ) ? trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $val ), ENT_QUOTES, 'UTF-8' ) ) ) : '';
+			if ( strlen( $text ) >= 80 && false === strpos( $text, ' / ' ) ) {
+				return $text;
+			}
+		}
+		if ( ! empty( $el['elements'] ) && is_array( $el['elements'] ) ) {
+			$stack = array_merge( $el['elements'], $stack ); // Depth-first, in page order.
+		}
+	}
+	return '';
+}
+
+/**
+ * Last resort for non-Elementor content: drop a leading "Home / … /" breadcrumb trail.
+ *
+ * @param string $text  Plain page text.
+ * @param string $title Page title.
+ * @return string
+ */
+function subaru_seo_strip_breadcrumb( $text, $title ) {
+	$text = trim( preg_replace( '/\s+/', ' ', $text ) );
+	if ( 0 !== stripos( $text, 'Home' ) ) {
+		return $text;
+	}
+	$title = trim( wp_strip_all_tags( (string) $title ) );
+	$text  = trim( preg_replace( '#^Home(\s*/\s*[^/]{1,40}?)*\s*/\s*#u', '', $text ) );
+	if ( '' !== $title && 0 === stripos( $text, $title ) ) {
+		$text = trim( substr( $text, strlen( $title ) ) );
+	}
+	return $text;
 }
 
 /* -------------------------------------------------------------------------
@@ -199,6 +256,20 @@ function subaru_seo_robots( $robots ) {
 	return $robots;
 }
 add_filter( 'wp_robots', 'subaru_seo_robots', 20 );
+
+/**
+ * Author archives would reveal login usernames (e.g. /author/admin/) and duplicate the Newsroom:
+ * answer them with a real 404.
+ */
+function subaru_seo_disable_author_archives() {
+	if ( is_author() ) {
+		global $wp_query;
+		$wp_query->set_404();
+		status_header( 404 );
+		nocache_headers();
+	}
+}
+add_action( 'template_redirect', 'subaru_seo_disable_author_archives', 0 );
 
 /* -------------------------------------------------------------------------
  * Canonical links for listing pages (WordPress only prints them for single pages)

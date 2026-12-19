@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'SUBARU_DEFAULT_RECIPIENT', 'info@subaru-uae.com' );
-define( 'SUBARU_VERSION', '1.5.4' );
+define( 'SUBARU_VERSION', '1.5.5' );
 define( 'SUBARU_DIR', get_stylesheet_directory() );
 define( 'SUBARU_URI', get_stylesheet_directory_uri() );
 
@@ -21,7 +21,9 @@ $subaru_includes = array(
 	'inc/nav.php',           // Menu walker, fallbacks, mega menu.
 	'inc/customizer.php',    // Logo overrides, top bar text.
 	'inc/settings.php',      // "Subaru Settings" admin page.
-	'inc/contact-cards.php', // [subaru_contact_cards]: Contact page cards, edited in Subaru Settings.
+	'inc/contact-cards.php', // Contact page cards renderer (Elementor widget "Subaru Contact Cards").
+	'inc/tracking.php',      // Google Tag Manager (ID in Subaru Settings).
+	'inc/legacy-redirects.php', // 301s from the old static site's URLs (only when WordPress finds nothing).
 	'inc/enquiries.php',     // Enquiry CPT, admin columns, CSV export.
 	'inc/forms.php',         // Form rendering + AJAX handler.
 	'inc/shortcodes.php',    // [subaru_form] [subaru_posts] [subaru_showrooms] [subaru_anchor].

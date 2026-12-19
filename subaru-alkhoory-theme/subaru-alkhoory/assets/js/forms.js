@@ -181,6 +181,17 @@
 		render();
 	}
 
+	/**
+	 * Tell Google Tag Manager about a successful enquiry (only after the server confirmed it).
+	 * Event "form_submit" (the name the GTM container listens for), or "newsletter_signup" for the newsletter.
+	 * Only the form type is sent: never names, emails, phone numbers or messages.
+	 */
+	function pushFormEvent(form) {
+		var type = form.elements.sa_type ? String(form.elements.sa_type.value || '') : '';
+		w.dataLayer = w.dataLayer || [];
+		w.dataLayer.push({ event: type === 'newsletter' ? 'newsletter_signup' : 'form_submit', form_type: type });
+	}
+
 	function showSuccess(form, data) {
 		var box = d.createElement('div');
 		box.className = 'sa-form__success';
@@ -289,7 +300,7 @@
 					form.removeAttribute('aria-busy');
 					if (label) { label.textContent = labelText; }
 					var data = json && json.data ? json.data : {};
-					if (json && json.success) { showSuccess(form, data); return; }
+					if (json && json.success) { pushFormEvent(form); showSuccess(form, data); return; }
 					// A reCAPTCHA response can only be used once: ask for a fresh tick after any failed attempt.
 					if (w.grecaptcha && form.querySelector('.g-recaptcha')) { try { w.grecaptcha.reset(); } catch (e) { /* ignore */ } }
 					if (data.errors && data.errors.captcha && !form.elements.captcha) {
