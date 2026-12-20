@@ -4,7 +4,7 @@
 	background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
 	background-size:40px 40px;background-position:-1px -1px;
 	-webkit-mask-image:radial-gradient(62.5% 45.5% at 50% 50%,#000 0%,transparent 100%);mask-image:radial-gradient(62.5% 45.5% at 50% 50%,#000 0%,transparent 100%)}
-.s-footer__ribbon{position:absolute;left:640px;top:-260px;width:1100px;height:680px;opacity:.45}
+.s-footer__ribbon{position:absolute;left:44%;right:-2px;top:-260px;height:680px;opacity:.45;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(180deg,#000 55%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(180deg,#000 55%,transparent 100%);mask-composite:intersect}
 .s-footer__ribbon-img{width:100%;height:100%;object-fit:cover}
 .s-footer__veil{position:absolute;left:0;top:0;width:100%;height:1051px;background:linear-gradient(180deg,rgba(5,5,6,0) 0%,#050506 42%),linear-gradient(90deg,#050506 38%,rgba(5,5,6,0) 62%)}
 .s-footer__glow{position:absolute;left:50%;top:791px;width:900px;height:300px;margin-left:-450px;border-radius:50%;background:rgba(236,52,36,.25);filter:blur(100px)}
@@ -101,7 +101,7 @@ a.s-footer__ci:hover{color:#fff}
 	.s-footer__brand{width:100%}
 	.s-footer__bar{flex-direction:column-reverse;align-items:flex-start;gap:18px}
 	.s-footer__copy-r{font-size:11px;letter-spacing:.06em}
-	.s-footer__ribbon{left:10%;top:-200px;width:700px;height:440px}
+	.s-footer__ribbon{left:10%;top:-200px;height:440px}
 	.s-footer__mark{bottom:-12px}
 }
 @media (prefers-reduced-motion:reduce){

@@ -102,6 +102,7 @@ $soharon_lp_clients    = array(
 );
 ?>
 <section class="lp-sec lp-sec--light s-cases" id="case-studies" data-nav="case-studies" aria-labelledby="cases-title">
+	<span id="portfolio" class="lp-anchor" aria-hidden="true"></span>
 	<div class="s-cases__in">
 		<header class="s-cases__head">
 			<div class="s-cases__titlewrap">

@@ -7,7 +7,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 $soharon_lp_dock_items = array(
-	'portfolio'    => array( 'Portfolio', '#portfolio', 'portfolio' ),
 	'package'      => array( 'Package', '#package', 'package' ),
 	'get-quote'    => array( 'Get Quote', '#get-quote', 'get-quote' ),
 	'case-studies' => array( 'Case Studies', '#case-studies', 'case-studies' ),

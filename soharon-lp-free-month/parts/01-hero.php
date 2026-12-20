@@ -22,7 +22,6 @@ $soharon_lp_groups  = array(
 		<nav class="hnav" aria-label="Main" data-hnav>
 			<a class="hnav__logo" href="#top" aria-label="Soharon – back to top"><?php echo soharon_lp_icon( 'logo-soharon', array( 'class' => 'hnav__full' ) ); // phpcs:ignore ?><?php echo soharon_lp_icon( 'logo-s-mark', array( 'class' => 'hnav__mark' ) ); // phpcs:ignore ?></a>
 			<ul class="hnav__links">
-				<li><a href="#portfolio" data-link="portfolio">Portfolio</a></li>
 				<li><a href="#package" data-link="package">Package</a></li>
 				<li><a href="#get-quote" data-link="get-quote">Get Quote</a></li>
 				<li><a href="#case-studies" data-link="case-studies">Case Studies</a></li>

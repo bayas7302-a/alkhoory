@@ -44,7 +44,7 @@
 }
 
 /* narrow tablets: icon-only nav items so the dock fits (labels stay for screen readers) */
-@media (min-width:768px) and (max-width:999px){
+@media (min-width:768px) and (max-width:859px){
 	.dock__item{width:48px;height:48px;padding:0;justify-content:center;gap:0}
 	.dock__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 	.dock__dot{display:none}
