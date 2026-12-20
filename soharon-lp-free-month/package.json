@@ -1,0 +1,13 @@
+{
+  "name": "soharon-lp-free-month",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "preview": "PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8090 preview/router.php"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "sharp": "^0.34.0"
+  }
+}

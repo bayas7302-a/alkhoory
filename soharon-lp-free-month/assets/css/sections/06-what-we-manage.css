@@ -1,0 +1,90 @@
+/* 06 · What we manage (Figma 61:120) */
+.s-manage{display:flex;flex-direction:column;gap:56px;padding:110px 60px}
+.s-manage__head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.s-manage__title{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.s-manage__label{display:flex;align-items:center;gap:10px;font-family:var(--font-label);font-weight:500;font-size:13px;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;color:rgba(18,18,20,.85)}
+.s-manage__label svg{width:14px;height:14px}
+.s-manage__h{font-weight:300;font-size:60px;line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
+.s-manage__h .mline{display:block}
+@media (min-width:1200px){.s-manage__h .mline{white-space:nowrap}}
+.s-manage__lead{flex:0 1 470px;font-size:15px;line-height:1.7;color:#54595E}
+
+/* ---------- bento ---------- */
+.s-manage__bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mcard{position:relative;display:flex;flex-direction:column;gap:22px;min-height:403px;padding:10px 10px 30px;border-radius:30px;overflow:hidden;isolation:isolate;
+	background:#fff;border:1px solid rgba(153,64,51,.12);box-shadow:0 20px 50px rgba(51,26,20,.06);transition:translate .5s var(--ease-out),box-shadow .5s var(--ease-out)}
+.mcard--ai{min-height:452px}
+.mcard__visual{position:relative;flex:0 0 200px;height:200px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#FFF0EB,#F7F4F0)}
+.mcard__float{position:absolute;inset:0;will-change:transform}
+.mcard__img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+.mcard__text{display:flex;flex-direction:column;gap:12px;padding:0 18px}
+.mcard__title{display:flex;align-items:center;gap:12px;font-weight:500;font-size:21px;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+.mcard__ico{flex:0 0 34px;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(236,52,36,.08);border:1px solid rgba(236,52,36,.16)}
+.mcard__ico svg{width:17px;height:17px}
+.mcard__p{font-size:15px;line-height:1.65;color:#54595E}
+
+/* Google Ads – dark feature card spanning two columns */
+.mcard--google{grid-column:span 2;flex-direction:row;align-items:stretch;gap:28px;min-height:452px;padding:10px 10px 10px 34px;
+	background:#010000;border:1.2px solid rgba(255,112,97,.6);box-shadow:0 26px 70px -10px rgba(236,52,36,.2);color:#fff}
+.mcard--google .mcard__copy{flex:0 0 330px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:26px 0}
+.mcard__chip{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;border:1px solid rgba(255,140,120,.8);background:rgba(255,255,255,.06);
+	-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 20px rgba(236,52,36,.25)}
+.mcard__chip svg{width:24px;height:24px}
+.mcard--google .mcard__text{gap:14px;padding:0}
+.mcard__h{font-weight:500;font-size:32px;line-height:1.5;letter-spacing:-.015em;color:#fff}
+.mcard--google .mcard__p{line-height:1.7;color:rgba(255,255,255,.75)}
+.mcard__tags{display:flex;flex-wrap:wrap;gap:8px}
+.mcard__tags li{padding:7px 12px;border-radius:100px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);font-size:12px;line-height:1.5;color:rgba(255,255,255,.85)}
+.mcard--google .mcard__visual{flex:1 1 0;min-width:0;height:auto;background:rgba(255,255,255,.04)}
+.mcard--google .mcard__float{inset:auto 0 auto 0;top:17px;height:auto;aspect-ratio:1}
+
+/* float loop (3D images), phase per card */
+@media (prefers-reduced-motion:no-preference){
+	.mcard__float{animation:s-manage-float 5s ease-in-out infinite;animation-delay:var(--ph,0s)}
+}
+@keyframes s-manage-float{0%,100%{transform:translateY(-6px)}50%{transform:translateY(6px)}}
+.mcard__float .mcard__img{transform:scale(1.03)}
+@media (hover:hover) and (pointer:fine){
+	.mcard:hover{translate:0 -6px;box-shadow:0 30px 64px rgba(51,26,20,.12)}
+	.mcard--google:hover{box-shadow:0 34px 80px -10px rgba(236,52,36,.32)}
+	.mcard:hover .mcard__img{transform:scale(1.07)}
+}
+
+/* ---------- SEO add-on strip ---------- */
+.s-manage__seo{display:flex;align-items:center;gap:18px;padding:18px 28px 18px 18px;border-radius:24px;border:1px dashed rgba(153,64,51,.22);background:#fff;transition:border-color .3s,translate .4s var(--ease-out)}
+.s-manage__seo-ico{flex:0 0 48px;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid rgba(153,64,51,.12);background:linear-gradient(180deg,#FFF0EB,#F7F4F0)}
+.s-manage__seo-ico svg{width:22px;height:22px}
+.s-manage__seo-text{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px}
+.s-manage__seo-h{font-weight:500;font-size:20px;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+.s-manage__seo-p{font-size:15px;line-height:1.6;color:#54595E}
+.s-manage__seo-arrow{flex:0 0 44px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(18,18,20,.1);background:rgba(18,18,20,.04);transition:background-color .3s,color .3s,transform .4s var(--ease-out)}
+.s-manage__seo-arrow svg{width:18px;height:18px}
+@media (hover:hover) and (pointer:fine){
+	.s-manage__seo:hover{border-color:rgba(236,52,36,.45)}
+	.s-manage__seo:hover .s-manage__seo-arrow{background:var(--red);border-color:var(--red);transform:rotate(45deg)}
+	.s-manage__seo:hover .s-manage__seo-arrow svg path{stroke:#fff}
+}
+
+@media (max-width:1199px){
+	.s-manage{padding:88px 40px;gap:48px}
+	.s-manage__head{flex-direction:column;align-items:flex-start;gap:20px}
+	.s-manage__h{font-size:52px}
+	.s-manage__lead{flex:0 1 auto;max-width:560px}
+	.s-manage__bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+	.mcard--google{grid-column:1/-1}
+	.mcard--ai{min-height:403px}
+}
+@media (max-width:767px){
+	.s-manage{padding:64px 16px;gap:36px}
+	.s-manage__h{font-size:38px}
+	.s-manage__bento{grid-template-columns:minmax(0,1fr);gap:16px}
+	.mcard,.mcard--ai{min-height:0;border-radius:24px}
+	.mcard--google{flex-direction:column-reverse;padding:10px 10px 28px;gap:20px}
+	.mcard--google .mcard__copy{flex:0 0 auto;padding:0 14px;gap:18px}
+	.mcard--google .mcard__visual{flex:0 0 auto;height:280px}
+	.mcard--google .mcard__float{top:-20px}
+	.mcard__h{font-size:28px}
+	.mcard__text{padding:0 12px}
+	.s-manage__seo{align-items:flex-start;padding:18px}
+	.s-manage__seo-arrow{display:none}
+}

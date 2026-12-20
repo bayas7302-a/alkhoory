@@ -1,0 +1,144 @@
+<?php
+/**
+ * Plugin Name: Soharon LP – Free Digital Marketing 30 Days
+ * Description: Custom page template for the "Free Digital Marketing – 30 Days" landing page (Figma V3). Adds the "LP – Free Month (V3)" page template, the lead form endpoint and the case-studies REST endpoint.
+ * Version:     1.0.0
+ * Author:      Soharon Infotech
+ * Requires PHP: 7.4
+ * Text Domain: soharon-lp
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'SOHARON_LP_VERSION', '1.0.0' );
+define( 'SOHARON_LP_DIR', plugin_dir_path( __FILE__ ) );
+define( 'SOHARON_LP_URL', plugin_dir_url( __FILE__ ) );
+define( 'SOHARON_LP_TEMPLATE', 'soharon-lp-free-month.php' );
+
+require_once SOHARON_LP_DIR . 'inc/helpers.php';
+require_once SOHARON_LP_DIR . 'inc/case-studies.php';
+require_once SOHARON_LP_DIR . 'inc/lead-form.php';
+
+/* ------------------------------------------------------------------
+ * Page template registration (works with any theme).
+ * ------------------------------------------------------------------ */
+add_filter( 'theme_page_templates', function ( $templates ) {
+	$templates[ SOHARON_LP_TEMPLATE ] = 'LP – Free Month (V3)';
+	return $templates;
+} );
+
+add_filter( 'template_include', function ( $template ) {
+	if ( soharon_lp_is_template() ) {
+		return SOHARON_LP_DIR . 'templates/lp-free-month.php';
+	}
+	return $template;
+}, 99 );
+
+function soharon_lp_is_template() {
+	if ( ! is_singular( 'page' ) ) {
+		return false;
+	}
+	return get_page_template_slug( get_queried_object_id() ) === SOHARON_LP_TEMPLATE;
+}
+
+/* ------------------------------------------------------------------
+ * Assets: only on this template.
+ * ------------------------------------------------------------------ */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! soharon_lp_is_template() ) {
+		return;
+	}
+	$v   = SOHARON_LP_VERSION . '.' . (int) @filemtime( SOHARON_LP_DIR . 'assets/css/lp.css' );
+	$css = SOHARON_LP_URL . 'assets/css/lp.css';
+	wp_enqueue_style( 'soharon-lp', $css, array(), $v );
+
+	wp_enqueue_script( 'soharon-lp-gsap', SOHARON_LP_URL . 'assets/vendor/gsap.min.js', array(), '3.15.1', true );
+	wp_enqueue_script( 'soharon-lp-st', SOHARON_LP_URL . 'assets/vendor/ScrollTrigger.min.js', array( 'soharon-lp-gsap' ), '3.15.1', true );
+	wp_enqueue_script( 'soharon-lp-flip', SOHARON_LP_URL . 'assets/vendor/Flip.min.js', array( 'soharon-lp-gsap' ), '3.15.1', true );
+	wp_enqueue_script( 'soharon-lp', SOHARON_LP_URL . 'assets/js/lp.js', array( 'soharon-lp-gsap', 'soharon-lp-st', 'soharon-lp-flip' ), $v, true );
+	wp_localize_script( 'soharon-lp', 'LP_CFG', soharon_lp_js_config() );
+}, 20 );
+
+/**
+ * The template prints its own markup, so the theme / Elementor front-end
+ * styles are not needed. Tracking scripts (GTM, GA/Site Kit, Clarity, Meta
+ * pixel) are left untouched because they print through wp_head / wp_footer.
+ */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! soharon_lp_is_template() ) {
+		return;
+	}
+	global $wp_styles;
+	if ( empty( $wp_styles->queue ) ) {
+		return;
+	}
+	foreach ( $wp_styles->queue as $handle ) {
+		if ( preg_match( '/^(hello-elementor|elementor|e-|swiper|font-awesome|widget-|google-fonts|wp-block-library|classic-theme-styles|global-styles)/', $handle ) ) {
+			wp_dequeue_style( $handle );
+		}
+	}
+}, 999 );
+
+function soharon_lp_js_config() {
+	return array(
+		'rest'     => esc_url_raw( rest_url( 'soharon/v1/' ) ),
+		'nonce'    => wp_create_nonce( 'soharon_lp_lead' ),
+		'whatsapp' => 'https://wa.me/971551514803',
+		'year'     => (int) gmdate( 'Y' ),
+	);
+}
+
+/* Preload the hero image + main fonts for LCP. */
+add_action( 'wp_head', function () {
+	if ( ! soharon_lp_is_template() ) {
+		return;
+	}
+	echo '<link rel="preload" as="image" href="' . esc_url( soharon_lp_img_url( 'hero-ribbon' ) ) . '" fetchpriority="high">' . "\n";
+	foreach ( array( 'poppins-latin-300-normal', 'poppins-latin-500-normal' ) as $f ) {
+		echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url( SOHARON_LP_URL . 'assets/fonts/' . $f . '.woff2' ) . '">' . "\n";
+	}
+}, 2 );
+
+/* WP Rocket: never delay / combine this page's own JS (it drives the hero). */
+add_filter( 'rocket_delay_js_exclusions', function ( $list ) {
+	$list[] = 'soharon-lp-free-month/assets/';
+	$list[] = 'lp-js-flag';
+	return $list;
+} );
+add_filter( 'rocket_exclude_js', function ( $list ) {
+	$list[] = '/wp-content/plugins/soharon-lp-free-month/(.*).js';
+	return $list;
+} );
+
+/*
+ * Staging safety: every page using this template EXCEPT the live landing page
+ * (/lp/ae/digital-marketing-free-month/, ID 25265) is noindex, nofollow.
+ * Change the live ID with: add_filter( 'soharon_lp_live_page_id', fn() => 123 );
+ */
+function soharon_lp_is_staging() {
+	return soharon_lp_is_template() && (int) get_queried_object_id() !== (int) apply_filters( 'soharon_lp_live_page_id', 25265 );
+}
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( soharon_lp_is_staging() ) {
+		$robots['noindex']  = true;
+		$robots['nofollow'] = true;
+		unset( $robots['index'], $robots['follow'] );
+	}
+	return $robots;
+}, 99 );
+add_filter( 'rank_math/frontend/robots', function ( $robots ) {
+	if ( soharon_lp_is_staging() ) {
+		$robots['index']  = 'noindex';
+		$robots['follow'] = 'nofollow';
+	}
+	return $robots;
+}, 99 );
+
+/* Bust the case-study cache when one of the three post types changes. */
+add_action( 'save_post', function ( $post_id, $post ) {
+	if ( in_array( $post->post_type, array_values( soharon_lp_case_types() ), true ) ) {
+		soharon_lp_flush_case_cache();
+	}
+}, 10, 2 );
