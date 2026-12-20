@@ -31,12 +31,12 @@ $soharon_lp_mm_items = array(
 			<?php endforeach; ?>
 		</ul>
 		<div class="mmenu__contact" data-mm-in>
-			<a class="mmenu__ci lp-track-call"<?php echo soharon_lp_trk( 'call', 'menu' ); // phpcs:ignore ?> href="tel:+971551514803">+971 55 151 4803</a>
+			<a class="mmenu__ci lp-track-call"<?php echo soharon_lp_trk( 'call', 'menu' ); // phpcs:ignore ?> href="<?php echo esc_attr( soharon_lp_tel() ); ?>"><?php echo esc_html( soharon_lp_phone_display() ); ?></a>
 			<a class="mmenu__ci lp-track-email"<?php echo soharon_lp_trk( 'email', 'menu' ); // phpcs:ignore ?> href="mailto:info@soharon.com">info@soharon.com</a>
 		</div>
 		<div class="mmenu__cta" data-mm-in>
 			<?php echo soharon_lp_knob_button( 'Claim offer', array( 'size' => 'sm', 'href' => '#get-quote', 'class' => 'mmenu__claim lp-track-claim', 'attrs' => array( 'data-open-form' => '', 'data-mm-link' => '', 'id' => 'lp-claim-menu', 'data-track' => 'claim', 'data-track-loc' => 'menu' ) ) ); // phpcs:ignore ?>
-			<a class="mmenu__wa lp-track-whatsapp"<?php echo soharon_lp_trk( 'whatsapp', 'menu' ); // phpcs:ignore ?> href="https://wa.me/971551514803" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?php echo soharon_lp_icon( 'whatsapp-logo', array( 'current' => true ) ); // phpcs:ignore ?></a>
+			<a class="mmenu__wa lp-track-whatsapp"<?php echo soharon_lp_trk( 'whatsapp', 'menu' ); // phpcs:ignore ?> href="<?php echo esc_url( soharon_lp_wa() ); ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?php echo soharon_lp_icon( 'whatsapp-logo', array( 'current' => true ) ); // phpcs:ignore ?></a>
 		</div>
 	</div>
 </div>

@@ -42,7 +42,7 @@ $soharon_lp_socials = array(
 			</div>
 			<div class="s-footer__actions" data-reveal data-delay="0.3">
 				<?php echo soharon_lp_knob_button( 'Claim my free month', array( 'href' => '#get-quote', 'class' => 'lp-track-claim', 'attrs' => array( 'data-open-form' => '', 'id' => 'lp-claim-footer', 'data-track' => 'claim', 'data-track-loc' => 'footer' ) ) ); // phpcs:ignore ?>
-				<a class="s-footer__wa lp-track-whatsapp"<?php echo soharon_lp_trk( 'whatsapp', 'footer' ); // phpcs:ignore ?> href="https://wa.me/971551514803" target="_blank" rel="noopener"><?php echo soharon_lp_icon( 'whatsapp-logo', array( 'current' => true ) ); // phpcs:ignore ?><span>Chat on WhatsApp</span></a>
+				<a class="s-footer__wa lp-track-whatsapp"<?php echo soharon_lp_trk( 'whatsapp', 'footer' ); // phpcs:ignore ?> href="<?php echo esc_url( soharon_lp_wa() ); ?>" target="_blank" rel="noopener"><?php echo soharon_lp_icon( 'whatsapp-logo', array( 'current' => true ) ); // phpcs:ignore ?><span>Chat on WhatsApp</span></a>
 			</div>
 		</div>
 
@@ -56,9 +56,9 @@ $soharon_lp_socials = array(
 			<div class="s-footer__contact">
 				<p class="s-footer__h">Contact</p>
 				<ul class="s-footer__list">
-					<li><a class="s-footer__ci lp-track-call"<?php echo soharon_lp_trk( 'call', 'footer' ); // phpcs:ignore ?> href="tel:+971551514803"><span class="s-footer__chip"><?php echo soharon_lp_icon( 'footer-phone' ); // phpcs:ignore ?></span><span>+971 55 151 4803</span></a></li>
+					<li><a class="s-footer__ci lp-track-call"<?php echo soharon_lp_trk( 'call', 'footer' ); // phpcs:ignore ?> href="<?php echo esc_attr( soharon_lp_tel() ); ?>"><span class="s-footer__chip"><?php echo soharon_lp_icon( 'footer-phone' ); // phpcs:ignore ?></span><span><?php echo esc_html( soharon_lp_phone_display() ); ?></span></a></li>
 					<li><a class="s-footer__ci lp-track-email"<?php echo soharon_lp_trk( 'email', 'footer' ); // phpcs:ignore ?> href="mailto:info@soharon.com"><span class="s-footer__chip"><?php echo soharon_lp_icon( 'footer-mail' ); // phpcs:ignore ?></span><span>info@soharon.com</span></a></li>
-					<li><span class="s-footer__ci"><span class="s-footer__chip"><?php echo soharon_lp_icon( 'footer-pin' ); // phpcs:ignore ?></span><span>Mai Tower, Dubai, UAE</span></span></li>
+					<li><span class="s-footer__ci"><span class="s-footer__chip"><?php echo soharon_lp_icon( 'footer-pin' ); // phpcs:ignore ?></span><span><?php echo esc_html( SOHARON_LP_ADDRESS ); ?></span></span></li>
 				</ul>
 			</div>
 			<div class="s-footer__acc">

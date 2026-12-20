@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Soharon LP – Free Digital Marketing 30 Days
  * Description: Custom page template for the "Free Digital Marketing – 30 Days" landing page (Figma V3). Adds the "LP – Free Month (V3)" page template, the lead form endpoint and the case-studies REST endpoint.
- * Version:     1.0.13
+ * Version:     1.0.14
  * Author:      Soharon Infotech
  * Requires PHP: 7.4
  * Text Domain: soharon-lp
@@ -12,10 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOHARON_LP_VERSION', '1.0.13' );
+define( 'SOHARON_LP_VERSION', '1.0.14' );
 define( 'SOHARON_LP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SOHARON_LP_URL', plugin_dir_url( __FILE__ ) );
 define( 'SOHARON_LP_TEMPLATE', 'soharon-lp-free-month.php' );
+
 
 require_once SOHARON_LP_DIR . 'inc/helpers.php';
 require_once SOHARON_LP_DIR . 'inc/case-studies.php';
@@ -120,7 +121,7 @@ function soharon_lp_js_config() {
 	return array(
 		'rest'     => esc_url_raw( rest_url( 'soharon/v1/' ) ),
 		'nonce'    => wp_create_nonce( 'soharon_lp_lead' ),
-		'whatsapp' => 'https://wa.me/971551514803',
+		'whatsapp' => soharon_lp_wa(),
 		'thanks'   => esc_url_raw( apply_filters( 'soharon_lp_thanks_url', home_url( '/message-sent-dm-free-month/' ) ) ),
 		'year'     => (int) gmdate( 'Y' ),
 	);
@@ -185,8 +186,6 @@ add_action( 'save_post', function ( $post_id, $post ) {
  * - give its WhatsApp / call / e-mail links the same tracking attributes
  *   (id, lp-track-* class, data-track) and push the same dataLayer events.
  * ------------------------------------------------------------------ */
-define( 'SOHARON_LP_PHONE', '971551514803' );
-
 function soharon_lp_is_thanks_page() {
 	return is_page( apply_filters( 'soharon_lp_thanks_page', 'message-sent-dm-free-month' ) );
 }
@@ -239,7 +238,7 @@ add_action( 'template_redirect', function () {
 	ob_start(
 		function ( $html ) {
 			// visible text versions of the old number too
-			$html = str_replace( array( '+971 55 613 8232', '+971556138232', '055 613 8232' ), '+971 55 151 4803', $html );
+			$html = str_replace( array( '+971 55 613 8232', '+971556138232', '055 613 8232', '+971 55 151 4803', '+971551514803' ), soharon_lp_phone_display(), $html );
 			return soharon_lp_fix_contact_links( $html, 'thank-you' );
 		}
 	);

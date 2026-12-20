@@ -32,7 +32,7 @@
 	@media (hover:hover) and (pointer:fine){
 		.dock__item:hover{color:#fff}
 		.dock__item:hover .dock__ico{transform:translateY(-2px)}
-		.dock__home:hover,.dock__wa:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24)}
+		.dock__home:hover,.dock__call:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24)}
 	}
 	.dock__item:focus-visible,.dock__home:focus-visible,.dock__wa:focus-visible,.dock__gift:focus-visible{outline-offset:2px;border-radius:100px}
 
@@ -40,7 +40,10 @@
 	.dock__wa{display:grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:100px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:background-color .3s,border-color .3s}
 	.dock__wa .lp-ico{width:25px;height:25px}
 	.dock__claim.kbtn{flex:0 0 auto;padding:6px 22px 6px 6px;gap:12px}
-	.dock__gift,.dock__call{display:none}
+	.dock__gift{display:none}
+	.dock__call{display:grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:100px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:background-color .3s,border-color .3s}
+	.dock__call .lp-ico{width:21px;height:21px}
+	.dock__wa{background:#25D366;border-color:#25D366;box-shadow:0 0 12px rgba(37,211,102,.45)}
 }
 
 /* narrow tablets: icon-only nav items so the dock fits (labels stay for screen readers) */
@@ -64,7 +67,7 @@
 	.dock__call,.dock__wa{display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;border-radius:100px;color:#fff;transition:transform .3s var(--ease-out)}
 	.dock__call{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
 	.dock__call .lp-ico{width:17px;height:17px}
-	.dock__wa{background:#25D366;border:0}
+	.dock__wa{background:#25D366;border:0;box-shadow:0 0 10px rgba(37,211,102,.45)}
 	.dock__wa .lp-ico{width:19px;height:19px}
 	.dock__gift{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;border-radius:100px;color:#fff;
 		background:linear-gradient(90deg,#EC3424,#FF735C);box-shadow:0 0 8px rgba(255,77,51,.6);transition:transform .3s var(--ease-out),box-shadow .3s}

@@ -8,6 +8,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/* The one phone / WhatsApp number used everywhere (digits only, with country code). */
+if ( ! defined( 'SOHARON_LP_PHONE' ) ) {
+	define( 'SOHARON_LP_PHONE', '971551514803' );
+}
+/* Address shown in the footer. */
+if ( ! defined( 'SOHARON_LP_ADDRESS' ) ) {
+	define( 'SOHARON_LP_ADDRESS', 'C102, Compass Building, RAK, UAE' );
+}
+
+/** +971 55 151 4803 */
+function soharon_lp_phone_display() {
+	$d = SOHARON_LP_PHONE;
+	return '+' . substr( $d, 0, 3 ) . ' ' . substr( $d, 3, 2 ) . ' ' . substr( $d, 5, 3 ) . ' ' . substr( $d, 8 );
+}
+/** tel:+971551514803 */
+function soharon_lp_tel() {
+	return 'tel:+' . SOHARON_LP_PHONE;
+}
+/** https://wa.me/971551514803 */
+function soharon_lp_wa() {
+	return 'https://wa.me/' . SOHARON_LP_PHONE;
+}
+
 /** Include a section part from /parts. */
 function soharon_lp_part( $name, $args = array() ) {
 	$file = SOHARON_LP_DIR . 'parts/' . $name . '.php';
