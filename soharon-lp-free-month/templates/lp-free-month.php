@@ -45,6 +45,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 </div>
 <?php
 soharon_lp_part( 'dock' );
+soharon_lp_part( 'mmenu' );
 soharon_lp_part( 'case-popup' );
 wp_footer();
 ?>

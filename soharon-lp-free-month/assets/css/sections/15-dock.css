@@ -3,7 +3,7 @@
 
 @media (max-width:1199px){
 	/* keep the last content clear of the floating dock */
-	.lp-page{padding-bottom:110px}
+
 
 	.dock{position:fixed;z-index:90;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));margin-inline:auto;width:max-content;max-width:calc(100vw - 24px);
 		display:flex;align-items:center;gap:4px;padding:8px;border-radius:100px;
@@ -52,7 +52,7 @@
 
 /* mobile (Figma 119:168): icons only + red gift circle */
 @media (max-width:767px){
-	.lp-page{padding-bottom:100px}
+
 	.dock{gap:2px;padding:6px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 	.dock__home,.dock__gap,.dock__sep,.dock__wa,.dock__claim.kbtn{display:none}
 	.dock__items{gap:2px}

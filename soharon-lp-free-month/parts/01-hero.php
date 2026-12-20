@@ -31,7 +31,8 @@ $soharon_lp_groups  = array(
 			<div class="hnav__actions">
 				<a class="hnav__phone" href="tel:+971551514803">+971 55 151 4803</a>
 				<a class="hnav__wa" href="https://wa.me/971551514803" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?php echo soharon_lp_icon( 'whatsapp-logo', array( 'current' => true ) ); // phpcs:ignore ?></a>
-				<?php echo soharon_lp_knob_button( 'Claim offer', array( 'size' => 'sm', 'href' => '#get-quote', 'attrs' => array( 'data-open-form' => '' ) ) ); // phpcs:ignore ?>
+				<?php echo soharon_lp_knob_button( 'Claim offer', array( 'size' => 'sm', 'href' => '#get-quote', 'class' => 'hnav__claim', 'attrs' => array( 'data-open-form' => '' ) ) ); // phpcs:ignore ?>
+				<button type="button" class="hnav__menu" aria-label="Open menu" aria-controls="lp-mmenu" aria-expanded="false" data-mmenu-open><?php echo soharon_lp_icon( 'ui-menu', array( 'current' => true ) ); // phpcs:ignore ?></button>
 			</div>
 		</nav>
 	</div>

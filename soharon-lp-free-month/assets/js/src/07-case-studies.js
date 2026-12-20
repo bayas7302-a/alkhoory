@@ -74,6 +74,7 @@
 				from.panel.hidden = true;
 				LP.qa('.case', from.grid).forEach(function (c) { if (gsap) gsap.set(c, { clearProps: 'opacity,transform' }); });
 				to.panel.hidden = false;
+				w.requestAnimationFrame(function () { d.dispatchEvent(new CustomEvent('lp:cases-tab', { detail: { key: key } })); });
 				// cards of a grid that was hidden at boot: make sure the reveal CSS does not keep them invisible
 				to.grid.removeAttribute('data-reveal-stagger');
 				var cards = LP.qa('.case', to.grid);
