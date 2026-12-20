@@ -21,7 +21,7 @@
 		var marker = LP.q('.s-sat__marker', card);
 		var target = num ? parseFloat(num.getAttribute('data-count')) : 96;
 		card.classList.add('is-armed');
-		if (num) num.textContent = '0';
+		if (num && !LP.noCount) num.textContent = '0';
 
 		LP.io([num || card], function () {
 			var shown = 0;

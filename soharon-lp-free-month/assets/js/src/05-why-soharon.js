@@ -7,7 +7,7 @@
 		if (!list) return;
 		var stats = LP.qa('.wstat', list);
 		if (!LP.gsap || LP.reduced) { stats.forEach(function (s) { LP.q('.wstat__dash', s).classList.add('is-in'); }); return; }
-		stats.forEach(function (s) { LP.q('[data-count]', s).textContent = '0'; });
+		if (!LP.noCount) stats.forEach(function (s) { LP.q('[data-count]', s).textContent = '0'; });
 		LP.io([list], function () {
 			stats.forEach(function (s, i) {
 				var dash = LP.q('.wstat__dash', s);

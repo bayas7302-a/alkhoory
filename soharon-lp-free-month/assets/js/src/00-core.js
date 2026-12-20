@@ -24,6 +24,8 @@
 	LP.fine = mm('(hover: hover) and (pointer: fine)').matches;
 	LP.touch = !LP.fine;
 	LP.cfg = w.LP_CFG || {};
+	// numbers show their final value straight away (owner asked to drop the count-up); set false to bring it back
+	LP.noCount = true;
 	LP.q = function (s, r) { return (r || d).querySelector(s); };
 	LP.qa = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
 
@@ -155,7 +157,7 @@
 			target = p.value; dec = p.decimals; prefix = p.prefix; suffix = p.suffix; commas = p.commas;
 		}
 		var render = function (v) { node.textContent = prefix + fmt(v, dec, commas) + suffix; };
-		if (LP.reduced || !gsap || isNaN(target)) { render(target); return; }
+		if (LP.noCount || LP.reduced || !gsap || isNaN(target)) { render(target); if (opts.onComplete) opts.onComplete(); return; }
 		var o = { v: 0 };
 		render(0);
 		if (node._ct) node._ct.kill();
@@ -166,13 +168,13 @@
 		var els = LP.qa('[data-count]:not([data-count-manual]), [data-count-auto]', root).filter(function (el) { return !el._cnt; });
 		els.forEach(function (el) {
 			el._cnt = 1;
-			if (LP.reduced || !gsap) return;
+			if (LP.noCount || LP.reduced || !gsap) return;
 			if (el.hasAttribute('data-count')) {
 				var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
 				el.textContent = (el.getAttribute('data-prefix') || '') + (0).toFixed(dec);
 			}
 		});
-		if (LP.reduced || !gsap) return;
+		if (LP.noCount || LP.reduced || !gsap) return;
 		io(els, function (el) { LP.countUp(el); }, { threshold: 0.4 });
 	};
 
