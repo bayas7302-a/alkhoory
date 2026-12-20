@@ -106,7 +106,8 @@ npm run build            # lp.css + lp.js bundles, WebP images, dist/soharon-lp-
 
 - **Page frame (v1.0.7):** dark sections sit inside a 15px white frame on desktop and 8px on mobile; light sections run full width with no side gutter.
 - **Mobile type (v1.0.7):** paragraphs are 14px and plan feature lists 13.5px on mobile only; desktop sizes follow Figma.
-- **Mobile header (v1.0.7):** S mark on the left and a menu button on the right. The bar sticks when you scroll up and hides when you scroll down; the bottom dock stays. The menu opens as a card that grows from the button, with a margin around it, and fits the screen without scrolling.
+- **Mobile header (v1.0.8):** the hero nav scrolls away with the page. After that, a single floating menu button (top right) glides in on scroll up and out on scroll down. The menu is a plain card: four links, phone, email, Claim offer and WhatsApp.
+- **Google Ads card (mobile):** the image has a thin soft-red outline.
 - **Mobile case studies (v1.0.7):** each tab is a swipe carousel with prev/next buttons and a counter; more cards load as you reach the end.
 - **Fonts:** Draper is not used. The logo is the outlined vector from Figma; all headlines use Poppins (as the brief allows).
 - **Accent words** use the animated red gradient at SemiBold 600 per brief §4.3 (a few are Medium/Light or flat red in Figma). Exception: the thin "+" after numbers in Case studies and Industries stays light, as in Figma.

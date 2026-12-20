@@ -1,6 +1,6 @@
 /* 16 · Phone top bar + menu card.
-   - After scrolling, the hero nav becomes a small fixed bar (S mark + menu button) that
-     hides while scrolling down and comes back on scroll up.
+   - After the hero nav scrolls away, a lone floating menu button (top right) glides in on
+     scroll up and out on scroll down.
    - The menu button opens a card that blooms out of the button (clip-path circle),
      then its rows fade in top to bottom. Esc / backdrop / close / any link closes it. */
 (function (w, d) {
@@ -9,8 +9,10 @@
 	LP.ready(function () {
 		var nav = LP.q('[data-hnav]');
 		var root = LP.q('[data-mmenu]');
-		var btn = LP.q('[data-mmenu-open]');
+		var btns = LP.qa('[data-mmenu-open]');
+		var btn = btns[0];
 		if (!nav || !root || !btn) return;
+		function expanded(v) { btns.forEach(function (b) { b.setAttribute('aria-expanded', v); }); }
 		var gsap = LP.gsap;
 		var anim = !!gsap && !LP.reduced;
 		var mq = w.matchMedia('(max-width: 767px)');
@@ -18,27 +20,26 @@
 		var backdrop = LP.q('.mmenu__backdrop', root);
 		var hero = LP.q('.s-hero');
 
-		/* ---------- top bar: stick / hide on scroll down / show on scroll up ---------- */
-		var lastY = w.scrollY, stuck = false, hidden = false;
+		/* ---------- floating menu button: shows on scroll up once the hero nav is gone ---------- */
+		var fab = LP.q('[data-mfab]');
+		var lastY = w.scrollY, dirY = w.scrollY, shown = false;
+		function setFab(on) {
+			if (!fab || on === shown) return;
+			shown = on;
+			fab.classList.toggle('is-on', on);
+			fab.tabIndex = on ? 0 : -1;
+		}
 		function onScroll() {
 			var y = w.scrollY;
-			if (!mq.matches) {
-				if (stuck) { stuck = false; nav.classList.remove('is-mstuck', 'is-mhide'); }
-				lastY = y; return;
-			}
-			var on = y > (hero ? hero.offsetTop : 0) + 90;
-			if (on !== stuck) {
-				stuck = on;
-				nav.classList.toggle('is-mstuck', on);
-				if (on && anim) gsap.fromTo(nav, { yPercent: -120, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'power3.out', clearProps: 'transform,opacity' });
-				if (!on) { nav.classList.remove('is-mhide'); hidden = false; }
-			}
-			var dy = y - lastY;
-			if (Math.abs(dy) > 6) {
-				var h = stuck && dy > 0 && y > 300 && !isOpen;
-				if (h !== hidden) { hidden = h; nav.classList.toggle('is-mhide', h); }
-				lastY = y;
-			}
+			if (!mq.matches) { setFab(false); lastY = dirY = y; return; }
+			if (isOpen) { lastY = y; return; }
+			var past = nav.getBoundingClientRect().bottom < 0;
+			if (!past) { setFab(false); dirY = y; }
+			else if (y > lastY) { if (y - dirY > 10) setFab(false); }
+			else if (y < lastY) { if (dirY - y > 10) setFab(true); }
+			// remember where the current direction started
+			if ((y > lastY && dirY > lastY) || (y < lastY && dirY < lastY)) dirY = lastY;
+			lastY = y;
 		}
 		var tick = false;
 		w.addEventListener('scroll', function () { if (!tick) { tick = true; w.requestAnimationFrame(function () { tick = false; onScroll(); }); } }, { passive: true });
@@ -57,9 +58,8 @@
 			isOpen = true;
 			lastFocus = d.activeElement;
 			root.hidden = false;
-			btn.setAttribute('aria-expanded', 'true');
+			expanded('true');
 			d.documentElement.style.overflow = 'hidden';
-			nav.classList.remove('is-mhide'); hidden = false;
 			box.focus({ preventScroll: true });
 			LP.track('lp_menu_open', {});
 			if (!anim) return;
@@ -78,7 +78,7 @@
 		function close(instant) {
 			if (!isOpen) return;
 			isOpen = false;
-			btn.setAttribute('aria-expanded', 'false');
+			expanded('false');
 			d.documentElement.style.overflow = '';
 			var done = function () { root.hidden = true; if (gsap) gsap.set([box, backdrop].concat(items()), { clearProps: 'all' }); };
 			if (tl) tl.kill();
@@ -93,7 +93,7 @@
 			}
 			if (!instant && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 		}
-		btn.addEventListener('click', function () { if (isOpen) close(); else open(); });
+		btns.forEach(function (b) { b.addEventListener('click', function () { if (isOpen) close(); else { btn = b; open(); } }); });
 		LP.qa('[data-mmenu-close]', root).forEach(function (el) { el.addEventListener('click', function () { close(); }); });
 		// links: close first (capture), then the page's own handlers scroll to the section
 		root.addEventListener('click', function (e) {

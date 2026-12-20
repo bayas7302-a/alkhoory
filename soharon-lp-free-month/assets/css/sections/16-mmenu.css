@@ -1,5 +1,5 @@
 /* 16 · Phone top bar + menu (≤767px). Larger screens keep the desktop nav / tablet dock. */
-.hnav__menu,.mmenu{display:none}
+.hnav__menu,.mmenu,.mfab{display:none}
 @media (max-width:767px){
 	.hnav .hnav__claim{display:none}
 	.hnav__menu{display:grid;place-items:center;flex:0 0 auto;width:46px;height:46px;border-radius:50%;color:#fff;
@@ -8,49 +8,44 @@
 	.hnav__menu:active{transform:scale(.94)}
 	.hnav__menu[aria-expanded="true"]{background:var(--red);border-color:var(--red)}
 
-	/* after scrolling: a small bar with the S mark and the menu button; hides while scrolling down */
-	.hnav.is-mstuck{position:fixed;z-index:95;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;height:60px;padding:6px 6px 6px 6px;
-		background:rgba(14,14,17,.88);border-color:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
-		box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .45s var(--ease-out),opacity .45s var(--ease-out)}
-	.hnav.is-mstuck.is-mhide{transform:translateY(calc(-100% - 20px));opacity:0}
-	.hnav.is-mstuck .hnav__logo{display:grid;place-items:center;width:48px;height:48px;border-radius:100px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
-	.hnav.is-mstuck .hnav__full{position:absolute;opacity:0;pointer-events:none;width:0}
-	.hnav.is-mstuck .hnav__mark{position:static;margin:0;opacity:1;transform:translateX(.5px);width:40px;height:22px}
-	.admin-bar .hnav.is-mstuck{top:54px}
+	/* after scrolling: only a floating menu button (top right). Hidden while scrolling down,
+	   glides back in on scroll up. Separate element, so the page never jumps. */
+	.mfab{position:fixed;z-index:95;top:calc(12px + env(safe-area-inset-top,0px));right:12px;display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;color:#fff;cursor:pointer;
+		background:rgba(14,14,17,.82);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+		box-shadow:0 10px 24px rgba(0,0,0,.28);transform:translate3d(0,calc(-100% - 28px),0);opacity:0;pointer-events:none;will-change:transform;
+		transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .45s ease,background-color .3s,border-color .3s}
+	.mfab.is-on{transform:translate3d(0,0,0);opacity:1;pointer-events:auto}
+	.mfab .lp-ico{width:22px;height:22px}
+	.mfab[aria-expanded="true"]{background:var(--red);border-color:var(--red)}
+	.admin-bar .mfab{top:58px}
 
 	/* menu card */
 	.mmenu{position:fixed;inset:0;z-index:1100;display:block}
 	.mmenu[hidden]{display:none}
 	.mmenu__backdrop{position:absolute;inset:0;background:rgba(5,5,8,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-	.mmenu__box{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;gap:14px;
-		padding:12px 12px 16px;border-radius:28px;background:linear-gradient(180deg,#151517,#0B0B0D);border:1px solid rgba(255,112,97,.35);color:#fff;outline:0;
-		box-shadow:0 30px 60px -12px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.3);overflow:hidden;transform-origin:var(--mx,100%) var(--my,0px)}
-	.mmenu__box::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:200px;border-radius:50%;background:rgba(236,52,36,.28);filter:blur(60px);pointer-events:none}
-	.mmenu__top{position:relative;display:flex;align-items:center;justify-content:space-between}
-	.mmenu__home{display:grid;place-items:center;width:48px;height:48px;border-radius:100px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
-	.mmenu__smark{width:40px;height:22px}
-	.mmenu__close{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff}
-	.mmenu__close svg{width:20px;height:20px}
-	.mmenu__links{position:relative;display:flex;flex-direction:column;gap:4px}
-	.mmenu__link{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;font-weight:400;font-size:20px;line-height:1.3;letter-spacing:-.01em;color:rgba(255,255,255,.88);
-		transition:background-color .25s,color .25s}
-	.mmenu__link.is-active,.mmenu__link:active{background:rgba(255,255,255,.08);color:#fff}
-	.mmenu__ico{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#FF7061}
-	.mmenu__ico .lp-ico{width:22px;height:22px}
-	.mmenu__arrow{margin-left:auto;color:rgba(255,255,255,.4);display:grid}
-	.mmenu__link.is-active .mmenu__arrow{color:var(--coral)}
-	.mmenu__contact{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
-	.mmenu__ci{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.8)}
-	.mmenu__ci svg{width:18px;height:18px}
-	.mmenu__cta{position:relative;display:flex;align-items:center;gap:10px}
+	.mmenu__box{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;gap:18px;
+		padding:14px 22px 22px;border-radius:28px;background:#111113;border:1px solid rgba(255,255,255,.1);color:#fff;outline:0;
+		box-shadow:0 30px 60px -12px rgba(0,0,0,.6);overflow:hidden;transform-origin:var(--mx,100%) var(--my,0px)}
+	.mmenu__top{display:flex;align-items:center;justify-content:space-between;margin-right:-10px}
+	.mmenu__label{font-family:var(--font-label);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+	.mmenu__close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.07);border:0;color:#fff}
+	.mmenu__close svg{width:18px;height:18px}
+	.mmenu__links{display:flex;flex-direction:column}
+	.mmenu__links li+li{border-top:1px solid rgba(255,255,255,.08)}
+	.mmenu__link{position:relative;display:flex;align-items:center;gap:10px;padding:14px 0;font-weight:400;font-size:22px;line-height:1.25;letter-spacing:-.01em;color:rgba(255,255,255,.72);transition:color .25s}
+	.mmenu__link::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);opacity:0;transition:opacity .25s}
+	.mmenu__link.is-active,.mmenu__link:active{color:#fff}
+	.mmenu__link.is-active::after{opacity:1}
+	.mmenu__contact{display:flex;flex-direction:column;gap:6px}
+	.mmenu__ci{font-size:14px;color:rgba(255,255,255,.55)}
+	.mmenu__cta{display:flex;align-items:center;gap:10px}
 	.mmenu__claim.kbtn{flex:1 1 auto;justify-content:flex-start}
 	.mmenu__wa{display:grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#25D366;color:#fff}
 	.mmenu__wa .lp-ico{width:24px;height:24px}
 }
 @media (max-width:767px) and (max-height:640px){
-	.mmenu__link{padding:8px 12px;font-size:18px}
-	.mmenu__ico{flex-basis:34px;width:34px;height:34px}
-	.mmenu__box{gap:10px}
+	.mmenu__link{padding:10px 0;font-size:20px}
+	.mmenu__box{gap:12px}
 }
 /* the floating dock covers the end of the page: give the footer room instead of a white strip */
 @media (max-width:1199px){

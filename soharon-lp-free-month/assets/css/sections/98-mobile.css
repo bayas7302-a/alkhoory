@@ -27,7 +27,7 @@
 	.s-why__veil{display:none}
 
 	/* What we manage: Google Ads card gets a soft red edge */
-	.mcard--google{border:1px solid rgba(255,112,97,.45)}
+	.mcard--google .mcard__visual::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;border:1px solid rgba(255,112,97,.5);pointer-events:none}
 
 	/* SEO add-on: icon + title on one row, the text starts under them at the left edge */
 	.s-manage__seo{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px 14px;padding:16px}
