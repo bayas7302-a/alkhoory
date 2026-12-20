@@ -21,6 +21,8 @@ const { chromium } = require('playwright');
 		await page.evaluate(async () => {
 			const h = document.body.scrollHeight;
 			for (let y = 0; y < h; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+			await new Promise((r) => setTimeout(r, 1500));
+			window.scrollTo(0, 0);
 		});
 	}
 	if (sel !== 'full') {
