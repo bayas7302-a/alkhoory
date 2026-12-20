@@ -29,7 +29,8 @@ $soharon_lp_dock_items = array(
 	</ul>
 	<span class="dock__pill" aria-hidden="true" data-dock-pill></span>
 	<span class="dock__sep" aria-hidden="true"></span>
-	<a class="dock__wa" href="https://wa.me/971551514803" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?php echo soharon_lp_icon( 'whatsapp-logo', array( 'current' => true ) ); // phpcs:ignore ?></a>
-	<?php echo soharon_lp_knob_button( 'Claim offer', array( 'size' => 'sm', 'href' => '#get-quote', 'class' => 'dock__claim', 'attrs' => array( 'data-open-form' => '' ) ) ); // phpcs:ignore ?>
-	<a class="dock__gift" href="#get-quote" data-open-form aria-label="Claim offer – get my free month"><?php echo soharon_lp_icon( 'ui-gift' ); // phpcs:ignore ?></a>
+	<a class="dock__call lp-track-call"<?php echo soharon_lp_trk( 'call', 'dock' ); // phpcs:ignore ?> href="tel:+971551514803" aria-label="Call +971 55 151 4803"><?php echo soharon_lp_icon( 'footer-phone', array( 'current' => true ) ); // phpcs:ignore ?></a>
+	<a class="dock__wa lp-track-whatsapp"<?php echo soharon_lp_trk( 'whatsapp', 'dock' ); // phpcs:ignore ?> href="https://wa.me/971551514803" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?php echo soharon_lp_icon( 'whatsapp-logo', array( 'current' => true ) ); // phpcs:ignore ?></a>
+	<?php echo soharon_lp_knob_button( 'Claim offer', array( 'size' => 'sm', 'href' => '#get-quote', 'class' => 'dock__claim lp-track-claim', 'attrs' => array( 'data-open-form' => '', 'id' => 'lp-claim-dock', 'data-track' => 'claim', 'data-track-loc' => 'dock' ) ) ); // phpcs:ignore ?>
+	<a class="dock__gift lp-track-claim"<?php echo soharon_lp_trk( 'claim', 'dock-gift' ); // phpcs:ignore ?> href="#get-quote" data-open-form aria-label="Claim offer – get my free month"><?php echo soharon_lp_icon( 'ui-gift' ); // phpcs:ignore ?></a>
 </nav>

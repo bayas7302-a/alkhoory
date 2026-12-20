@@ -45,7 +45,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 			</div>
 			<div class="cpop__foot">
-				<?php echo soharon_lp_knob_button( 'Get results like this', array( 'href' => '#get-quote', 'class' => 'cpop__cta', 'attrs' => array( 'data-open-form' => '', 'data-cpop-cta' => '' ) ) ); // phpcs:ignore ?>
+				<?php echo soharon_lp_knob_button( 'Get results like this', array( 'href' => '#get-quote', 'class' => 'cpop__cta lp-track-claim', 'attrs' => array( 'data-open-form' => '', 'data-cpop-cta' => '', 'id' => 'lp-claim-case-popup', 'data-track' => 'claim', 'data-track-loc' => 'case-popup' ) ) ); // phpcs:ignore ?>
 				<div class="cpop__nav">
 					<button type="button" class="cpop__btn cpop__prev" data-cpop-prev aria-label="Previous case study"><?php echo soharon_lp_icon( 'popup-chevron' ); // phpcs:ignore ?></button>
 					<p class="cpop__pager" aria-live="polite"><span data-f="pos">01</span> / <span data-f="total">01</span></p>

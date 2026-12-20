@@ -68,3 +68,6 @@ function soharon_lp_preview_cases( $tab ) {
 	}
 	return isset( $data[ $tab ] ) ? $data[ $tab ] : array();
 }
+if ( ! function_exists( 'sanitize_title' ) ) {
+	function sanitize_title( $s ) { return trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( $s ) ), '-' ); }
+}

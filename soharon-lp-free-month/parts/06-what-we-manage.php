@@ -52,7 +52,7 @@ $soharon_lp_small = array(
 		<?php endforeach; ?>
 	</ul>
 
-	<a class="s-manage__seo" href="#get-quote" data-open-form data-reveal>
+	<a class="s-manage__seo lp-track-claim"<?php echo soharon_lp_trk( 'claim', 'seo' ); // phpcs:ignore ?> href="#get-quote" data-open-form data-reveal>
 		<span class="s-manage__seo-ico" aria-hidden="true"><?php echo soharon_lp_icon( 'manage-globe' ); // phpcs:ignore ?></span>
 		<span class="s-manage__seo-text">
 			<span class="s-manage__seo-h">SEO (paid add-on)</span>

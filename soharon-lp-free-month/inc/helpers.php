@@ -130,6 +130,14 @@ function soharon_lp_knob( $args = array() ) {
  * Primary "knob" button (the pill with the knob on the left).
  * $args: href, tag (a|button), theme (dark|light), size (sm 40 | md 50), class, attrs (array), icon
  */
+/**
+ * Click-tracking attributes: id="lp-{type}-{place}" data-track="{type}" data-track-loc="{place}".
+ * Types: whatsapp, call, email, claim. Pair with the class lp-track-{type}.
+ */
+function soharon_lp_trk( $type, $loc ) {
+	return ' id="' . esc_attr( 'lp-' . $type . '-' . $loc ) . '" data-track="' . esc_attr( $type ) . '" data-track-loc="' . esc_attr( $loc ) . '"';
+}
+
 function soharon_lp_knob_button( $label, $args = array() ) {
 	$a = array_merge(
 		array(

@@ -41,7 +41,7 @@ $soharon_lp_count_html = str_replace( 'data-count=', 'data-count-manual data-cou
 			</div>
 			<div class="s-sat__action" data-reveal data-delay="0.2">
 				<p class="s-sat__proof"><?php echo soharon_lp_icon( 'stars', array( 'label' => '5 stars', 'class' => 's-sat__stars' ) ); // phpcs:ignore ?><span>Trusted by 300+ clients around UAE</span></p>
-				<?php echo soharon_lp_knob_button( 'Claim my free month', array( 'href' => '#get-quote', 'attrs' => array( 'data-open-form' => '' ) ) ); // phpcs:ignore ?>
+				<?php echo soharon_lp_knob_button( 'Claim my free month', array( 'href' => '#get-quote', 'class' => 'lp-track-claim', 'attrs' => array( 'data-open-form' => '', 'id' => 'lp-claim-satisfaction', 'data-track' => 'claim', 'data-track-loc' => 'satisfaction' ) ) ); // phpcs:ignore ?>
 			</div>
 		</div>
 

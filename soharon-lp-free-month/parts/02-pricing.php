@@ -108,9 +108,12 @@ $soharon_lp_acc = 1;
 					array(
 						'href'  => '#get-quote',
 						'theme' => $soharon_lp_dark ? 'dark' : 'light',
-						'class' => 'kbtn--icon pcard__knob',
+						'class' => 'kbtn--icon pcard__knob lp-track-claim',
 						'attrs' => array(
 							'data-open-form' => '',
+							'id'             => 'lp-claim-plan-' . sanitize_title( $soharon_lp_p['name'] ),
+							'data-track'     => 'claim',
+							'data-track-loc' => 'plan-' . sanitize_title( $soharon_lp_p['name'] ),
 							'aria-label'     => 'Claim the ' . $soharon_lp_p['name'] . ' plan – first month free',
 						),
 					)
@@ -133,7 +136,7 @@ $soharon_lp_acc = 1;
 	<div class="s-pricing__foot">
 		<p class="s-pricing__note" data-reveal>SEO is available as a paid add-on and is <strong>not part of the free month</strong>. Not sure which plan fits? Get a free review and we will recommend the right platform and plan for your business and budget.</p>
 
-		<a class="s-pricing__help" href="https://wa.me/971551514803" target="_blank" rel="noopener" data-reveal data-pricing-help>
+		<a class="s-pricing__help lp-track-whatsapp"<?php echo soharon_lp_trk( 'whatsapp', 'pricing' ); // phpcs:ignore ?> href="https://wa.me/971551514803" target="_blank" rel="noopener" data-reveal data-pricing-help>
 			<span class="s-pricing__help-text">
 				<span class="s-pricing__help-title">We’re happy to answer all of your concerns about how we can generate leads for you.</span>
 				<span class="s-pricing__help-sub">All plan prices exclude the ad budget, which you pay directly to Google or Meta.</span>

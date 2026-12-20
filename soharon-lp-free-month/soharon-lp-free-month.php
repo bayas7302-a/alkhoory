@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Soharon LP – Free Digital Marketing 30 Days
  * Description: Custom page template for the "Free Digital Marketing – 30 Days" landing page (Figma V3). Adds the "LP – Free Month (V3)" page template, the lead form endpoint and the case-studies REST endpoint.
- * Version:     1.0.9
+ * Version:     1.0.10
  * Author:      Soharon Infotech
  * Requires PHP: 7.4
  * Text Domain: soharon-lp
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOHARON_LP_VERSION', '1.0.9' );
+define( 'SOHARON_LP_VERSION', '1.0.10' );
 define( 'SOHARON_LP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SOHARON_LP_URL', plugin_dir_url( __FILE__ ) );
 define( 'SOHARON_LP_TEMPLATE', 'soharon-lp-free-month.php' );
@@ -178,3 +178,83 @@ add_action( 'save_post', function ( $post_id, $post ) {
 		soharon_lp_flush_case_cache();
 	}
 }, 10, 2 );
+
+/* ------------------------------------------------------------------
+ * Thank-you page (/message-sent-dm-free-month/, built in Elementor):
+ * - make every phone / WhatsApp link use the landing page number
+ * - give its WhatsApp / call / e-mail links the same tracking attributes
+ *   (id, lp-track-* class, data-track) and push the same dataLayer events.
+ * ------------------------------------------------------------------ */
+define( 'SOHARON_LP_PHONE', '971551514803' );
+
+function soharon_lp_is_thanks_page() {
+	return is_page( apply_filters( 'soharon_lp_thanks_page', 'message-sent-dm-free-month' ) );
+}
+
+/** Replace other UAE numbers in wa.me / tel: links and add tracking attributes to contact links. */
+function soharon_lp_fix_contact_links( $html, $loc ) {
+	$phone = SOHARON_LP_PHONE;
+	$seen  = array();
+	return preg_replace_callback(
+		'/<a\s[^>]*href=("|\')([^"\']*)\1[^>]*>/i',
+		function ( $m ) use ( $phone, $loc, &$seen ) {
+			$tag  = $m[0];
+			$href = $m[2];
+			if ( preg_match( '#(wa\.me/|api\.whatsapp\.com/send\?phone=|whatsapp://send\?phone=)\+?(\d+)#i', $href ) ) {
+				$type = 'whatsapp';
+				$tag  = preg_replace( '#(wa\.me/|phone=)\+?971\d{9}#i', '${1}' . $phone, $tag );
+			} elseif ( 0 === stripos( $href, 'tel:' ) ) {
+				$type = 'call';
+				$tag  = preg_replace( '#tel:[+\d\s-]+#i', 'tel:+' . $phone, $tag );
+			} elseif ( 0 === stripos( $href, 'mailto:' ) ) {
+				$type = 'email';
+			} else {
+				return $tag;
+			}
+			if ( false !== strpos( $tag, 'data-track=' ) ) {
+				return $tag;
+			}
+			$n          = isset( $seen[ $type ] ) ? $seen[ $type ] + 1 : 1;
+			$seen[ $type ] = $n;
+			$id         = 'lp-' . $type . '-' . $loc . ( $n > 1 ? '-' . $n : '' );
+			$extra      = ' data-track="' . $type . '" data-track-loc="' . esc_attr( $loc ) . '"';
+			if ( ! preg_match( '/\sid=/i', $tag ) ) {
+				$extra .= ' id="' . esc_attr( $id ) . '"';
+			}
+			if ( preg_match( '/\sclass=("|\')/i', $tag ) ) {
+				$tag = preg_replace( '/\sclass=("|\')/i', ' class=$1lp-track-' . $type . ' ', $tag, 1 );
+			} else {
+				$extra .= ' class="lp-track-' . $type . '"';
+			}
+			return preg_replace( '/^<a\s/i', '<a' . $extra . ' ', $tag );
+		},
+		$html
+	);
+}
+
+add_action( 'template_redirect', function () {
+	if ( ! soharon_lp_is_thanks_page() ) {
+		return;
+	}
+	ob_start(
+		function ( $html ) {
+			// visible text versions of the old number too
+			$html = str_replace( array( '+971 55 613 8232', '+971556138232', '055 613 8232' ), '+971 55 151 4803', $html );
+			return soharon_lp_fix_contact_links( $html, 'thank-you' );
+		}
+	);
+} );
+
+add_action( 'wp_footer', function () {
+	if ( ! soharon_lp_is_thanks_page() ) {
+		return;
+	}
+	?>
+<script>
+(function(){var E={whatsapp:'whatsapp_click',call:'call_click',email:'email_click',claim:'claim_offer_click'};
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-track]');if(!el)return;
+var t=el.getAttribute('data-track');window.dataLayer=window.dataLayer||[];
+window.dataLayer.push({event:E[t]||t+'_click',click_location:el.getAttribute('data-track-loc')||'',click_id:el.id||''});},true);})();
+</script>
+	<?php
+}, 99 );

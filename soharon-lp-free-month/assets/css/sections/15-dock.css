@@ -40,7 +40,7 @@
 	.dock__wa{display:grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:100px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:background-color .3s,border-color .3s}
 	.dock__wa .lp-ico{width:25px;height:25px}
 	.dock__claim.kbtn{flex:0 0 auto;padding:6px 22px 6px 6px;gap:12px}
-	.dock__gift{display:none}
+	.dock__gift,.dock__call{display:none}
 }
 
 /* narrow tablets: icon-only nav items so the dock fits (labels stay for screen readers) */
@@ -50,21 +50,26 @@
 	.dock__dot{display:none}
 }
 
-/* mobile (Figma 119:168): icons only + red gift circle */
+/* mobile: compact dock – 4 section icons | call + WhatsApp | red gift (claim offer) */
 @media (max-width:767px){
-
-	.dock{gap:2px;padding:6px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
-	.dock__home,.dock__gap,.dock__sep,.dock__wa,.dock__claim.kbtn{display:none}
-	.dock__items{gap:2px}
-	.dock__item{width:48px;height:48px;padding:0;justify-content:center;gap:0}
-	.dock__ico{width:25px;height:25px}
+	.dock{gap:2px;padding:5px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+	.dock__home,.dock__gap,.dock__claim.kbtn{display:none}
+	.dock__items{gap:0}
+	.dock__item{width:40px;height:40px;padding:0;justify-content:center;gap:0}
+	.dock__ico{width:21px;height:21px}
 	.dock__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 	.dock__dot{display:none}
 	.dock__pill{border-color:transparent}
-	.dock__gift{display:grid;place-items:center;flex:0 0 auto;width:52px;height:52px;margin-left:2px;border-radius:100px;color:#fff;
+	.dock__sep{flex-basis:1px;height:22px;margin:0 3px}
+	.dock__call,.dock__wa{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;border-radius:100px;color:#fff;transition:transform .3s var(--ease-out)}
+	.dock__call{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+	.dock__call .lp-ico{width:19px;height:19px}
+	.dock__wa{background:#25D366;border:0}
+	.dock__wa .lp-ico{width:21px;height:21px}
+	.dock__gift{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;margin-left:3px;border-radius:100px;color:#fff;
 		background:linear-gradient(90deg,#EC3424,#FF735C);box-shadow:0 0 8px rgba(255,77,51,.6);transition:transform .3s var(--ease-out),box-shadow .3s}
-	.dock__gift .lp-ico{width:25px;height:25px}
-	.dock__gift:active{transform:scale(.94)}
+	.dock__gift .lp-ico{width:21px;height:21px}
+	.dock__gift:active,.dock__call:active,.dock__wa:active{transform:scale(.94)}
 }
 
 @media (prefers-reduced-motion:reduce){

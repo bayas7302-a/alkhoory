@@ -65,6 +65,21 @@ Attach it to the existing Google Ads Conversion Tracking tag (and a GA4 `generat
 - Change recipients: `SOHARON_LP_LEAD_TO` in `inc/lead-form.php`.
 - After a successful submit the slider shows a tick and the visitor goes straight to `/message-sent-dm-free-month/` (about 0.7 s), like the old page. The `lead_submit` dataLayer event fires first. The e-mail is sent right after the visitor gets the answer, so SMTP never slows the form down; the lead is saved before that. Change the URL with the `soharon_lp_thanks_url` filter.
 
+### Click tracking (v1.0.10)
+
+Every WhatsApp, call, e-mail and claim-offer link has an `id`, a class and data attributes, and pushes a dataLayer event when clicked:
+
+| Type | Class | dataLayer event | ids |
+|---|---|---|---|
+| WhatsApp | `lp-track-whatsapp` | `whatsapp_click` | `lp-whatsapp-nav`, `-pricing`, `-footer`, `-dock`, `-menu`, `-form-thanks`, `-thank-you` |
+| Call | `lp-track-call` | `call_click` | `lp-call-nav`, `-footer`, `-dock`, `-menu`, `-thank-you` |
+| E-mail | `lp-track-email` | `email_click` | `lp-email-footer`, `-menu` |
+| Claim offer | `lp-track-claim` | `claim_offer_click` | `lp-claim-nav`, `-hero`, `-plan-starter`, `-plan-growth`, `-plan-pro`, `-seo`, `-satisfaction`, `-footer`, `-dock`, `-dock-gift`, `-menu`, `-case-popup` |
+
+Each event also carries `click_location` (e.g. `dock`) and `click_id`. In GTM: Trigger → Custom Event, event name `whatsapp_click` (and so on); use Data Layer Variables `click_location` / `click_id` if you want the place in the report. A Click trigger on Click Classes contains `lp-track-whatsapp` works too.
+
+The thank-you page (`/message-sent-dm-free-month/`, Elementor) is handled by the plugin as well: its WhatsApp / Call buttons are switched to +971 55 151 4803 and get `lp-whatsapp-thank-you` / `lp-call-thank-you` with the same events.
+
 ## 7. Case studies (automatic)
 
 Pulled from the existing post types — nothing to maintain on the page:
