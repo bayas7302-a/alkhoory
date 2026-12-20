@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Soharon LP – Free Digital Marketing 30 Days
  * Description: Custom page template for the "Free Digital Marketing – 30 Days" landing page (Figma V3). Adds the "LP – Free Month (V3)" page template, the lead form endpoint and the case-studies REST endpoint.
- * Version:     1.0.14
+ * Version:     1.0.15
  * Author:      Soharon Infotech
  * Requires PHP: 7.4
  * Text Domain: soharon-lp
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOHARON_LP_VERSION', '1.0.14' );
+define( 'SOHARON_LP_VERSION', '1.0.15' );
 define( 'SOHARON_LP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SOHARON_LP_URL', plugin_dir_url( __FILE__ ) );
 define( 'SOHARON_LP_TEMPLATE', 'soharon-lp-free-month.php' );
@@ -34,8 +34,21 @@ add_filter( 'template_include', function ( $template ) {
 	if ( soharon_lp_is_template() ) {
 		return SOHARON_LP_DIR . 'templates/lp-free-month.php';
 	}
+	if ( soharon_lp_is_thanks_template() ) {
+		return SOHARON_LP_DIR . 'templates/thank-you.php';
+	}
 	return $template;
 }, 99 );
+
+/** The thank-you page is rendered by the plugin (shorter text, responsive layout). */
+function soharon_lp_is_thanks_template() {
+	return function_exists( 'soharon_lp_is_thanks_page' ) && soharon_lp_is_thanks_page() && apply_filters( 'soharon_lp_thanks_template', true );
+}
+
+/** Any page whose markup this plugin prints itself. */
+function soharon_lp_is_own_page() {
+	return soharon_lp_is_template() || soharon_lp_is_thanks_template();
+}
 
 function soharon_lp_is_template() {
 	if ( ! is_singular( 'page' ) ) {
@@ -48,6 +61,10 @@ function soharon_lp_is_template() {
  * Assets: only on this template.
  * ------------------------------------------------------------------ */
 add_action( 'wp_enqueue_scripts', function () {
+	if ( soharon_lp_is_thanks_template() ) {
+		wp_enqueue_style( 'soharon-lp-thanks', SOHARON_LP_URL . 'assets/css/thanks.css', array(), SOHARON_LP_VERSION . '.' . (int) @filemtime( SOHARON_LP_DIR . 'assets/css/thanks.css' ) );
+		return;
+	}
 	if ( ! soharon_lp_is_template() ) {
 		return;
 	}
@@ -83,7 +100,7 @@ function soharon_lp_keep_style( $handle ) {
 }
 
 function soharon_lp_only_own_styles() {
-	if ( ! soharon_lp_is_template() ) {
+	if ( ! soharon_lp_is_own_page() ) {
 		return;
 	}
 	global $wp_styles;
@@ -99,7 +116,7 @@ function soharon_lp_only_own_styles() {
 add_action( 'wp_print_styles', 'soharon_lp_only_own_styles', 1 );
 add_action( 'wp_print_footer_scripts', 'soharon_lp_only_own_styles', 1 );
 add_action( 'wp_enqueue_scripts', function () {
-	if ( soharon_lp_is_template() ) {
+	if ( soharon_lp_is_own_page() ) {
 		wp_dequeue_style( 'global-styles' );
 		wp_dequeue_style( 'classic-theme-styles' );
 		wp_dequeue_style( 'wp-block-library' );
@@ -111,7 +128,7 @@ add_action( 'wp_enqueue_scripts', function () {
  * page footer. They are not part of this design: render them empty here.
  */
 add_filter( 'elementor/frontend/builder_content_data', function ( $data, $post_id ) {
-	if ( soharon_lp_is_template() && 'popup' === get_post_meta( $post_id, '_elementor_template_type', true ) ) {
+	if ( soharon_lp_is_own_page() && 'popup' === get_post_meta( $post_id, '_elementor_template_type', true ) ) {
 		return array();
 	}
 	return $data;
@@ -201,7 +218,7 @@ function soharon_lp_fix_contact_links( $html, $loc ) {
 			$href = $m[2];
 			if ( preg_match( '#(wa\.me/|api\.whatsapp\.com/send\?phone=|whatsapp://send\?phone=)\+?(\d+)#i', $href ) ) {
 				$type = 'whatsapp';
-				$tag  = preg_replace( '#(wa\.me/|phone=)\+?971\d{9}#i', '${1}' . $phone, $tag );
+				$tag  = preg_replace( '#href=("|\')[^"\']*\1#i', 'href="' . esc_url( soharon_lp_wa() ) . '"', $tag, 1 );
 			} elseif ( 0 === stripos( $href, 'tel:' ) ) {
 				$type = 'call';
 				$tag  = preg_replace( '#tel:[+\d\s-]+#i', 'tel:+' . $phone, $tag );

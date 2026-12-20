@@ -26,9 +26,14 @@ function soharon_lp_phone_display() {
 function soharon_lp_tel() {
 	return 'tel:+' . SOHARON_LP_PHONE;
 }
-/** https://wa.me/971551514803 */
+/* Message pre-typed in WhatsApp for every WhatsApp button (LP + thank-you page). */
+if ( ! defined( 'SOHARON_LP_WA_TEXT' ) ) {
+	define( 'SOHARON_LP_WA_TEXT', "Hi, I saw your digital marketing 1 month free offer and I'd like to know more details." );
+}
+
+/** https://wa.me/971551514803?text=Hi%2C%20I%20saw%20… */
 function soharon_lp_wa() {
-	return 'https://wa.me/' . SOHARON_LP_PHONE;
+	return 'https://wa.me/' . SOHARON_LP_PHONE . '?text=' . rawurlencode( SOHARON_LP_WA_TEXT );
 }
 
 /** Include a section part from /parts. */

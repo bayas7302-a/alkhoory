@@ -105,7 +105,7 @@ function soharon_lp_handle_lead( WP_REST_Request $req ) {
 	foreach ( $choices as $k => $allowed ) {
 		$v = isset( $p[ $k ] ) ? sanitize_text_field( $p[ $k ] ) : '';
 		if ( ! in_array( $v, $allowed, true ) ) {
-			$errors[ $k ] = 'Please choose one.';
+			$errors[ $k ] = 'Please choose one option';
 		}
 		$fields[ $k ] = $v;
 	}
@@ -118,10 +118,11 @@ function soharon_lp_handle_lead( WP_REST_Request $req ) {
 		'Phone'                 => '+971 ' . $phone,
 		'UAE trade licence'     => $fields['licence'],
 		'Monthly ad budget'     => 'AED ' . $fields['budget'],
-		'Start'                 => $fields['start'],
-		'Page'                  => esc_url_raw( isset( $p['page'] ) ? $p['page'] : '' ),
-		'UTM / click IDs'       => sanitize_text_field( isset( $p['utm'] ) ? $p['utm'] : '' ),
-		'Submitted (Asia/Dubai)' => wp_date( 'Y-m-d H:i', null, new DateTimeZone( 'Asia/Dubai' ) ),
+		'When to start'         => $fields['start'],
+		'Website'               => 'Not asked on this form',
+		'Page URL'              => esc_url_raw( isset( $p['page'] ) ? $p['page'] : '' ),
+		'UTM / query string'    => ( isset( $p['utm'] ) && '' !== $p['utm'] ) ? sanitize_text_field( $p['utm'] ) : '(none)',
+		'Date & time (Dubai)'   => wp_date( 'j M Y, g:i A', null, new DateTimeZone( 'Asia/Dubai' ) ),
 		'IP'                    => $ip,
 	);
 
@@ -130,7 +131,7 @@ function soharon_lp_handle_lead( WP_REST_Request $req ) {
 		$table .= '<tr><th align="left" style="background:#f6f6f7;border:1px solid #e5e5e8;color:#54595F;font-weight:600;width:190px">' . esc_html( $label ) . '</th><td style="border:1px solid #e5e5e8;color:#121214">' . esc_html( $val ) . '</td></tr>';
 	}
 	$table .= '</table>';
-	$html   = '<div style="font-family:Arial,sans-serif"><h2 style="color:#EC3424;font-size:18px;margin:0 0 14px">New lead – Free Month landing page</h2>' . $table . '</div>';
+	$html   = '<div style="font-family:Arial,sans-serif"><h2 style="color:#EC3424;font-size:18px;margin:0 0 14px">New Lead – Free Digital Marketing Month</h2>' . $table . '</div>';
 
 	wp_insert_post(
 		array(
@@ -151,11 +152,15 @@ function soharon_lp_handle_lead( WP_REST_Request $req ) {
 			} elseif ( function_exists( 'litespeed_finish_request' ) ) {
 				litespeed_finish_request();
 			}
+			// To: only the two addresses in SOHARON_LP_LEAD_TO. No CC / BCC.
 			wp_mail(
 				SOHARON_LP_LEAD_TO,
-				'New lead: ' . $name . ' (Free Month LP)',
+				'New Lead – Free Digital Marketing Month – ' . $name,
 				$html,
-				array( 'Content-Type: text/html; charset=UTF-8' )
+				array(
+					'Content-Type: text/html; charset=UTF-8',
+					'Reply-To: ' . get_bloginfo( 'name' ) . ' <' . get_option( 'admin_email' ) . '>',
+				)
 			);
 		},
 		0

@@ -102,7 +102,10 @@
 html:not(.lp-seg-js) .seg__opt input:checked+span{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
 .lead__err{display:none;font-size:12px;line-height:1.4;color:#FF8A78}
 .is-invalid .lead__err{display:block}
-.is-invalid .lead__input,.is-invalid .seg{border-color:rgba(255,111,98,.7)}
+.is-invalid .lead__input,.is-invalid .seg{border-color:#EC3424}
+.lead__choice.is-invalid .seg{box-shadow:0 0 0 1px #EC3424,0 0 14px rgba(236,52,36,.25)}
+.lead__choice.is-invalid .lead__legend{color:#FF6F5E}
+.lead__choice .lead__err{margin-top:6px;color:#FF6F5E;font-weight:500}
 .lead__formerr{display:none;font-size:13px;color:#FF8A78;text-align:center}
 .lead__formerr.is-on{display:block}
 .lead__form[hidden]{display:none}

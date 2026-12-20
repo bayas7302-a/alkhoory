@@ -1,0 +1,34 @@
+/* Thank-you page (/message-sent-dm-free-month/) – dark card, red glow, Poppins. */
+@font-face{font-family:"Poppins";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/poppins-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/poppins-latin-500-normal.woff2) format("woff2")}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:#2a2a2c;overflow-x:hidden}
+.lp-ty-body{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.ty{min-height:100vh;min-height:100dvh;padding:15px;display:flex}
+.ty__card{position:relative;isolation:isolate;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:32px;background:#000;padding:64px 24px}
+.ty__glow{position:absolute;z-index:-1;left:50%;top:50%;width:min(720px,120vw);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+	background:radial-gradient(closest-side,rgba(236,52,36,.55),rgba(160,20,14,.28) 45%,rgba(0,0,0,0) 100%);pointer-events:none}
+.ty__glow--top{top:0;left:30%;width:min(520px,90vw);background:radial-gradient(closest-side,rgba(255,120,110,.35),rgba(0,0,0,0) 100%)}
+.ty__inner{width:100%;max-width:720px;text-align:center}
+.ty__title{margin:0;font-weight:400;font-size:clamp(34px,6vw,64px);line-height:1.15;letter-spacing:-.02em}
+.ty__emoji{font-size:.9em}
+.ty__sub{margin:18px 0 0;font-weight:500;font-size:clamp(18px,2.4vw,26px);line-height:1.35;color:#fff}
+.ty__line{margin:12px auto 0;max-width:560px;font-size:clamp(14px,1.6vw,17px);line-height:1.6;color:rgba(255,255,255,.75)}
+.ty__btns{margin-top:32px;display:flex;flex-wrap:nowrap;justify-content:center;gap:12px}
+.ty__btn{display:inline-flex;align-items:center;justify-content:center;flex:0 1 160px;min-width:0;padding:14px 16px;white-space:nowrap;border-radius:100px;font-weight:500;font-size:15px;line-height:1.3;color:#fff;text-decoration:none;
+	transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,filter .3s}
+.ty__btn--wa{background:linear-gradient(90deg,#EC3424,#FF8A78);box-shadow:0 8px 24px rgba(236,52,36,.35)}
+.ty__btn--call{background:linear-gradient(90deg,#6b6b70,#9a9aa0);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.ty__btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.ty__btn:focus-visible{outline:2px solid #FF8A78;outline-offset:3px}
+@media (max-width:767px){
+	.ty{padding:8px}
+	.ty__card{border-radius:24px;padding:56px 24px}
+}
+/* too narrow for the pair: stack them, centred, up to 320px wide */
+@media (max-width:339px){
+	.ty__btns{flex-direction:column;align-items:center}
+	.ty__btn{flex:none;width:100%;max-width:320px}
+}
+@media (prefers-reduced-motion:reduce){.ty__btn{transition:none}}

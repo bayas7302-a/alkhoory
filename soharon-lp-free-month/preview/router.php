@@ -27,6 +27,17 @@ if ( preg_match( '#^/wp-json/soharon/v1/(.+)$#', $uri, $m ) ) {
 	return true;
 }
 
+if ( preg_match( '#^/message-sent-dm-free-month/?$#', $uri ) ) {
+	require __DIR__ . '/wp-stubs.php';
+	require SOHARON_LP_DIR . 'inc/helpers.php';
+	ob_start();
+	include SOHARON_LP_DIR . 'templates/thank-you.php';
+	$h = ob_get_clean();
+	$h = preg_replace( '#<link[^>]+lp\.css[^>]*>#', '', $h );
+	echo str_replace( '</head>', '<link rel="stylesheet" href="/assets/css/thanks.css">' . "\n</head>", $h );
+	return true;
+}
+
 if ( '/' === $uri || '/index.html' === $uri ) {
 	require __DIR__ . '/render.php';
 	return true;

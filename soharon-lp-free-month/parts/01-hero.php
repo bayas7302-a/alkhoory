@@ -7,9 +7,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 $soharon_lp_choices = soharon_lp_lead_choices();
 $soharon_lp_groups  = array(
-	'licence' => array( 'Do you have a UAE trade licence?', 'Mainland' ),
-	'budget'  => array( 'Monthly ad budget', '2k – 5k' ),
-	'start'   => array( 'When do you want to start?', 'This week' ),
+	'licence' => array( 'Do you have a UAE trade licence?' ),
+	'budget'  => array( 'Monthly ad budget' ),
+	'start'   => array( 'When do you want to start?' ),
 );
 ?>
 <header class="lp-sec lp-sec--dark s-hero">
@@ -109,7 +109,7 @@ $soharon_lp_groups  = array(
 							<span class="seg__pill" aria-hidden="true"></span>
 							<?php foreach ( $soharon_lp_choices[ $soharon_lp_key ] as $soharon_lp_i => $soharon_lp_opt ) : ?>
 							<label class="seg__opt">
-								<input type="radio" name="<?php echo esc_attr( $soharon_lp_key ); ?>" value="<?php echo esc_attr( $soharon_lp_opt ); ?>" <?php echo $soharon_lp_opt === $soharon_lp_g[1] ? 'checked' : ''; ?>>
+								<input type="radio" name="<?php echo esc_attr( $soharon_lp_key ); ?>" value="<?php echo esc_attr( $soharon_lp_opt ); ?>" required>
 								<span><?php echo esc_html( $soharon_lp_opt ); ?></span>
 							</label>
 							<?php endforeach; ?>

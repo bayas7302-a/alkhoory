@@ -171,7 +171,7 @@
 			if (v.name.length < 2) { setErr('name', 'Please enter your name.'); ok = false; }
 			var digits = v.phone.replace(/\D/g, '');
 			if (digits.length < 8 || digits.length > 10) { setErr('phone', 'Please enter a valid UAE number.'); ok = false; }
-			['licence', 'budget', 'start'].forEach(function (k) { if (!v[k]) { setErr(k, 'Please choose one.'); ok = false; } });
+			['licence', 'budget', 'start'].forEach(function (k) { if (!v[k]) { setErr(k, 'Please choose one option'); ok = false; } });
 			return ok;
 		}
 

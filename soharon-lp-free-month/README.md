@@ -65,6 +65,13 @@ Attach it to the existing Google Ads Conversion Tracking tag (and a GA4 `generat
 - Change recipients: `SOHARON_LP_LEAD_TO` in `inc/lead-form.php`.
 - After a successful submit the slider shows a tick, the form fades to the "Thank you, {name}" message, which stays about 1 s, then the visitor goes to `/message-sent-dm-free-month/`, like the old page. The `lead_submit` dataLayer event fires first. The e-mail is sent right after the visitor gets the answer, so SMTP never slows the form down; the lead is saved before that. Change the URL with the `soharon_lp_thanks_url` filter.
 
+### v1.0.15
+
+- **WhatsApp message:** every WhatsApp link (landing page and thank-you page) opens with "Hi, I saw your digital marketing 1 month free offer and I'd like to know more details." Set in `SOHARON_LP_WA_TEXT` (`inc/helpers.php`). Call links stay `tel:+971551514803`.
+- **Form:** no answer is pre-selected. Licence, budget and start are required in the browser ("Please choose one option", red outline) and on the server (`/wp-json/soharon/v1/lead` returns 422 and saves / e-mails nothing).
+- **E-mail:** To `info@soharon.com`, `jameer7302@gmail.com` only (no CC / BCC). Subject "New Lead – Free Digital Marketing Month – {Name}". Reply-To = site admin e-mail.
+- **Thank-you page** (`/message-sent-dm-free-month/`): rendered by the plugin (`templates/thank-you.php`, `assets/css/thanks.css`) with the short text, wraps at every width, buttons centred side by side (stacked below 340px). Rank Math noindex stays. To go back to the Elementor version: `add_filter( 'soharon_lp_thanks_template', '__return_false' );`
+
 ### Contact buttons, number and address (v1.0.14)
 
 - Phone / WhatsApp number and footer address live in one place: `SOHARON_LP_PHONE` and `SOHARON_LP_ADDRESS` in `inc/helpers.php`. Every link on the page (and the thank-you page fix) uses them.
