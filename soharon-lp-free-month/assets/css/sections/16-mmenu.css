@@ -50,5 +50,5 @@
 /* the floating dock covers the end of the page: give the footer room instead of a white strip */
 @media (max-width:1199px){
 	.lp-page{padding-bottom:var(--page-pad)}
-	.s-footer::after{content:"";display:block;height:84px}
+	.s-footer::after{content:"";display:block;height:72px}
 }
