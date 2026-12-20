@@ -181,3 +181,7 @@ html:not(.lp-seg-js) .seg__opt input:checked+span{background:rgba(255,255,255,.1
 	.lead__success{min-height:480px;padding:40px 22px}
 }
 .lp-body .lead__stitle:focus,.lp-body .lead__stitle:focus-visible{outline:0}
+/* WordPress toolbar (logged-in users): keep the sticky nav below it */
+.admin-bar .hnav.is-stuck{top:46px}
+@media (max-width:782px){.admin-bar .hnav.is-stuck{top:60px}}
+@media (max-width:600px){#wpadminbar{position:fixed}}

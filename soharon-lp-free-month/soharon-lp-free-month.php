@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Soharon LP – Free Digital Marketing 30 Days
  * Description: Custom page template for the "Free Digital Marketing – 30 Days" landing page (Figma V3). Adds the "LP – Free Month (V3)" page template, the lead form endpoint and the case-studies REST endpoint.
- * Version:     1.0.1
+ * Version:     1.0.2
  * Author:      Soharon Infotech
  * Requires PHP: 7.4
  * Text Domain: soharon-lp
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOHARON_LP_VERSION', '1.0.1' );
+define( 'SOHARON_LP_VERSION', '1.0.2' );
 define( 'SOHARON_LP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SOHARON_LP_URL', plugin_dir_url( __FILE__ ) );
 define( 'SOHARON_LP_TEMPLATE', 'soharon-lp-free-month.php' );
@@ -67,6 +67,20 @@ add_action( 'wp_enqueue_scripts', function () {
  * print time, because the child theme re-adds its parents as dependencies).
  * Scripts are NOT touched, so GTM, Site Kit, Clarity and the Meta pixel keep working.
  */
+/*
+ * Logged-in users see the WordPress toolbar: keep its own styles (and any
+ * toolbar styles plugins add) so it is not printed as an unstyled list.
+ */
+function soharon_lp_keep_style( $handle ) {
+	if ( ! is_admin_bar_showing() ) {
+		return false;
+	}
+	if ( 'dashicons' === $handle || false !== strpos( $handle, 'admin-bar' ) || false !== strpos( $handle, 'adminbar' ) ) {
+		return true;
+	}
+	return (bool) apply_filters( 'soharon_lp_keep_style', false, $handle );
+}
+
 function soharon_lp_only_own_styles() {
 	if ( ! soharon_lp_is_template() ) {
 		return;
@@ -76,7 +90,7 @@ function soharon_lp_only_own_styles() {
 		return;
 	}
 	foreach ( (array) $wp_styles->queue as $handle ) {
-		if ( 0 !== strpos( $handle, 'soharon-lp' ) ) {
+		if ( 0 !== strpos( $handle, 'soharon-lp' ) && ! soharon_lp_keep_style( $handle ) ) {
 			wp_dequeue_style( $handle );
 		}
 	}
