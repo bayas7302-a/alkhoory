@@ -168,3 +168,4 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}
 	.accent{animation:none!important;background-position:0 0!important}
 	.lp-js [data-reveal],.lp-js [data-reveal-stagger]>*,.lp-js [data-mask] .mline__in{opacity:1!important;transform:none!important;filter:none!important}
 }
+.lp-body .elementor-location-popup,.lp-body [data-elementor-type="popup"],.lp-body .e-floating-buttons{display:none!important}

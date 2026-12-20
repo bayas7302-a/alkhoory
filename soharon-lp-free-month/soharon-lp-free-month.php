@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Soharon LP – Free Digital Marketing 30 Days
  * Description: Custom page template for the "Free Digital Marketing – 30 Days" landing page (Figma V3). Adds the "LP – Free Month (V3)" page template, the lead form endpoint and the case-studies REST endpoint.
- * Version:     1.0.0
+ * Version:     1.0.1
  * Author:      Soharon Infotech
  * Requires PHP: 7.4
  * Text Domain: soharon-lp
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOHARON_LP_VERSION', '1.0.0' );
+define( 'SOHARON_LP_VERSION', '1.0.1' );
 define( 'SOHARON_LP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SOHARON_LP_URL', plugin_dir_url( __FILE__ ) );
 define( 'SOHARON_LP_TEMPLATE', 'soharon-lp-free-month.php' );
@@ -62,24 +62,45 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 20 );
 
 /**
- * The template prints its own markup, so the theme / Elementor front-end
- * styles are not needed. Tracking scripts (GTM, GA/Site Kit, Clarity, Meta
- * pixel) are left untouched because they print through wp_head / wp_footer.
+ * The template prints its own markup, so no theme / Elementor / other plugin
+ * stylesheet is needed. Only this plugin's stylesheet is printed (checked at
+ * print time, because the child theme re-adds its parents as dependencies).
+ * Scripts are NOT touched, so GTM, Site Kit, Clarity and the Meta pixel keep working.
  */
-add_action( 'wp_enqueue_scripts', function () {
+function soharon_lp_only_own_styles() {
 	if ( ! soharon_lp_is_template() ) {
 		return;
 	}
 	global $wp_styles;
-	if ( empty( $wp_styles->queue ) ) {
+	if ( ! $wp_styles instanceof WP_Styles ) {
 		return;
 	}
-	foreach ( $wp_styles->queue as $handle ) {
-		if ( preg_match( '/^(hello-elementor|elementor|e-|swiper|font-awesome|widget-|google-fonts|wp-block-library|classic-theme-styles|global-styles)/', $handle ) ) {
+	foreach ( (array) $wp_styles->queue as $handle ) {
+		if ( 0 !== strpos( $handle, 'soharon-lp' ) ) {
 			wp_dequeue_style( $handle );
 		}
 	}
+}
+add_action( 'wp_print_styles', 'soharon_lp_only_own_styles', 1 );
+add_action( 'wp_print_footer_scripts', 'soharon_lp_only_own_styles', 1 );
+add_action( 'wp_enqueue_scripts', function () {
+	if ( soharon_lp_is_template() ) {
+		wp_dequeue_style( 'global-styles' );
+		wp_dequeue_style( 'classic-theme-styles' );
+		wp_dequeue_style( 'wp-block-library' );
+	}
 }, 999 );
+
+/*
+ * Site-wide Elementor Pro popups (menu, "Get in touch") are printed in every
+ * page footer. They are not part of this design: render them empty here.
+ */
+add_filter( 'elementor/frontend/builder_content_data', function ( $data, $post_id ) {
+	if ( soharon_lp_is_template() && 'popup' === get_post_meta( $post_id, '_elementor_template_type', true ) ) {
+		return array();
+	}
+	return $data;
+}, 99, 2 );
 
 function soharon_lp_js_config() {
 	return array(

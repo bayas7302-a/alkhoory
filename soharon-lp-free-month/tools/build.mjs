@@ -14,7 +14,8 @@ const list = (dir, ext) => (existsSync(p(dir)) ? readdirSync(p(dir)).filter((f) 
 
 // ---- CSS: base + sections (sorted) ----
 const css = [readFileSync(p('assets/css/base.css'), 'utf8')]
-	.concat(list('assets/css/sections', '.css').map((f) => `/* ${f} */\n` + readFileSync(p('assets/css/sections', f), 'utf8')))
+	// section files live one folder deeper than lp.css: url(../../x) → url(../x)
+	.concat(list('assets/css/sections', '.css').map((f) => `/* ${f} */\n` + readFileSync(p('assets/css/sections', f), 'utf8').replace(/url\((['"]?)\.\.\/\.\.\//g, 'url($1../')))
 	.join('\n');
 const cssOut = await esbuild.transform(css, { loader: 'css', minify: true, target: ['chrome100', 'safari15', 'firefox100'] });
 writeFileSync(p('assets/css/lp.css'), cssOut.code);
