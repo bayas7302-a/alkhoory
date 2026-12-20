@@ -1,5 +1,5 @@
 /* 01 · Hero (Figma 21:134) */
-.s-hero{padding:20px 20px 64px;min-height:869px;display:flex;flex-direction:column}
+.s-hero{z-index:50;padding:20px 20px 64px;min-height:869px;display:flex;flex-direction:column}
 .s-hero__bg{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none}
 .s-hero__ribbon{position:absolute;inset:-4% -3%;opacity:.6;will-change:transform}
 .s-hero__ribbon-img{width:100%;height:100%;object-fit:cover;animation:lp-hero-drift 20s ease-in-out infinite alternate}
@@ -10,20 +10,37 @@
 .s-hero__navwrap{position:relative;z-index:20;height:80px}
 .hnav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px;padding:12px 14px 12px 28px;border-radius:100px;
 	background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.hnav__logo{flex:0 0 auto;display:block;width:196px}
-.hnav__logo svg{width:196px;height:38px}
-.hnav__links{position:relative;display:flex;align-items:center;gap:36px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.75)}
-.hnav__links a{position:relative;display:inline-block;padding:6px 0;transition:color .3s}
-.hnav__links a:hover,.hnav__links a.is-active{color:#fff}
-.hnav__links a::before{content:"";position:absolute;left:50%;top:-4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--coral);transform:scale(0);transition:transform .35s var(--ease-out)}
-.hnav__links a.is-active::before{transform:scale(1)}
-.hnav__ind{position:absolute;left:0;bottom:0;height:1px;width:0;background:linear-gradient(90deg,var(--red),var(--coral));opacity:0;pointer-events:none}
+.hnav__logo{position:relative;flex:0 0 auto;display:block;width:196px;height:38px}
+.hnav__logo svg{display:block}
+.hnav__full{width:196px;height:38px;transition:opacity .35s var(--ease-out),transform .45s var(--ease-out)}
+.hnav__mark{position:absolute;left:0;top:50%;width:47.5px;height:26px;margin-top:-13px;opacity:0;transform:scale(.7);transition:opacity .35s var(--ease-out),transform .45s var(--ease-out)}
+.hnav__links{position:relative;display:flex;align-items:center;gap:4px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.72)}
+.hnav__links a{z-index:1}
+.hnav__links a{position:relative;display:inline-flex;align-items:center;gap:7px;padding:9px 13px 9px 18px;border-radius:100px;transition:color .3s}
+.hnav__links a::after{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:#FF7061;box-shadow:0 0 6px rgba(255,112,97,.9);transform:scale(0);transition:transform .35s var(--ease-out)}
+.hnav__links a:hover,.hnav__links a:focus-visible,.hnav__links a.is-active{color:#fff}
+.hnav__links a.is-active::after{transform:scale(1)}
+.hnav__links a:focus-visible{outline:0}
+/* glass pill: marks the active link, slides to the hovered one */
+.hnav__links .hnav__ind{position:absolute;z-index:0;left:0;top:50%;height:40px;margin-top:-20px;width:0;border-radius:100px;opacity:0;pointer-events:none;
+	background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:opacity .3s,background-color .3s,border-color .3s}
+.hnav__links .hnav__ind.is-hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1)}
 .hnav__actions{display:flex;align-items:center;gap:20px}
-.hnav__phone{font-weight:500;font-size:14px;color:#fff;white-space:nowrap}
-/* sticky compact pill (desktop) */
-.hnav.is-stuck{position:fixed;top:14px;left:50%;width:min(1180px,calc(100vw - 80px));height:66px;padding:8px 10px 8px 24px;transform:translateX(-50%);
-	background:rgba(14,14,16,.72);border-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.hnav.is-stuck .hnav__logo svg{width:170px;height:33px}
+.hnav__phone{font-weight:500;font-size:14px;color:#fff;white-space:nowrap;transition:color .3s}
+.hnav__phone:hover{color:var(--coral)}
+.hnav__wa{display:none;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:100px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);transition:background-color .3s,border-color .3s,color .3s}
+.hnav__wa .lp-ico{width:22px;height:22px}
+.hnav__wa:hover{background:#25D366;border-color:#25D366;color:#fff}
+/* sticky compact pill (desktop) – S mark, links, WhatsApp, Claim offer */
+.hnav.is-stuck{position:fixed;top:14px;left:50%;width:min(1180px,calc(100vw - 80px));height:68px;padding:8px 8px 8px 10px;transform:translateX(-50%);
+	background:rgba(14,14,17,.9);border-color:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);
+	box-shadow:0 0 0 1px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+.hnav.is-stuck .hnav__logo{display:grid;place-items:center;width:52px;height:52px;border-radius:100px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.hnav.is-stuck .hnav__full{position:absolute;opacity:0;transform:scale(.8);pointer-events:none;width:0}
+.hnav.is-stuck .hnav__mark{position:static;margin:0;opacity:1;transform:translateX(.5px)}
+.hnav.is-stuck .hnav__phone{display:none}
+.hnav.is-stuck .hnav__wa{display:grid}
+.hnav.is-stuck .hnav__actions{gap:8px}
 
 /* ---------- body ---------- */
 .s-hero__body{position:relative;z-index:1;flex:1;display:flex;gap:64px;align-items:stretch;padding:72px 44px 0}
@@ -155,7 +172,7 @@ html:not(.lp-seg-js) .seg__opt input:checked+span{background:rgba(255,255,255,.1
 	.s-hero{padding:12px 12px 32px}
 	.s-hero__navwrap,.hnav{height:64px}
 	.hnav{padding:8px 8px 8px 18px}
-	.hnav__logo,.hnav__logo svg{width:140px;height:27px}
+	.hnav__logo,.hnav__full{width:140px;height:27px}
 	.hnav .kbtn{padding-right:16px}
 	.s-hero__body{padding:36px 6px 0;gap:36px}
 	.s-hero__head{gap:20px;padding-top:0}

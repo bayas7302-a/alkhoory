@@ -22,14 +22,14 @@ if ( ! function_exists( 'soharon_lp_case_split_value' ) ) {
 if ( ! function_exists( 'soharon_lp_case_card' ) ) {
 	/**
 	 * One case card. Markup is mirrored by buildCard() in assets/js/src/07-case-studies.js.
-	 * $i = position in the tab (0-based). $dark = first card of the tab.
+	 * $i = position in the tab (0-based). The card turns dark (with the arrow knob) on hover only.
 	 */
 	function soharon_lp_case_card( $item, $i, $dark = false ) {
 		$hl    = soharon_lp_case_split_value( $item['headline']['value'] );
 		$index = str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT );
 		ob_start();
 		?>
-		<article class="case<?php echo $dark ? ' case--dark' : ''; ?>" data-case="<?php echo esc_attr( $item['slug'] ); ?>" data-index="<?php echo (int) $i; ?>">
+		<article class="case" data-case="<?php echo esc_attr( $item['slug'] ); ?>" data-index="<?php echo (int) $i; ?>">
 			<div class="case__card">
 				<div class="case__media">
 					<?php if ( ! empty( $item['image'] ) ) : ?>
@@ -52,11 +52,7 @@ if ( ! function_exists( 'soharon_lp_case_card' ) ) {
 							<p class="case__hl-num"><span class="case__hl-val" data-count-auto><?php echo esc_html( $hl[0] ); ?></span><?php echo '' !== $hl[1] ? '<span class="accent case__hl-sfx">+</span>' : ''; ?></p>
 							<p class="case__hl-label"><span class="case__dash" aria-hidden="true"></span><?php echo esc_html( $item['headline']['label'] ); ?></p>
 						</div>
-						<?php
-						if ( $dark ) {
-							echo soharon_lp_knob( array( 'size' => 52, 'theme' => 'dark', 'class' => 'case__knob' ) ); // phpcs:ignore
-						}
-						?>
+						<?php echo soharon_lp_knob( array( 'size' => 52, 'theme' => 'dark', 'class' => 'case__knob' ) ); // phpcs:ignore ?>
 					</div>
 					<?php if ( ! empty( $item['metrics'] ) ) : ?>
 						<dl class="case__metrics">
@@ -106,7 +102,6 @@ $soharon_lp_clients    = array(
 );
 ?>
 <section class="lp-sec lp-sec--light s-cases" id="case-studies" data-nav="case-studies" aria-labelledby="cases-title">
-	<span id="portfolio" class="lp-anchor" aria-hidden="true"></span>
 	<div class="s-cases__in">
 		<header class="s-cases__head">
 			<div class="s-cases__titlewrap">
@@ -208,5 +203,6 @@ $soharon_lp_clients    = array(
 			</div>
 		</div>
 	</div>
+	<template id="lp-case-knob"><?php echo soharon_lp_knob( array( 'size' => 52, 'theme' => 'dark', 'class' => 'case__knob' ) ); // phpcs:ignore ?></template>
 	<script type="application/json" id="lp-cases-data"><?php echo function_exists( 'wp_json_encode' ) ? wp_json_encode( $soharon_lp_json, $soharon_lp_json_flags ) : json_encode( $soharon_lp_json, $soharon_lp_json_flags ); // phpcs:ignore ?></script>
 </section>

@@ -46,7 +46,8 @@ if ( ! function_exists( 'soharon_lp_industry_group' ) ) {
 	}
 }
 ?>
-<section class="lp-sec lp-sec--light s-ind" id="industries" aria-labelledby="industries-title">
+<section class="lp-sec lp-sec--light s-ind" id="industries" data-nav="portfolio" aria-labelledby="industries-title">
+	<span id="portfolio" class="lp-anchor" aria-hidden="true"></span>
 	<div class="lp-in s-ind__in">
 		<header class="s-ind__head">
 			<div class="s-ind__titlewrap">

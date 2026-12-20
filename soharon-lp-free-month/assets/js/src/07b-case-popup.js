@@ -24,6 +24,9 @@
 		var prevBtn = LP.q('[data-cpop-prev]', root);
 		var nextBtn = LP.q('[data-cpop-next]', root);
 		var textEl = LP.q('[data-f="content"]', root);
+		var scrollEl = LP.q('.cpop__scroll', root);
+		function syncEnd() { if (scrollEl) scrollEl.classList.toggle('is-end', scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 4); }
+		if (scrollEl) scrollEl.addEventListener('scroll', syncEnd, { passive: true });
 		var f = function (name) { return LP.qa('[data-f="' + name + '"]', root); };
 		var mqMobile = w.matchMedia('(max-width: 767px)');
 
@@ -123,6 +126,7 @@
 			if (item.content) textEl.innerHTML = item.content;
 			else textEl.textContent = item.excerpt || '';
 			textEl.scrollTop = 0;
+			if (scrollEl) { scrollEl.scrollTop = 0; w.requestAnimationFrame(syncEnd); }
 			if (safeUrl(item.logo)) { logo.src = item.logo; logo.alt = (item.title || '') + ' logo'; logo.hidden = false; }
 			else { logo.removeAttribute('src'); logo.hidden = true; }
 			var total = Math.max(C.total(key), C.items(key).length);
@@ -189,8 +193,40 @@
 				root.classList.add('is-anim');
 				tl.fromTo(modal, { yPercent: 100 }, { yPercent: 0, duration: 0.65, ease: 'power4.out', clearProps: 'transform', onComplete: function () { root.classList.remove('is-anim'); } }, 0);
 			} else if (fromCard) {
-				tl.fromTo(modal, { clipPath: clipFrom(S.card), webkitClipPath: clipFrom(S.card) }, { clipPath: CLIP_FULL, webkitClipPath: CLIP_FULL, duration: 0.65, ease: 'power4.inOut', clearProps: 'clipPath,webkitClipPath' }, 0)
-					.fromTo(slides, { scale: 1.12 }, { scale: 1, duration: 0.9, ease: 'power3.out', clearProps: 'transform' }, 0);
+				/* 1. the card photo lifts off and glides into the popup's image slot,
+				   2. the dark panel opens out from that image, 3. the details fade in top to bottom */
+				var mediaEl = LP.q('.cpop__media', root);
+				var from = (LP.q('.case__media', S.card) || S.card).getBoundingClientRect();
+				var to = mediaEl.getBoundingClientRect();
+				var ghost = d.createElement('div');
+				ghost.className = 'cpop__ghost';
+				var gi = makeImg(item);
+				var cardImg = LP.q('.case__photo', S.card);
+				if (cardImg && cardImg.currentSrc) { gi.removeAttribute('srcset'); gi.src = cardImg.currentSrc; }
+				ghost.appendChild(gi);
+				ghost.appendChild(d.createElement('span')).className = 'cpop__ghost-shade';
+				root.appendChild(ghost);
+				var mediaClip = function () {
+					var m = modal.getBoundingClientRect();
+					return 'inset(' + (to.top - m.top) + 'px ' + (m.right - to.right) + 'px ' + (m.bottom - to.bottom) + 'px ' + (to.left - m.left) + 'px round 32px)';
+				};
+				gsap.set(ghost, { left: from.left, top: from.top, width: from.width, height: from.height, borderRadius: 22 });
+				var cardMedia = LP.q('.case__media', S.card);
+				gsap.set(modal, { opacity: 0 });
+				if (cardMedia) gsap.set(cardMedia, { opacity: 0 });
+				tl.to(ghost, { left: to.left, top: to.top, width: to.width, height: to.height, borderRadius: 32, duration: 0.8, ease: 'power3.inOut' }, 0.05)
+					.add(function () {
+						var c = mediaClip();
+						gsap.set(modal, { opacity: 1, clipPath: c, webkitClipPath: c });
+						ghost.remove();
+					}, 0.85)
+					.to(modal, { clipPath: CLIP_FULL, webkitClipPath: CLIP_FULL, duration: 0.75, ease: 'power3.inOut', clearProps: 'clipPath,webkitClipPath,opacity' }, 0.85);
+				S.ghost = ghost;
+				tl.to(inEls(), { opacity: 1, y: 0, duration: 0.6, stagger: 0.07, clearProps: 'opacity,transform' }, 1.25)
+					.add(function () { runCounters(0); }, 1.3)
+					.add(function () { if (cardMedia) gsap.set(cardMedia, { clearProps: 'opacity' }); }, 1.6);
+				S.cardMedia = cardMedia;
+				return;
 			} else {
 				tl.fromTo(modal, { opacity: 0, y: 40, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, clearProps: 'opacity,transform' }, 0);
 			}
@@ -206,6 +242,8 @@
 			unlock(); // immediately, so "Get results like this" can scroll the page
 			restoreUrl();
 			if (S.tl) S.tl.kill();
+			if (S.ghost && S.ghost.parentNode) S.ghost.remove();
+			if (S.cardMedia) { gsap.set(S.cardMedia, { clearProps: 'opacity' }); S.cardMedia = null; }
 			var done = function () {
 				root.hidden = true;
 				root.classList.remove('is-anim');

@@ -27,7 +27,7 @@
 .s-sat__gauge{position:absolute;z-index:1;top:118px;left:50%;width:270px;height:270px;margin-left:-135px}
 .s-sat__glow{position:absolute;left:25px;top:25px;width:220px;height:220px;border-radius:50%;background:rgba(236,52,36,.3);opacity:.6;filter:blur(45px)}
 .s-sat__dial{position:absolute;inset:0;width:270px;height:270px;overflow:visible;filter:drop-shadow(0 0 5px rgba(255,112,97,.55))}
-.s-sat__tick{stroke-width:3;stroke-linecap:round;stroke:rgba(255,255,255,.14);transition:stroke .25s ease}
+.s-sat__tick{stroke-width:3;stroke-linecap:round;stroke:rgba(255,255,255,.14);transition:stroke .45s ease}
 .s-sat__tick.is-lit{stroke:var(--c)}
 .s-sat__card.is-armed .s-sat__tick.is-lit:not(.on){stroke:rgba(255,255,255,.14)}
 .s-sat__glass{position:absolute;left:30px;top:30px;width:210px;height:210px;border-radius:50%;

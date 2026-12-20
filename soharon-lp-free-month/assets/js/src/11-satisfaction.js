@@ -12,7 +12,7 @@
 		initThread(sec, gsap);
 	});
 
-	/* ---------- dial: ticks light one by one with the counter (1.6s) ---------- */
+	/* ---------- dial: ticks light one by one with the counter (3.2s) ---------- */
 	function initDial(sec, gsap) {
 		var card = LP.q('[data-sat-dial]', sec);
 		if (!card) return;
@@ -25,10 +25,10 @@
 
 		LP.io([num || card], function () {
 			var shown = 0;
-			if (num) LP.countUp(num, { duration: 1.6 });
+			if (num) LP.countUp(num, { duration: 3.2 });
 			var o = { v: 0 };
 			gsap.to(o, {
-				v: target, duration: 1.6, ease: 'power3.out',
+				v: target, duration: 3.2, ease: 'power2.out',
 				onUpdate: function () {
 					var n = Math.round((o.v / target) * ticks.length);
 					while (shown < n) ticks[shown++].classList.add('on');

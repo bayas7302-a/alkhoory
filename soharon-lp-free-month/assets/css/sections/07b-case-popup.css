@@ -36,8 +36,10 @@
 .cpop__prev svg{transform:rotate(90deg)}
 .cpop__next svg{transform:rotate(-90deg)}
 
-.cpop__scroll{flex:1 1 auto;min-height:0;display:flex}
-.cpop__content{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;gap:26px}
+.cpop__scroll{flex:1 1 auto;min-height:0;display:flex;overflow-y:auto;overscroll-behavior:contain;margin-right:-14px;padding-right:14px;
+	scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 32px),transparent)}
+.cpop__scroll.is-end{-webkit-mask-image:none;mask-image:none}
+.cpop__content{flex:0 0 auto;width:100%;min-width:0;display:flex;flex-direction:column;gap:26px;padding-bottom:28px}
 .cpop__head{display:flex;flex-direction:column;gap:6px}
 .cpop__title{font-weight:500;font-size:40px;line-height:1.2;letter-spacing:-.02em;color:#fff}
 .cpop__sub{font-size:15px;line-height:1.5;color:rgba(255,255,255,.55)}
@@ -53,10 +55,9 @@
 .cpop__metric{flex:1 1 0;min-width:0;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:18px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
 .cpop__metric dd{margin:0;font-weight:500;font-size:24px;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .cpop__metric dt{font-size:13px;line-height:1.5;color:rgba(255,255,255,.55)}
-.cpop__about{flex:1 1 auto;min-height:72px;display:flex;flex-direction:column;gap:10px}
+.cpop__about{display:flex;flex-direction:column;gap:10px}
 .cpop__about-title{font-weight:500;font-size:17px;line-height:1.5;color:#fff}
-.cpop__text{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:10px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.62);
-	scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent);padding-bottom:20px}
+.cpop__text{font-size:15px;line-height:1.7;color:rgba(255,255,255,.62)}
 .cpop__text h4{margin:14px 0 4px;font-family:var(--font-label);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#FF8A78}
 .cpop__text h4:first-child{margin-top:0}
 .cpop__text p+p{margin-top:8px}
@@ -67,9 +68,6 @@
 
 /* short viewports: let the whole right column scroll instead of only the text */
 @media (min-width:768px) and (max-height:700px){
-	.cpop__scroll{overflow-y:auto;overscroll-behavior:contain}
-	.cpop__content{min-height:auto;flex:0 0 auto}
-	.cpop__text{overflow:visible;-webkit-mask-image:none;mask-image:none;padding-bottom:0}
 	.cpop__hl-val{font-size:64px}
 }
 
@@ -97,7 +95,7 @@
 	.cpop__close{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 14px);right:16px;background:rgba(8,8,9,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 	.cpop.is-anim .cpop__close{top:14px}
 	.cpop__top{padding-right:0}
-	.cpop__scroll,.cpop__content,.cpop__about{display:block;flex:none;min-height:0}
+	.cpop__scroll,.cpop__content,.cpop__about{display:block;flex:none;min-height:0;overflow:visible;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}
 	.cpop__content>*+*{margin-top:22px}
 	.cpop__about-title{margin-bottom:8px}
 	.cpop__text{overflow:visible;-webkit-mask-image:none;mask-image:none;padding:0}
@@ -117,3 +115,7 @@
 	.cpop__nav .cpop__btn svg{width:20px;height:20px}
 }
 @media (max-width:359px){.cpop__pager{display:none}}
+/* open animation: the card photo travelling into the popup's image slot */
+.cpop__ghost{position:fixed;z-index:3;overflow:hidden;background:#121214;pointer-events:none;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);will-change:left,top,width,height}
+.cpop__ghost .cpop__img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover}
+.cpop__ghost-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.1) 50%,rgba(8,8,9,.9) 100%)}

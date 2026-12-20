@@ -42,7 +42,7 @@ $soharon_lp_socials = array(
 			</div>
 			<div class="s-footer__actions" data-reveal data-delay="0.3">
 				<?php echo soharon_lp_knob_button( 'Claim my free month', array( 'href' => '#get-quote', 'attrs' => array( 'data-open-form' => '' ) ) ); // phpcs:ignore ?>
-				<a class="s-footer__wa" href="https://wa.me/971551514803" target="_blank" rel="noopener"><?php echo soharon_lp_icon( 'footer-whatsapp', array( 'current' => true ) ); // phpcs:ignore ?><span>Chat on WhatsApp</span></a>
+				<a class="s-footer__wa" href="https://wa.me/971551514803" target="_blank" rel="noopener"><?php echo soharon_lp_icon( 'whatsapp-logo', array( 'current' => true ) ); // phpcs:ignore ?><span>Chat on WhatsApp</span></a>
 			</div>
 		</div>
 

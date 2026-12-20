@@ -156,6 +156,8 @@
 			lab.appendChild(d.createTextNode((item.headline && item.headline.label) || ''));
 			hl.appendChild(lab);
 			res.appendChild(hl);
+			var kt = d.getElementById('lp-case-knob');
+			if (kt && kt.content && kt.content.firstElementChild) res.appendChild(kt.content.firstElementChild.cloneNode(true));
 			body.appendChild(res);
 			if (item.metrics && item.metrics.length) {
 				var dl = el('dl', 'case__metrics');
@@ -268,14 +270,14 @@
 			e.preventDefault();
 			LP.casePopup.open(key, idx, art);
 		});
-		// knob on the dark card spins faster while the card is hovered
+		// the card's knob spins a little faster while the card is hovered
 		if (LP.fine) {
 			sec.addEventListener('mouseover', function (e) {
-				var c = e.target.closest && e.target.closest('.case--dark');
-				if (c && !c.contains(e.relatedTarget)) LP.knobSpeed(LP.q('.knob', c), 3.3, 0.35);
+				var c = e.target.closest && e.target.closest('.case');
+				if (c && !c.contains(e.relatedTarget)) LP.knobSpeed(LP.q('.knob', c), 1.6, 0.9);
 			});
 			sec.addEventListener('mouseout', function (e) {
-				var c = e.target.closest && e.target.closest('.case--dark');
+				var c = e.target.closest && e.target.closest('.case');
 				if (c && !c.contains(e.relatedTarget)) LP.knobSpeed(LP.q('.knob', c), 1, 0.6);
 			});
 		}

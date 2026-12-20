@@ -15,13 +15,13 @@
 	transition:translate .5s var(--ease-out),box-shadow .5s var(--ease-out)}
 .pcard--dark{min-height:662px;border:1.2px solid rgba(255,112,97,.75);color:#fff;
 	background:radial-gradient(287px 232px at 50% 100%,rgba(236,52,36,.3),rgba(236,52,36,0)),linear-gradient(180deg,#1A1A1C 0%,#0D0D0F 100%);
-	box-shadow:0 12px 30px rgba(0,0,0,.22),0 30px 90px rgba(236,52,36,.26)}
+	box-shadow:0 8px 20px rgba(0,0,0,.14),0 18px 44px rgba(236,52,36,.12)}
 /* growth glow pulse (6s) */
-.pcard--dark::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;box-shadow:0 30px 110px rgba(236,52,36,.42),0 0 0 1px rgba(255,112,97,.25);opacity:0;animation:s-pricing-pulse 6s ease-in-out infinite;pointer-events:none}
+.pcard--dark::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;box-shadow:0 16px 44px rgba(236,52,36,.14),0 0 0 1px rgba(255,112,97,.18);opacity:0;animation:s-pricing-pulse 6s ease-in-out infinite;pointer-events:none}
 @keyframes s-pricing-pulse{0%,100%{opacity:0}50%{opacity:1}}
 @media (hover:hover) and (pointer:fine){
-	.pcard:hover{translate:0 -6px;box-shadow:0 4px 10px rgba(0,0,0,.05),0 36px 80px rgba(51,26,20,.14)}
-	.pcard--dark:hover{box-shadow:0 18px 40px rgba(0,0,0,.3),0 40px 110px rgba(236,52,36,.36)}
+	.pcard:hover{translate:0 -3px;box-shadow:0 3px 8px rgba(0,0,0,.05),0 28px 64px rgba(51,26,20,.1)}
+	.pcard--dark:hover{box-shadow:0 10px 24px rgba(0,0,0,.16),0 22px 50px rgba(236,52,36,.16)}
 }
 
 /* price panel (notched bottom-right corner holds the knob) */

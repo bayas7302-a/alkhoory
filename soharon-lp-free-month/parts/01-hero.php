@@ -12,7 +12,7 @@ $soharon_lp_groups  = array(
 	'start'   => array( 'When do you want to start?', 'This week' ),
 );
 ?>
-<header class="lp-sec lp-sec--dark s-hero" data-nav="get-quote">
+<header class="lp-sec lp-sec--dark s-hero">
 	<div class="s-hero__bg" aria-hidden="true">
 		<div class="s-hero__ribbon"><?php echo soharon_lp_img( 'hero-ribbon', 1536, 1024, array( 'loading' => 'eager', 'fetchpriority' => 'high', 'class' => 's-hero__ribbon-img' ) ); // phpcs:ignore ?></div>
 		<div class="s-hero__veil"></div>
@@ -20,9 +20,9 @@ $soharon_lp_groups  = array(
 
 	<div class="s-hero__navwrap">
 		<nav class="hnav" aria-label="Main" data-hnav>
-			<a class="hnav__logo" href="#top" aria-label="Soharon – back to top"><?php echo soharon_lp_icon( 'logo-soharon' ); // phpcs:ignore ?></a>
+			<a class="hnav__logo" href="#top" aria-label="Soharon – back to top"><?php echo soharon_lp_icon( 'logo-soharon', array( 'class' => 'hnav__full' ) ); // phpcs:ignore ?><?php echo soharon_lp_icon( 'logo-s-mark', array( 'class' => 'hnav__mark' ) ); // phpcs:ignore ?></a>
 			<ul class="hnav__links">
-				<li><a href="#portfolio" data-link="case-studies">Portfolio</a></li>
+				<li><a href="#portfolio" data-link="portfolio">Portfolio</a></li>
 				<li><a href="#package" data-link="package">Package</a></li>
 				<li><a href="#get-quote" data-link="get-quote">Get Quote</a></li>
 				<li><a href="#case-studies" data-link="case-studies">Case Studies</a></li>
@@ -31,6 +31,7 @@ $soharon_lp_groups  = array(
 			</ul>
 			<div class="hnav__actions">
 				<a class="hnav__phone" href="tel:+971551514803">+971 55 151 4803</a>
+				<a class="hnav__wa" href="https://wa.me/971551514803" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?php echo soharon_lp_icon( 'whatsapp-logo', array( 'current' => true ) ); // phpcs:ignore ?></a>
 				<?php echo soharon_lp_knob_button( 'Claim offer', array( 'size' => 'sm', 'href' => '#get-quote', 'attrs' => array( 'data-open-form' => '' ) ) ); // phpcs:ignore ?>
 			</div>
 		</nav>

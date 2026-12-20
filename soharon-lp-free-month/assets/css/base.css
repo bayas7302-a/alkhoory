@@ -141,12 +141,12 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}
 	.kbtn:hover .kbtn__text .ch,.kbtn:focus-visible .kbtn__text .ch{transform:translateY(-110%);transition-duration:.45s;transition-delay:calc(var(--i,0)*15ms)}
 	.kbtn:hover .kbtn__text--next .ch,.kbtn:focus-visible .kbtn__text--next .ch{transform:translateY(0)}
 	.kbtn:hover .knob,.kbtn:focus-visible .knob{transform:scale(1.08);transition-duration:.45s}
-	.kbtn:hover .knob__arrow,.kbtn:focus-visible .knob__arrow{animation:lp-arrow-out .8s var(--ease-inout) infinite}
-	.kbtn:hover .knob__arrow--next,.kbtn:focus-visible .knob__arrow--next{animation:lp-arrow-in .8s var(--ease-inout) infinite}
+	.kbtn:hover .knob__arrow,.kbtn:focus-visible .knob__arrow{animation:lp-arrow-out 2.4s var(--ease-inout) infinite}
+	.kbtn:hover .knob__arrow--next,.kbtn:focus-visible .knob__arrow--next{animation:lp-arrow-in 2.4s var(--ease-inout) infinite}
 	.kbtn:hover .kbtn__sweep::after{animation:none;opacity:0}
 }
-@keyframes lp-arrow-out{0%{transform:translate(0,0)}50%,100%{transform:translate(110%,-110%)}}
-@keyframes lp-arrow-in{0%{transform:translate(-110%,110%)}50%,100%{transform:translate(0,0)}}
+@keyframes lp-arrow-out{0%{transform:translate(0,0)}36%,100%{transform:translate(110%,-110%)}}
+@keyframes lp-arrow-in{0%{transform:translate(-110%,110%)}36%,100%{transform:translate(0,0)}}
 .kbtn:active{transform:scale(.97);transition-duration:.12s}
 .kbtn:focus-visible{outline:2px solid var(--coral);outline-offset:4px;border-radius:100px}
 /* light knob button (white cards) */

@@ -59,7 +59,7 @@
 			nav.classList.toggle('is-stuck', on);
 			if (gsap && !LP.reduced && on) gsap.fromTo(nav, { y: -90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' });
 			if (gsap && !on) gsap.set(nav, { clearProps: 'transform,opacity' });
-			moveInd(true);
+			w.requestAnimationFrame(function () { moveInd(true); });
 		}
 		function onScroll() {
 			setStuck(desk.matches && w.scrollY > hero.offsetTop + 140);
@@ -68,22 +68,47 @@
 		desk.addEventListener ? desk.addEventListener('change', onScroll) : desk.addListener(onScroll);
 		onScroll();
 
-		var active = null;
+		/* active = section in view (set by 'lp:active'), or Get Quote after a click on it.
+		   The glass pill marks the active link; hovering a link slides the same pill there. */
+		var active = null, hover = null;
+		function target() { return hover || (active && LP.q('.hnav__links a[data-link="' + active + '"]', nav)); }
 		function moveInd(instant) {
-			var a = active && LP.q('.hnav__links a[data-link="' + active + '"]', nav);
 			if (!ind) return;
+			var a = target();
+			ind.classList.toggle('is-hover', !!hover && hover.getAttribute('data-link') !== active);
 			if (!a) { ind.style.opacity = 0; return; }
 			var x = a.offsetLeft, wd = a.offsetWidth;
-			if (gsap && !instant && !LP.reduced) gsap.to(ind, { x: x, width: wd, opacity: 1, duration: 0.5, ease: 'power3.out' });
-			else { ind.style.opacity = 1; ind.style.width = wd + 'px'; ind.style.transform = 'translateX(' + x + 'px)'; }
+			if (gsap && !instant && !LP.reduced && ind.style.opacity !== '0' && ind.style.opacity !== '') {
+				gsap.to(ind, { x: x, width: wd, duration: 0.45, ease: 'power3.out', overwrite: true });
+			} else {
+				if (gsap) gsap.set(ind, { x: x, width: wd }); else { ind.style.width = wd + 'px'; ind.style.transform = 'translateX(' + x + 'px)'; }
+			}
+			ind.style.opacity = 1;
 		}
+		function setActive(id) {
+			active = id;
+			links.forEach(function (a) {
+				var on = a.getAttribute('data-link') === id;
+				a.classList.toggle('is-active', on);
+				if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+			});
+			moveInd(false);
+		}
+		links.forEach(function (a) {
+			a.addEventListener('mouseenter', function () { hover = a; moveInd(false); });
+			a.addEventListener('focus', function () { hover = a; moveInd(false); });
+			a.addEventListener('blur', function () { hover = null; moveInd(false); });
+			a.addEventListener('click', function () { if (a.getAttribute('data-link') === 'get-quote') setActive('get-quote'); });
+		});
+		var list = LP.q('.hnav__links', nav);
+		if (list) list.addEventListener('mouseleave', function () { hover = null; moveInd(false); });
 		d.addEventListener('lp:active', function (e) {
 			var id = e.detail.id;
-			if (id === 'portfolio') id = 'case-studies';
-			active = id;
-			links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-link') === id); });
-			moveInd(false);
+			if (!id && active === 'get-quote' && w.scrollY < hero.offsetHeight) return; // keep Get Quote while the form is on screen
+			setActive(id);
 		});
+		d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-open-form]')) setActive('get-quote'); });
+		w.addEventListener('resize', function () { moveInd(true); });
 	}
 
 	/* ==========================================================================

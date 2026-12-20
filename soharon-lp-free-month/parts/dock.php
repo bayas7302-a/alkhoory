@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 $soharon_lp_dock_items = array(
-	'portfolio'    => array( 'Portfolio', '#portfolio', 'case-studies' ),
+	'portfolio'    => array( 'Portfolio', '#portfolio', 'portfolio' ),
 	'package'      => array( 'Package', '#package', 'package' ),
 	'get-quote'    => array( 'Get Quote', '#get-quote', 'get-quote' ),
 	'case-studies' => array( 'Case Studies', '#case-studies', 'case-studies' ),
@@ -30,7 +30,7 @@ $soharon_lp_dock_items = array(
 	</ul>
 	<span class="dock__pill" aria-hidden="true" data-dock-pill></span>
 	<span class="dock__sep" aria-hidden="true"></span>
-	<a class="dock__wa" href="https://wa.me/971551514803" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?php echo soharon_lp_icon( 'menu-whatsapp', array( 'current' => true ) ); // phpcs:ignore ?></a>
+	<a class="dock__wa" href="https://wa.me/971551514803" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?php echo soharon_lp_icon( 'whatsapp-logo', array( 'current' => true ) ); // phpcs:ignore ?></a>
 	<?php echo soharon_lp_knob_button( 'Claim offer', array( 'size' => 'sm', 'href' => '#get-quote', 'class' => 'dock__claim', 'attrs' => array( 'data-open-form' => '' ) ) ); // phpcs:ignore ?>
 	<a class="dock__gift" href="#get-quote" data-open-form aria-label="Claim offer – get my free month"><?php echo soharon_lp_icon( 'ui-gift' ); // phpcs:ignore ?></a>
 </nav>

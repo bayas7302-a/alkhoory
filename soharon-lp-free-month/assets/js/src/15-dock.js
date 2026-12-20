@@ -29,8 +29,7 @@
 			if (Math.abs(dy) < 6) return;
 			lastY = y;
 			if (!mq.matches || Date.now() < lockUntil) return;
-			if (dy > 0 && y > 160) setHidden(true);
-			else if (dy < 0) setHidden(false);
+			setHidden(false); // the dock stays on screen (it is the tablet/mobile header)
 		}
 		w.addEventListener('scroll', function () {
 			if (!ticking) { ticking = true; w.requestAnimationFrame(onScroll); }
@@ -46,11 +45,10 @@
 		var current = null;
 		var preferred = {}; // section id → last clicked item key (Portfolio vs Case Studies)
 		items.forEach(function (a) {
-			a.addEventListener('click', function () { preferred[a.getAttribute('data-dock-sec')] = a.getAttribute('data-dock-item'); });
+			a.addEventListener('click', function () { preferred[a.getAttribute('data-dock-sec')] = a.getAttribute('data-dock-item'); activate(a.getAttribute('data-dock-sec')); });
 		});
 		function itemFor(sec) {
 			if (!sec) return null;
-			if (sec === 'portfolio') { sec = 'case-studies'; preferred[sec] = 'portfolio'; }
 			var key = preferred[sec];
 			var el = key && LP.q('[data-dock-item="' + key + '"]', dock);
 			if (el && el.getAttribute('data-dock-sec') === sec) return el;
@@ -78,6 +76,12 @@
 				Flip.from(state, { targets: [pill].concat(items), duration: 0.55, ease: 'power3.inOut', scale: false, simple: true });
 			}
 		}
-		d.addEventListener('lp:active', function (e) { activate(e.detail && e.detail.id); });
+		d.addEventListener('lp:active', function (e) {
+			var id = e.detail && e.detail.id;
+			var hero = LP.q('.s-hero');
+			if (!id && current && current.getAttribute('data-dock-sec') === 'get-quote' && hero && w.scrollY < hero.offsetHeight) return;
+			activate(id);
+		});
+		d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-open-form]')) activate('get-quote'); });
 	});
 })(window, document);

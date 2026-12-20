@@ -97,7 +97,7 @@
 			var knob = b.querySelector('.knob');
 			var xTo = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'power3.out' });
 			var yTo = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'power3.out' });
-			b.addEventListener('mouseenter', function () { LP.knobSpeed(knob, 4 / 1.2, 0.35); });
+			b.addEventListener('mouseenter', function () { LP.knobSpeed(knob, 1.6, 0.9); });
 			b.addEventListener('mouseleave', function () { LP.knobSpeed(knob, 1, 0.6); xTo(0); yTo(0); });
 			b.addEventListener('mousemove', function (e) {
 				var r = b.getBoundingClientRect();

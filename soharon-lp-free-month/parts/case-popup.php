@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</div>
 					<div class="cpop__hl" data-cpop-in>
 						<p class="cpop__hl-num"><span class="cpop__hl-val" data-f="hl"></span><span class="accent cpop__hl-sfx" data-f="hlsfx">+</span></p>
-						<p class="cpop__hl-label"><span class="cpop__dash" aria-hidden="true"></span><span data-f="hllabel"></span></p>
+						<p class="cpop__hl-label"><span data-f="hllabel"></span></p>
 					</div>
 					<dl class="cpop__metrics" data-cpop-in></dl>
 					<div class="cpop__about" data-cpop-in>
