@@ -278,19 +278,6 @@
 		function success(v) {
 			LP.track('lead_submit', { form: 'lp_free_month', budget: v.budget, licence: v.licence, start: v.start });
 			slide.classList.remove('is-busy');
-			// with a thank-you page: show the tick, then go straight there (no panel swap)
-			if (LP.cfg.thanks) {
-				LP.knobSpeed(knob, 1);
-				LP.q('.slide__done', slide).textContent = 'Request received!';
-				slide.classList.add('is-done');
-				var ck = LP.q('.slide__check path', slide), ar = LP.q('.slide__arrow', slide);
-				if (gsap && !LP.reduced) {
-					gsap.timeline().to(ar, { opacity: 0, scale: 0.5, duration: 0.15 }).to(ck, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.out' }, '-=0.05')
-						.add(function () { burst(handle); });
-				} else { ar.style.opacity = 0; ck.style.strokeDashoffset = 0; }
-				setTimeout(function () { w.location.href = LP.cfg.thanks; }, 700);
-				return;
-			}
 			LP.knobSpeed(knob, 1);
 			LP.q('.slide__done', slide).textContent = 'Request received!';
 			var name = LP.q('[data-lead-name]', wrap);
@@ -298,28 +285,31 @@
 			var panel = LP.q('[data-lead-success]', wrap);
 			var check = LP.q('.slide__check path', slide);
 			var arrow = LP.q('.slide__arrow', slide);
+			// thank-you message stays for about 1 s, then the thank-you page
+			function goThanks() { if (LP.cfg.thanks) setTimeout(function () { w.location.href = LP.cfg.thanks; }, 1000); }
 			if (!gsap || LP.reduced) {
 				slide.classList.add('is-done');
 				form.hidden = true; panel.hidden = false;
 				LP.q('.lead__check path', panel).style.strokeDashoffset = 0;
 				LP.q('.lead__stitle', panel).focus();
+				goThanks();
 				return;
 			}
-			var tl = gsap.timeline();
-			tl.to(arrow, { opacity: 0, scale: 0.5, duration: 0.2 })
-				.to(check, { strokeDashoffset: 0, duration: 0.4, ease: 'power2.out' }, '-=0.05')
-				.add(function () { burst(handle); slide.classList.add('is-done'); }, '-=0.3')
-				.to({}, { duration: 1.0 })
-				.to(form, { opacity: 0, rotationX: 8, y: -10, duration: 0.35, ease: 'power2.in', transformOrigin: '50% 0%' })
+			var tl = gsap.timeline({ onComplete: goThanks });
+			tl.to(arrow, { opacity: 0, scale: 0.5, duration: 0.15 })
+				.to(check, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.out' }, '-=0.05')
+				.add(function () { burst(handle); slide.classList.add('is-done'); }, '-=0.2')
+				.to({}, { duration: 0.25 })
+				.to(form, { opacity: 0, duration: 0.25, ease: 'power1.in' })
 				.add(function () {
 					var h = wrap.offsetHeight;
 					form.hidden = true; panel.hidden = false;
 					panel.style.minHeight = h + 'px';
 				})
-				.fromTo(panel, { opacity: 0, rotationX: 8, y: 12, transformOrigin: '50% 0%' }, { opacity: 1, rotationX: 0, y: 0, duration: 0.6, ease: 'power3.out' })
-				.fromTo(LP.q('.lead__check', panel), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(2)' }, '-=0.4')
-				.to(LP.q('.lead__check path', panel), { strokeDashoffset: 0, duration: 0.5, ease: 'power2.out' }, '-=0.25')
-				.fromTo(LP.qa('.lead__stitle,.lead__stext,.lead__wa', panel), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 }, '-=0.3')
+				.fromTo(panel, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out' })
+				.fromTo(LP.q('.lead__check', panel), { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2)' }, '-=0.2')
+				.to(LP.q('.lead__check path', panel), { strokeDashoffset: 0, duration: 0.35, ease: 'power2.out' }, '-=0.2')
+				.fromTo(LP.qa('.lead__stitle,.lead__stext,.lead__wa', panel), { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.05 }, '-=0.3')
 				.add(function () { LP.q('.lead__stitle', panel).focus({ preventScroll: true }); });
 		}
 
