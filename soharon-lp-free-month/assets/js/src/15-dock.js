@@ -45,7 +45,7 @@
 		var current = null;
 		var preferred = {}; // section id → last clicked item key (Portfolio vs Case Studies)
 		items.forEach(function (a) {
-			a.addEventListener('click', function () { preferred[a.getAttribute('data-dock-sec')] = a.getAttribute('data-dock-item'); activate(a.getAttribute('data-dock-sec')); });
+			a.addEventListener('click', function () { preferred[a.getAttribute('data-dock-sec')] = a.getAttribute('data-dock-item'); if (LP.goTo) LP.goTo(a.getAttribute('data-dock-sec')); else activate(a.getAttribute('data-dock-sec')); });
 		});
 		function itemFor(sec) {
 			if (!sec) return null;
@@ -77,11 +77,8 @@
 			}
 		}
 		d.addEventListener('lp:active', function (e) {
-			var id = e.detail && e.detail.id;
-			var hero = LP.q('.s-hero');
-			if (!id && current && current.getAttribute('data-dock-sec') === 'get-quote' && hero && w.scrollY < hero.offsetHeight) return;
-			activate(id);
+			activate(e.detail && e.detail.id);
 		});
-		d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-open-form]')) activate('get-quote'); });
+		d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-open-form]') && !e.target.closest('[data-dock-item]')) { if (LP.goTo) LP.goTo('get-quote'); else activate('get-quote'); } });
 	});
 })(window, document);

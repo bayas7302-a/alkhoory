@@ -197,22 +197,99 @@
 		}, { threshold: 0.3 });
 	};
 
-	/* ---------- active section (nav + dock) ---------- */
+	/* ---------- in-page scrolling ----------
+	   Native smooth scrolling stops short when sections above the target change height
+	   mid-scroll (lazy images, reveals). This one re-reads the target every frame. */
+	var scrollRaf = 0;
+	function stopScroll() { if (scrollRaf) { w.cancelAnimationFrame(scrollRaf); scrollRaf = 0; } }
+	['wheel', 'touchstart', 'keydown'].forEach(function (ev) { w.addEventListener(ev, stopScroll, { passive: true }); });
+	LP.scrollTo = function (target, offset) {
+		offset = offset == null ? 24 : offset;
+		var dest = function () {
+			if (typeof target === 'number') return target;
+			return Math.max(0, target.getBoundingClientRect().top + w.pageYOffset - offset);
+		};
+		stopScroll();
+		var html = d.documentElement;
+		if (LP.reduced) { w.scrollTo(0, dest()); return; }
+		var start = w.pageYOffset, t0 = null;
+		var dur = Math.min(1400, Math.max(600, Math.abs(dest() - start) * 0.18));
+		var prevBehavior = html.style.scrollBehavior;
+		html.style.scrollBehavior = 'auto';
+		function step(now) {
+			if (t0 === null) t0 = now;
+			var t = Math.min(1, (now - t0) / dur);
+			var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // easeInOutCubic
+			var max = html.scrollHeight - w.innerHeight;
+			w.scrollTo(0, Math.min(max, start + (dest() - start) * e));
+			if (t < 1) scrollRaf = w.requestAnimationFrame(step);
+			else { scrollRaf = 0; html.style.scrollBehavior = prevBehavior; }
+		}
+		scrollRaf = w.requestAnimationFrame(step);
+	};
+	d.addEventListener('click', function (e) {
+		if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+		var a = e.target.closest && e.target.closest('a[href^="#"]');
+		if (!a || a.hasAttribute('data-open-form') || a.getAttribute('href') === '#get-quote' || a.closest('.cpop')) return; // the form links are handled in 01-hero.js
+		var id = a.getAttribute('href').slice(1);
+		var el = id === 'top' ? 0 : (id && d.getElementById(id));
+		if (el === null || el === undefined || el === '') return;
+		e.preventDefault();
+		LP.scrollTo(el === 0 ? 0 : el);
+		if (w.history && history.replaceState) history.replaceState(history.state, '', '#' + id);
+	});
+
+	/* ---------- active section (nav + dock) ----------
+	   The section under a line 35% down the screen is active. The hero counts as
+	   'get-quote' once the page is scrolled (nothing is active at the very top).
+	   After a menu click, LP.goTo(id) holds that item active until the scroll settles,
+	   so the highlight does not flick through the sections in between. */
 	function initActive() {
 		var secs = LP.qa('[data-nav]');
-		if (!secs.length || !('IntersectionObserver' in w)) return;
-		var current = null;
-		var vis = {};
-		var o = new IntersectionObserver(function (entries) {
-			entries.forEach(function (e) { vis[e.target.getAttribute('data-nav')] = e.isIntersecting ? e.intersectionRatio : 0; });
-			var best = null, bestR = 0;
-			for (var k in vis) { if (vis[k] > bestR) { bestR = vis[k]; best = k; } }
-			if (best !== current) {
-				current = best;
-				d.dispatchEvent(new CustomEvent('lp:active', { detail: { id: best } }));
+		var hero = LP.q('.s-hero');
+		if (!secs.length && !hero) return;
+		var current, lock = null, settle = 0, ticking = false, heroPicked = false;
+		function emit(id) {
+			if (id === current) return;
+			current = id;
+			d.dispatchEvent(new CustomEvent('lp:active', { detail: { id: id } }));
+		}
+		function compute() {
+			var line = w.innerHeight * 0.35, id = null;
+			for (var i = 0; i < secs.length; i++) {
+				var r = secs[i].getBoundingClientRect();
+				if (r.top <= line && r.bottom > line) { id = secs[i].getAttribute('data-nav'); break; }
 			}
-		}, { threshold: [0, 0.15, 0.3, 0.5, 0.75], rootMargin: '-30% 0px -40% 0px' });
-		secs.forEach(function (s) { o.observe(s); });
+			if (id) heroPicked = false;
+			if (!id && hero && (heroPicked || w.scrollY > 160)) {
+				var h = hero.getBoundingClientRect();
+				if (h.top <= line && h.bottom > line) id = 'get-quote';
+			}
+			return id;
+		}
+		function update() {
+			ticking = false;
+			if (lock) return;
+			emit(compute());
+		}
+		w.addEventListener('scroll', function () {
+			if (lock) {
+				clearTimeout(settle);
+				settle = setTimeout(function () { lock = null; update(); }, 180);
+				return;
+			}
+			if (!ticking) { ticking = true; w.requestAnimationFrame(update); }
+		}, { passive: true });
+		w.addEventListener('resize', function () { if (!ticking) { ticking = true; w.requestAnimationFrame(update); } });
+		LP.goTo = function (id) {
+			lock = id;
+			heroPicked = id === 'get-quote';
+			emit(id);
+			clearTimeout(settle);
+			// release even if the page does not need to scroll
+			settle = setTimeout(function () { lock = null; update(); }, 1200);
+		};
+		update();
 	}
 
 	/* ---------- boot ---------- */

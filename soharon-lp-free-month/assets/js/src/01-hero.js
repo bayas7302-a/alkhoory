@@ -27,12 +27,14 @@
 
 		/* ---------- "claim" buttons → form ---------- */
 		d.addEventListener('click', function (e) {
-			var b = e.target.closest && e.target.closest('[data-open-form]');
+			var b = e.target.closest && e.target.closest('[data-open-form], a[href="#get-quote"]');
 			if (!b) return;
 			var target = d.getElementById('get-quote');
 			if (!target) return;
 			e.preventDefault();
-			target.scrollIntoView({ behavior: LP.reduced ? 'auto' : 'smooth', block: 'center' });
+			// desktop: the form sits in the hero → go to the top of the page; smaller screens: centre the form
+			if (w.matchMedia('(min-width: 1200px)').matches) LP.scrollTo(0);
+			else LP.scrollTo(target, Math.max(24, (w.innerHeight - target.offsetHeight) / 2));
 			var name = d.getElementById('lp-name');
 			if (name) setTimeout(function () { name.focus({ preventScroll: true }); }, LP.reduced ? 0 : 700);
 		});
@@ -98,16 +100,14 @@
 			a.addEventListener('mouseenter', function () { hover = a; moveInd(false); });
 			a.addEventListener('focus', function () { hover = a; moveInd(false); });
 			a.addEventListener('blur', function () { hover = null; moveInd(false); });
-			a.addEventListener('click', function () { if (a.getAttribute('data-link') === 'get-quote') setActive('get-quote'); });
+			a.addEventListener('click', function () { var id = a.getAttribute('data-link'); if (LP.goTo) LP.goTo(id); else setActive(id); });
 		});
 		var list = LP.q('.hnav__links', nav);
 		if (list) list.addEventListener('mouseleave', function () { hover = null; moveInd(false); });
-		d.addEventListener('lp:active', function (e) {
-			var id = e.detail.id;
-			if (!id && active === 'get-quote' && w.scrollY < hero.offsetHeight) return; // keep Get Quote while the form is on screen
-			setActive(id);
+		d.addEventListener('lp:active', function (e) { setActive(e.detail.id); });
+		d.addEventListener('click', function (e) {
+			if (e.target.closest && e.target.closest('[data-open-form]') && !e.target.closest('.hnav__links')) { if (LP.goTo) LP.goTo('get-quote'); else setActive('get-quote'); }
 		});
-		d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-open-form]')) setActive('get-quote'); });
 		w.addEventListener('resize', function () { moveInd(true); });
 	}
 
@@ -276,6 +276,8 @@
 
 		function success(v) {
 			LP.track('lead_submit', { form: 'lp_free_month', budget: v.budget, licence: v.licence, start: v.start });
+			// then send the visitor to the thank-you page (as the old page did) once the success message has shown
+			if (LP.cfg.thanks) setTimeout(function () { w.location.href = LP.cfg.thanks; }, LP.reduced ? 1500 : 3500);
 			slide.classList.remove('is-busy');
 			LP.knobSpeed(knob, 1);
 			LP.q('.slide__done', slide).textContent = 'Request received!';

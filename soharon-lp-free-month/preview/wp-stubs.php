@@ -54,7 +54,7 @@ function wp_footer() {
 	foreach ( array( 'gsap', 'ScrollTrigger', 'Flip' ) as $v ) {
 		echo '<script src="/assets/vendor/' . $v . '.min.js"></script>' . "\n";
 	}
-	echo '<script>window.LP_CFG=' . json_encode( array( 'rest' => '/wp-json/soharon/v1/', 'nonce' => 'preview', 'whatsapp' => 'https://wa.me/971551514803', 'year' => (int) gmdate( 'Y' ), 'preview' => true ) ) . ';</script>' . "\n";
+	echo '<script>window.LP_CFG=' . json_encode( array( 'rest' => '/wp-json/soharon/v1/', 'nonce' => 'preview', 'whatsapp' => 'https://wa.me/971551514803', 'year' => (int) gmdate( 'Y' ), 'thanks' => '/message-sent-dm-free-month/', 'preview' => true ) ) . ';</script>' . "\n";
 	foreach ( soharon_lp_preview_files( 'assets/js/src', 'js' ) as $f ) {
 		echo '<script src="/assets/js/src/' . basename( $f ) . '"></script>' . "\n";
 	}
