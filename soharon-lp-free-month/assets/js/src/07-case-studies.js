@@ -205,7 +205,7 @@
 			}
 		}
 
-		function loadMore(key) {
+		function loadMore(key, perPage) {
 			var st = state[key];
 			if (!st) return Promise.resolve([]);
 			if (st.loading) return st.loading;
@@ -215,7 +215,7 @@
 			var wrap = LP.q('.s-cases__more', st.panel);
 			var btn = wrap && LP.q('[data-load-more]', wrap);
 			var knob = btn && LP.q('.knob', btn);
-			var per = 6;
+			var per = perPage || 6;
 			var page = Math.floor(st.items.length / per) + 1;
 			if (btn) btn.setAttribute('aria-busy', 'true');
 			if (knob) LP.knobSpeed(knob, 6, 0.3);
@@ -254,6 +254,19 @@
 			return st.loading;
 		}
 
+		/* every case study of a tab (phone carousel): big pages until the total is reached */
+		function loadAll(key) {
+			var st = state[key];
+			if (!st) return Promise.resolve();
+			var guard = 0;
+			function next() {
+				if (st.items.length >= st.total || guard++ > 10) return Promise.resolve();
+				var before = st.items.length;
+				return loadMore(key, 50).then(function () { if (st.items.length > before) return next(); });
+			}
+			return next();
+		}
+
 		LP.qa('[data-load-more]', sec).forEach(function (btn) {
 			var key = btn.closest('[data-panel]').getAttribute('data-panel');
 			btn.addEventListener('click', function (e) { e.preventDefault(); loadMore(key); });
@@ -288,6 +301,7 @@
 			items: function (key) { return state[key] ? state[key].items : []; },
 			total: function (key) { return state[key] ? state[key].total : 0; },
 			loadMore: loadMore,
+			loadAll: loadAll,
 			card: function (key, i) { return state[key] ? LP.q('.case[data-index="' + i + '"]', state[key].grid) : null; },
 			activate: function (key) { activate(key, false); },
 			current: function () { return current; }

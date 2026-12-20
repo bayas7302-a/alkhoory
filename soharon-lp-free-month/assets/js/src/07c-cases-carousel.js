@@ -1,6 +1,6 @@
 /* 07c · Case studies on phones: each tab's cards become a swipe carousel.
-   A pager (prev / 01 of 07 / next) replaces "Load more"; more cards load by themselves
-   as the visitor nears the end. Desktop and tablet keep the grid + Load more. */
+   A pager (prev / 01 of 07 / next) replaces "Load more". Every case study of every tab is
+   loaded once the section comes near, so the visitor can swipe through all of them. Desktop and tablet keep the grid + Load more. */
 (function (w, d) {
 	'use strict';
 	var LP = w.LP;
@@ -10,6 +10,7 @@
 		var C = LP.cases;
 		if (!C || init.done) return;
 		init.done = true;
+		var syncs = [];
 		var chev = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 		LP.qa('.s-cases__panel').forEach(function (panel) {
 			var key = panel.getAttribute('data-panel');
@@ -24,7 +25,6 @@
 			grid.parentNode.insertBefore(bar, grid.nextSibling);
 			var pos = LP.q('[data-spos]', bar), tot = LP.q('[data-stotal]', bar), fill = LP.q('.s-cases__sfill', bar);
 			var prev = LP.q('[data-dir="-1"]', bar), next = LP.q('[data-dir="1"]', bar);
-			var busy = false;
 			function pad(n) { return (n < 10 ? '0' : '') + n; }
 			function step() {
 				var c = grid.querySelector('.case');
@@ -41,12 +41,6 @@
 				fill.style.width = (total ? ((i + 1) / total) * 100 : 0) + '%';
 				prev.disabled = i <= 0;
 				next.disabled = i >= total - 1;
-				// near the end of what is loaded → fetch the next batch
-				var loaded = C.items(key).length;
-				if (!busy && loaded < C.total(key) && i >= loaded - 2) {
-					busy = true;
-					C.loadMore(key).then(function () { busy = false; sync(); }, function () { busy = false; });
-				}
 			}
 			var ticking = false;
 			grid.addEventListener('scroll', function () {
@@ -57,15 +51,28 @@
 				if (!b || b.disabled) return;
 				var dir = parseInt(b.getAttribute('data-dir'), 10);
 				var go = function () { grid.scrollTo({ left: (index() + dir) * step(), behavior: LP.reduced ? 'auto' : 'smooth' }); };
-				if (dir > 0 && index() + 1 >= C.items(key).length && C.items(key).length < C.total(key)) {
-					busy = true;
-					C.loadMore(key).then(function () { busy = false; go(); }, function () { busy = false; });
-				} else go();
+				if (dir > 0 && index() + 1 >= C.items(key).length && C.items(key).length < C.total(key)) C.loadAll(key).then(go);
+				else go();
 			});
 			if (mq.addEventListener) mq.addEventListener('change', sync);
 			d.addEventListener('lp:cases-tab', sync);
+			syncs.push(sync);
 			sync();
 		});
+
+		/* load everything once the section is about one screen away (phones only) */
+		var loaded = false;
+		function loadAll() {
+			if (loaded || !mq.matches) return;
+			loaded = true;
+			C.tabs.forEach(function (k) { C.loadAll(k).then(function () { syncs.forEach(function (f) { f(); }); }); });
+		}
+		var sec = LP.q('#case-studies') || LP.q('.s-cases');
+		if ('IntersectionObserver' in w && sec) {
+			var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); loadAll(); } }, { rootMargin: '100% 0px' });
+			io.observe(sec);
+		} else loadAll();
+		if (mq.addEventListener) mq.addEventListener('change', loadAll);
 	}
 
 	LP.ready(function () {

@@ -118,7 +118,7 @@ html:not(.lp-seg-js) .seg__opt input:checked+span{background:rgba(255,255,255,.1
 .slide__icon{position:relative}
 .slide__arrow,.slide__check{grid-area:1/1;width:100%;height:100%}
 .slide__check path{stroke-dasharray:1;stroke-dashoffset:1}
-.slide__label{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;padding-left:40px;font-weight:500;font-size:15px;line-height:1.5;color:rgba(255,255,255,.9);pointer-events:none;opacity:calc(1 - var(--p)*1.2);clip-path:inset(0 0 0 calc(var(--x,0px) + var(--clip,64px)));-webkit-clip-path:inset(0 0 0 calc(var(--x,0px) + var(--clip,64px)))}
+.slide__label{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;padding-left:40px;font-weight:500;font-size:15px;line-height:1.5;color:rgba(255,255,255,.9);pointer-events:none}
 .slide__text{background:linear-gradient(90deg,rgba(255,255,255,.75) 0%,#fff 45%,rgba(255,255,255,.75) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:lp-slide-shim 2.6s linear infinite}
 @keyframes lp-slide-shim{0%{background-position:100% 0}100%{background-position:-150% 0}}
 .slide__done{display:none}
