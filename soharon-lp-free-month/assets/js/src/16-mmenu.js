@@ -84,12 +84,15 @@
 			if (tl) tl.kill();
 			if (!anim || instant) { done(); }
 			else {
+				// close: shrink softly toward the menu button and fade (no clip-path dot)
 				var o = origin();
-				var to = 'circle(24px at ' + o.x + 'px ' + o.y + 'px)';
+				box.style.setProperty('--mx', o.x + 'px');
+				box.style.setProperty('--my', o.y + 'px');
+				gsap.set(box, { clipPath: 'none', webkitClipPath: 'none' });
 				tl = gsap.timeline({ onComplete: done })
 					.to(items(), { opacity: 0, duration: 0.15, ease: 'power2.in' }, 0)
-					.to(box, { clipPath: to, webkitClipPath: to, scale: 0.96, duration: 0.45, ease: 'power3.inOut' }, 0.05)
-					.to(backdrop, { opacity: 0, duration: 0.35 }, 0.15);
+					.to(box, { opacity: 0, scale: 0.9, duration: 0.35, ease: 'power2.in' }, 0.05)
+					.to(backdrop, { opacity: 0, duration: 0.3 }, 0.1);
 			}
 			if (!instant && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 		}

@@ -237,6 +237,7 @@
 			}
 			locked = true;
 			slide.classList.add('is-busy');
+			LP.q('.slide__done', slide).textContent = 'Sending…';
 			LP.knobSpeed(knob, 3.3);
 			v.page = w.location.href;
 			v.utm = (w.location.search || '').slice(1, 400);
@@ -276,9 +277,20 @@
 
 		function success(v) {
 			LP.track('lead_submit', { form: 'lp_free_month', budget: v.budget, licence: v.licence, start: v.start });
-			// then send the visitor to the thank-you page (as the old page did) once the success message has shown
-			if (LP.cfg.thanks) setTimeout(function () { w.location.href = LP.cfg.thanks; }, LP.reduced ? 1500 : 3500);
 			slide.classList.remove('is-busy');
+			// with a thank-you page: show the tick, then go straight there (no panel swap)
+			if (LP.cfg.thanks) {
+				LP.knobSpeed(knob, 1);
+				LP.q('.slide__done', slide).textContent = 'Request received!';
+				slide.classList.add('is-done');
+				var ck = LP.q('.slide__check path', slide), ar = LP.q('.slide__arrow', slide);
+				if (gsap && !LP.reduced) {
+					gsap.timeline().to(ar, { opacity: 0, scale: 0.5, duration: 0.15 }).to(ck, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.out' }, '-=0.05')
+						.add(function () { burst(handle); });
+				} else { ar.style.opacity = 0; ck.style.strokeDashoffset = 0; }
+				setTimeout(function () { w.location.href = LP.cfg.thanks; }, 700);
+				return;
+			}
 			LP.knobSpeed(knob, 1);
 			LP.q('.slide__done', slide).textContent = 'Request received!';
 			var name = LP.q('[data-lead-name]', wrap);

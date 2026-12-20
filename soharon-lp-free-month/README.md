@@ -63,7 +63,7 @@ Attach it to the existing Google Ads Conversion Tracking tag (and a GA4 `generat
 - Every lead is also saved in wp-admin → **LP Leads** (private), so nothing is lost if an e-mail fails.
 - Protection: nonce (auto-refreshed if a cached page holds an old one), honeypot field, 5 submissions / 10 min per IP.
 - Change recipients: `SOHARON_LP_LEAD_TO` in `inc/lead-form.php`.
-- After a successful submit the visitor sees the thank-you message, then (about 3.5 s later) is sent to `/message-sent-dm-free-month/`, like the old page. The `lead_submit` dataLayer event fires before that. Change the URL with the `soharon_lp_thanks_url` filter.
+- After a successful submit the slider shows a tick and the visitor goes straight to `/message-sent-dm-free-month/` (about 0.7 s), like the old page. The `lead_submit` dataLayer event fires first. The e-mail is sent right after the visitor gets the answer, so SMTP never slows the form down; the lead is saved before that. Change the URL with the `soharon_lp_thanks_url` filter.
 
 ## 7. Case studies (automatic)
 

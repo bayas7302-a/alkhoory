@@ -141,17 +141,29 @@ function soharon_lp_handle_lead( WP_REST_Request $req ) {
 		)
 	);
 
-	$sent = wp_mail(
-		SOHARON_LP_LEAD_TO,
-		'New lead: ' . $name . ' (Free Month LP)',
-		$html,
-		array( 'Content-Type: text/html; charset=UTF-8' )
+	// Answer the visitor first, then send the e-mail (SMTP can take a few seconds).
+	// The lead is already saved above, so nothing is lost if the e-mail fails.
+	add_action(
+		'shutdown',
+		function () use ( $name, $html ) {
+			if ( function_exists( 'fastcgi_finish_request' ) ) {
+				fastcgi_finish_request();
+			} elseif ( function_exists( 'litespeed_finish_request' ) ) {
+				litespeed_finish_request();
+			}
+			wp_mail(
+				SOHARON_LP_LEAD_TO,
+				'New lead: ' . $name . ' (Free Month LP)',
+				$html,
+				array( 'Content-Type: text/html; charset=UTF-8' )
+			);
+		},
+		0
 	);
 
 	return rest_ensure_response(
 		array(
 			'ok'   => true,
-			'mail' => (bool) $sent,
 			'name' => $name,
 		)
 	);
