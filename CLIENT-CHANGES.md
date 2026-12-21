@@ -163,3 +163,10 @@ New plugin `fierro-shipping-whatsapp/` (zip: `fierro-shipping-whatsapp.zip`). Ho
 - ✅ Checkout card form (Stripe): custom appearance passed to the Stripe plugin (`wc_stripe_upe_params.appearance`, set in checkout widget f1e2cp0). Taller fields with a darker 1px outline like the site's inputs (square on desktop, 9px corners on phones), Jost 16/14px, and no inner box inside "Payment options". Stripe is blocked in the test browser, so the look inside the card frame needs checking on a real device.
 - ✅ Checkout outside the UAE: the "Order via WhatsApp" box is hidden (it's the only option, and the button already says "Send order on WhatsApp"). Shipping label shortened to "Via WhatsApp" (zone "Locations not covered…", editable there).
 - ✅ Cart: below the free-delivery amount, shipping shows "Calculated at checkout" instead of "Free" while the emirate isn't known yet (cart script f1e2fs0).
+
+### Pay-for-order page (payment link for international orders) — 2026-12-21
+- Restyled `checkout/order-pay/...` (CSS/JS appended to checkout page 12, widget f1e2cp0, scoped to `body.woocommerce-order-pay`):
+  narrow centred box like the checkout's Your Order box, light Jost table with prices right-aligned, "via International Shipping" as small grey subtext,
+  "Payment method: Order via WhatsApp" row hidden, mauve WooCommerce payment box / "Payment methods" label removed,
+  "— OR —" + Apple Pay / Google Pay / Link moved below the PAY FOR ORDER button. Mobile: rounded 9px box, 14px text.
+- Snapshot after the change: site-backups/2026-12-21-before-changes/12-checkout-after-orderpay.json
