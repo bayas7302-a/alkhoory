@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       FIERRO Shipping & WhatsApp Orders
  * Description:       UAE delivery by emirate (rates are edited in WooCommerce → Settings → Shipping), a Remote areas list, and WhatsApp order requests for customers outside the UAE with an easy "add shipping fee" box on the order.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            FIERRO
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -37,6 +37,7 @@ final class Fierro_Shipping_WhatsApp {
 		add_filter( 'woocommerce_order_formatted_billing_address', array( __CLASS__, 'formatted_billing' ), 10, 2 );
 		add_filter( 'woocommerce_order_formatted_shipping_address', array( __CLASS__, 'formatted_shipping' ), 10, 2 );
 		add_action( 'wp_footer', array( __CLASS__, 'checkout_script' ), 30 );
+		add_filter( 'woocommerce_checkout_posted_data', array( __CLASS__, 'clean_posted_area' ) );
 
 		// Shipping label: price with the delivery time (method title) as sub text.
 		add_filter( 'woocommerce_cart_shipping_method_full_label', array( __CLASS__, 'shipping_label' ), 20, 2 );
@@ -120,6 +121,16 @@ final class Fierro_Shipping_WhatsApp {
 		return $fields;
 	}
 
+	/** Keep the remote area only when "Remote areas" is the chosen emirate. */
+	public static function clean_posted_area( $data ) {
+		foreach ( array( 'billing', 'shipping' ) as $p ) {
+			if ( isset( $data[ $p . '_remote_area' ] ) && ! ( isset( $data[ $p . '_country' ], $data[ $p . '_state' ] ) && 'AE' === $data[ $p . '_country' ] && self::REMOTE_STATE === $data[ $p . '_state' ] ) ) {
+				$data[ $p . '_remote_area' ] = '';
+			}
+		}
+		return $data;
+	}
+
 	private static function add_area_to_address( $address, $area ) {
 		if ( $area ) {
 			$address['city'] = trim( ( isset( $address['city'] ) ? $address['city'] : '' ) . ', ' . $area, ', ' );
@@ -142,7 +153,7 @@ final class Fierro_Shipping_WhatsApp {
 		?>
 		<style>
 			.fierro-ship-note{display:block;font-size:12px;font-weight:300;color:#6d6e71;line-height:1.4;margin-top:2px}
-			.fierro-remote-area{display:none}
+			.fierro-remote-area{display:none!important}.fierro-remote-area.fierro-show{display:block!important}.fierro-hide-intl{display:none!important}
 		</style>
 		<script>
 		jQuery(function ($) {
@@ -151,7 +162,7 @@ final class Fierro_Shipping_WhatsApp {
 			}
 			function syncArea(prefix) {
 				var show = $('#' + prefix + '_country').val() === 'AE' && $('#' + prefix + '_state').val() === '<?php echo esc_js( self::REMOTE_STATE ); ?>';
-				$('#' + prefix + '_remote_area_field').toggle(show);
+				$('#' + prefix + '_remote_area_field').toggleClass('fierro-show', show);
 				if (!show) { $('#' + prefix + '_remote_area').val(''); }
 			}
 			function syncExpress() {
@@ -159,8 +170,16 @@ final class Fierro_Shipping_WhatsApp {
 				var c = $('#' + shipsTo() + '_country').val() || $('#billing_country').val();
 				$('.fierro-express, #wc-stripe-express-checkout-element, #wc-stripe-express-checkout-button-separator').toggleClass('fierro-hide-intl', !!c && c !== 'AE');
 			}
-			function sync() { syncArea('billing'); syncArea('shipping'); syncExpress(); }
-			$('<style>.fierro-hide-intl{display:none!important}</style>').appendTo('head');
+			function enhance() {
+				// Same dropdown style as Country and Emirate.
+				if (!$.fn.selectWoo) { return; }
+				$('#billing_remote_area, #shipping_remote_area').each(function () {
+					if (!$(this).hasClass('select2-hidden-accessible')) {
+						$(this).selectWoo({ minimumResultsForSearch: Infinity, width: '100%' });
+					}
+				});
+			}
+			function sync() { enhance(); syncArea('billing'); syncArea('shipping'); syncExpress(); }
 			$(document.body).on('change', '#billing_country, #billing_state, #shipping_country, #shipping_state, #ship-to-different-address-checkbox', function () { setTimeout(sync, 0); });
 			$(document.body).on('country_to_state_changed updated_checkout', function () { setTimeout(sync, 0); });
 			sync();

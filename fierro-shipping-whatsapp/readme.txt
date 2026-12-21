@@ -1,5 +1,5 @@
 === FIERRO Shipping & WhatsApp Orders ===
-Version: 1.0.0
+Version: 1.0.1
 Requires: WooCommerce
 
 UAE delivery by emirate and WhatsApp order requests for customers outside the UAE.
