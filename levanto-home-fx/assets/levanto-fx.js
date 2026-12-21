@@ -247,7 +247,7 @@
 			el.classList.add('lv-has-svg');
 			el.appendChild(svg);
 			runnerLoop(el, svg, function () { return lines[Math.floor(Math.random() * lines.length)]; },
-				{ max: 3, gap: [250, 1800], len: 90, width: 2.2, speed: 0.16 });
+				{ max: 2, gap: [400, 2200], len: 90, width: 2.2, speed: 0.16 });
 		});
 
 		/* Why Levanto: truchet flow grid (4x3 tiles of 160px, lanes at r = 60/80/100) */
@@ -314,7 +314,7 @@
 			el.style.backgroundImage = 'none';
 			el.classList.add('lv-has-svg');
 			el.appendChild(svg);
-			runnerLoop(el, g, route, { max: 4, gap: [200, 1500], len: 140, width: 4, speed: 0.2 });
+			runnerLoop(el, g, route, { max: 3, gap: [300, 1800], len: 140, width: 4, speed: 0.2 });
 		});
 	}
 
@@ -339,21 +339,46 @@
 		if (bg && bg !== 'none') { el.style.setProperty('--lv-wm', bg); }
 	});
 
-	/* ---------- 10. Parallax on decorative patterns ---------- */
-	if (!reduceMotion) {
-		var decos = $$('.lv-rings, .lv-glow, .lv-dots, .lv-flow').filter(function (d) { return !d.classList.contains('lv-cta-ring'); });
-		var ticking = false;
-		var parallax = function () {
-			var vh = window.innerHeight;
-			decos.forEach(function (d, i) {
-				var r = d.parentElement.getBoundingClientRect();
-				if (r.bottom < -200 || r.top > vh + 200) { return; }
-				var progress = (r.top + r.height / 2 - vh / 2) / vh;
-				d.style.translate = '0 ' + (progress * (i % 2 ? -40 : 40)).toFixed(1) + 'px';
-			});
-			ticking = false;
-		};
-		window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
-		parallax();
+	/* ---------- 10. Client logo carousel (Our clients strip) ---------- */
+	(function () {
+		var seen = [];
+		$$('.lv-client').forEach(function (cell) {
+			var strip = cell.parentElement;
+			if (strip && seen.indexOf(strip) < 0) { seen.push(strip); }
+		});
+		seen.forEach(function (strip) {
+			if (inEditor || strip.dataset.lvCarousel) { return; }
+			strip.dataset.lvCarousel = '1';
+			var cells = $$('.lv-client', strip);
+			var track = document.createElement('div');
+			track.className = 'lv-carousel-track';
+			cells.forEach(function (c) { track.appendChild(c); });
+			// repeat the set until one copy is wider than the strip, then double it for a seamless loop
+			var reps = Math.max(1, Math.ceil(1600 / (cells.length * 300)));
+			var base = [];
+			for (var r = 0; r < reps; r++) {
+				cells.forEach(function (c) { var n = r ? c.cloneNode(true) : c; if (r) { n.setAttribute('aria-hidden', 'true'); } base.push(n); track.appendChild(n); });
+			}
+			base.forEach(function (c) { var n = c.cloneNode(true); n.setAttribute('aria-hidden', 'true'); n.removeAttribute('data-interaction-id'); track.appendChild(n); });
+			strip.classList.add('lv-carousel');
+			strip.appendChild(track);
+			var measure = function () {
+				var shift = track.scrollWidth / 2;
+				track.style.setProperty('--lv-car-shift', shift + 'px');
+				track.style.setProperty('--lv-car-dur', Math.max(18, shift / 55) + 's');
+			};
+			measure();
+			window.addEventListener('load', measure);
+			window.addEventListener('resize', measure);
+		});
+	})();
+
+	/* ---------- 11. Pause animations in sections that are off-screen ---------- */
+	if ('IntersectionObserver' in window) {
+		var secs = $$('.elementor section, .elementor footer, .elementor [class*="lv-sec-"]');
+		var pauseObs = new IntersectionObserver(function (entries) {
+			entries.forEach(function (e) { e.target.classList.toggle('lv-paused', !e.isIntersecting); });
+		}, { rootMargin: '150px 0px' });
+		secs.forEach(function (s) { pauseObs.observe(s); });
 	}
 })();

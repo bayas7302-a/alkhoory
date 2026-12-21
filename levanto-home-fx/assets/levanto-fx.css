@@ -55,6 +55,7 @@ body { background-color: #faf6f0; }
 .elementor .lv-rings:not(.lv-cta-ring) {
 	transform-origin: 100% 0%;
 	animation: lv-ring-pulse 9s ease-in-out infinite;
+	will-change: transform, opacity;
 }
 .elementor .lv-sec-brands .lv-rings:not(.lv-cta-ring) + .lv-rings { transform-origin: 0% 0%; animation-delay: -4.5s; }
 @keyframes lv-ring-pulse {
@@ -71,20 +72,13 @@ body { background-color: #faf6f0; }
 	50% { transform: scale(1.06); opacity: .45; }
 }
 
-/* Light sweeps: a soft highlight travels across the dots and the flow lines */
+/* Dots and flow lines: a soft opacity pulse (GPU-composited, no repaint) */
 .elementor .lv-dots,
-.elementor .lv-flow {
-	-webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.35) 35%, #000 50%, rgba(0,0,0,.35) 65%, rgba(0,0,0,.35) 100%);
-	mask-image: linear-gradient(100deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.35) 35%, #000 50%, rgba(0,0,0,.35) 65%, rgba(0,0,0,.35) 100%);
-	-webkit-mask-size: 300% 100%; mask-size: 300% 100%;
-	-webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-	animation: lv-sweep 6s linear infinite;
+.elementor .lv-flow:not(.lv-has-svg) {
+	animation: lv-soft 6s ease-in-out infinite;
+	will-change: opacity;
 }
-.elementor .lv-flow { animation-duration: 5s; }
-@keyframes lv-sweep {
-	from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-	to { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
-}
+@keyframes lv-soft { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 
 /* Vector versions drawn by levanto-fx.js (replace the PNG, add orange runners) */
 .elementor .lv-has-svg { background-image: none !important; }
@@ -98,13 +92,12 @@ body { background-color: #faf6f0; }
 .lv-svgfx .lv-runner {
 	stroke: #b9612f;
 	opacity: .8;
-	filter: drop-shadow(0 0 3px rgba(183, 71, 18, .45));
 }
 
 /* Floating glows */
 .elementor .lv-glow {
-	filter: blur(8px);
 	animation: lv-float 16s ease-in-out infinite alternate;
+	will-change: transform;
 }
 @keyframes lv-float {
 	0% { transform: translate3d(0, 0, 0) scale(1); }
@@ -333,9 +326,9 @@ body { background-color: #faf6f0; }
 
 /* ------------------------------------------------------ logos */
 .elementor .lv-brand, .elementor .lv-client { transition: transform .5s var(--lv-ease), box-shadow .5s var(--lv-ease), background-color .4s; }
-.elementor .lv-brand img, .elementor .lv-client img { filter: grayscale(1); opacity: .72; transition: filter .5s, opacity .5s, transform .6s var(--lv-ease); }
+.elementor .lv-brand img, .elementor .lv-client img { transition: transform .6s var(--lv-ease); }
 .elementor .lv-brand:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(12, 43, 75, .12); }
-.elementor .lv-brand:hover img, .elementor .lv-client:hover img { filter: none; opacity: 1; transform: scale(1.04); }
+.elementor .lv-brand:hover img, .elementor .lv-client:hover img { transform: scale(1.06); }
 .elementor .lv-client:hover { background-color: #fffaf5; }
 
 /* --------------------------------------------------------- footer */
@@ -452,3 +445,27 @@ body { background-color: #faf6f0; }
 	.lv-form .lv-cf-actions { flex-direction: column; align-items: stretch; }
 	.lv-form input.wpcf7-submit { width: 100%; }
 }
+
+
+/* ------------------------------------------------ performance (1.4) */
+/* Pause every animation in sections that are off-screen (class set by levanto-fx.js). */
+.lv-paused, .lv-paused *, .lv-paused *::before, .lv-paused *::after { animation-play-state: paused !important; }
+/* Backdrop blur is the most expensive effect while scrolling over moving images:
+   keep it only on the sticky menu bar; the translucent backgrounds stay as they are. */
+.elementor :not(.lv-nav-pill) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* ------------------------------------------------ client logo carousel (1.4) */
+.lv-carousel { position: relative; overflow: hidden !important; display: block !important; }
+.lv-carousel-track { display: flex; width: max-content; animation: lv-carousel var(--lv-car-dur, 28s) linear infinite; will-change: transform; }
+.lv-carousel:hover .lv-carousel-track, .lv-carousel:focus-within .lv-carousel-track { animation-play-state: paused; }
+.lv-carousel .lv-client {
+	flex: 0 0 auto !important; width: var(--lv-car-cell, 300px) !important; box-sizing: border-box;
+	border-width: 0 0 0 1px !important; border-style: solid !important; border-color: rgba(12, 43, 75, .16) !important;
+}
+@keyframes lv-carousel { to { transform: translate3d(calc(-1 * var(--lv-car-shift, 50%)), 0, 0); } }
+.lv-carousel::before, .lv-carousel::after {
+	content: ''; position: absolute; top: 0; bottom: 0; width: 60px; z-index: 2; pointer-events: none;
+}
+.lv-carousel::before { left: 0; background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); }
+.lv-carousel::after { right: 0; background: linear-gradient(270deg, #fff, rgba(255,255,255,0)); }
+@media (max-width: 767px) { .lv-carousel { --lv-car-cell: 190px; } }
