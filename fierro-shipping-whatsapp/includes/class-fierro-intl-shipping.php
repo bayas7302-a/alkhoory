@@ -18,11 +18,11 @@ class Fierro_Intl_Quote_Shipping extends WC_Shipping_Method {
 			'title' => array(
 				'title'   => 'Title',
 				'type'    => 'text',
-				'default' => 'Shipping fee confirmed on WhatsApp',
+				'default' => 'Via WhatsApp',
 			),
 		);
 		$this->init_settings();
-		$this->title = $this->get_option( 'title', 'Shipping fee confirmed on WhatsApp' );
+		$this->title = $this->get_option( 'title', 'Via WhatsApp' );
 
 		add_action( 'woocommerce_update_options_shipping_' . $this->id, array( $this, 'process_admin_options' ) );
 	}
