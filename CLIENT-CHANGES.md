@@ -157,3 +157,6 @@ New plugin `fierro-shipping-whatsapp/` (zip: `fierro-shipping-whatsapp.zip`). Ho
 - ✅ Plugin 1.0.1 installed by client. The Remote area list now shows only for "Remote areas" (the theme forces every form row visible, so a stronger rule was added on the checkout page, widget f1e2cp0). It uses the same dropdown style as Country/Emirate. Checked at 390px and 1366px.
 - Plugin source is at 1.0.2 (the same hide rule inside the plugin). Uploading it is optional; the live site already has the fix.
 - Client decision: keep free UAE delivery from AED 150.
+- ✅ Plugin 1.1.0 installed: WooCommerce → Settings → Shipping → Shipping settings → "Free UAE delivery from" (AED) sets free shipping in every UAE zone. Empty = off. `[fierro_free_shipping_amount]` shows it in the visitor's currency (used in the top bar). The cart "away from Free Shipping" message reads it too.
+  Tested: set to 200 → AED 183 cart pays 25 (Dubai) / 35 (Abu Dhabi), and the zone Free shipping minimum updates to 200. Back to 150 → free. Top bar: "Above 150" (AED) / "$40.84" (USD).
+- ⚠️ After the 1.1.0 upload both UAE zones were missing (deleted). Recreated: zone 3 "UAE – Same day" (DU, SH, AJ; 25) and zone 4 "UAE – Next day" (AZ, UQ, RK, FU, REM; 35), each with Free shipping from 150.
