@@ -139,3 +139,18 @@ Backups before these changes: `site-backups/2026-12-21-before-changes/` (header 
 - ✅ Home – Best Sellers: same 40px side margins as the banner rows, so the first and last cards line up with the banners instead of running to the screen edge (checked 1024–1904px; phones unchanged).
 - ✅ Header (desktop): phone number and FIND STOCKIST sit on one line next to the menu on laptop screens (were stacked in two rows below ~1600px). Between 1025 and 1599px they use 16px text and 24px icons (14px / 20px below 1300px); full size from 1600px.
 - ℹ️ At exactly 1024px (tablet landscape) the desktop menu still wraps to two lines; it was like that before and isn't part of this fix.
+
+## Round 7 – 2026-12-21 shipping by emirate + WhatsApp orders
+New plugin `fierro-shipping-whatsapp/` (zip: `fierro-shipping-whatsapp.zip`). How to edit everything: `fierro-shipping-whatsapp/readme.txt`.
+
+- ✅ Checkout "State" is now **Emirate**: Dubai, Sharjah, Ajman, Abu Dhabi & Al Ain, Umm Al Quwain, Ras Al Khaimah, Fujairah, Remote areas.
+- ✅ Shipping zones (WooCommerce → Settings → Shipping):
+  - "UAE – Same day (Dubai, Sharjah, Ajman)": Flat rate "Same Day Delivery" AED 25.
+  - "UAE – Next day (other emirates & remote areas)": Flat rate "Next Day Delivery" AED 35.
+  - Both still have Free shipping from AED 150 (as before). Delete it in each zone if no longer wanted.
+  - "Locations not covered…": "International – fee confirmed on WhatsApp".
+- ✅ Checkout shows the price with the method title underneath (e.g. "AED 25.00 / Same Day Delivery").
+- ✅ Remote areas → second dropdown (Khor Fakkan, Kalba, Dibba, Masfout, Masafi, Other outlying location), required; shown in the order address.
+- ✅ Outside the UAE: only "Order via WhatsApp"; button "Send order on WhatsApp". The order is saved as "Awaiting shipping fee", the New order email goes out, and WhatsApp opens with products, address and contact details. Tested with a UK address (test order #3089, deleted afterwards).
+- ✅ Order screen: "International shipping fee" box. Enter the fee → Update → total recalculated; option to email the payment link (status "Payment link sent").
+- Rates tested through the store: every emirate gives the right rate (25 / 35), and orders ≥ AED 150 get free shipping.
