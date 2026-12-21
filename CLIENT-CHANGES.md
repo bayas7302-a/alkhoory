@@ -131,3 +131,10 @@ Backups before these changes: `site-backups/2026-10-28-before-changes/` (cart, c
 - Client: FedEx rates for international customers only; UAE customers pay a fixed AED 25.
 - ⏳ The zip sent with this message held only the 3 layout screenshots, with no FedEx rates or account details. Still needed: FedEx account number + API keys (entered directly in the plugin, not sent by chat), ship-from address, box sizes/weights, services and countries.
 - ❓ "Fixed AED 25" for UAE: the site currently gives free shipping from AED 150 (and the top bar, Terms and Shipping pages say so). Keep free over 150, or always charge AED 25?
+
+## Round 6 – 2026-12-21 (laptop screen widths)
+Backups before these changes: `site-backups/2026-12-21-before-changes/` (header 425, home 34).
+
+- ✅ Header (desktop): menu stays on one line on laptop screens. The gap between links shrinks with the screen width (12px at 1280px, back to the full 66px from about 1900px), so CONTACT US no longer drops to a second line or touches the WhatsApp number. Checked 1280–1904px.
+- ✅ Home – Best Sellers: same 40px side margins as the banner rows, so the first and last cards line up with the banners instead of running to the screen edge (checked 1024–1904px; phones unchanged).
+- ℹ️ At exactly 1024px (tablet landscape) the desktop menu still wraps to two lines; it was like that before and isn't part of this fix.
