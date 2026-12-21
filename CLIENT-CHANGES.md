@@ -175,3 +175,10 @@ New plugin `fierro-shipping-whatsapp/` (zip: `fierro-shipping-whatsapp.zip`). Ho
 - Long "There are no shipping options available…" text → short grey "Select your emirate" (UAE, no emirate) / "Not available for this address". Live via JS in checkout widget f1e2cp0; plugin 1.1.1 does the same server-side (cart + checkout).
 - "Use a new payment method": removed the 40px list indent; list hidden when the customer has no saved cards.
 - Tabby: not installed (no Tabby plugin; Stripe 11.3 has no Tabby method). Needs the Tabby WooCommerce plugin + merchant keys.
+
+### More fixes — 2026-12-21 (evening)
+- Login popup (1327, shortcode widget 9bfb96e custom CSS): Remember Me left / "Forgot Your Password?" right, Jost 300 16px (12px mobile), black checkbox, link #540000 underlined.
+- Single product template 443: Tabby box (62a2561) and "MORE PAYMENT OPTIONS" button (086ab50) hidden on all devices (Advanced → Responsive; switch back on when Tabby is installed).
+- Cart (11, f1e2fs0 script): a new/incognito visitor saw "TO BE CONFIRMED" (no emirate known). Now "Free" once the free-delivery amount is reached, otherwise "Calculated at checkout".
+- WooCommerce notices (error / added to cart / info) site-wide: icon no longer overlaps the text (header 425, widget c82e0b2 custom CSS, `fierro-notice-fix`).
+- Backups: site-backups/2026-12-21-before-changes/1327-login-popup.json, 443-single-product.json, 425-header-before-notice-fix.json
