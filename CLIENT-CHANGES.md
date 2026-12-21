@@ -154,3 +154,6 @@ New plugin `fierro-shipping-whatsapp/` (zip: `fierro-shipping-whatsapp.zip`). Ho
 - ✅ Outside the UAE: only "Order via WhatsApp"; button "Send order on WhatsApp". The order is saved as "Awaiting shipping fee", the New order email goes out, and WhatsApp opens with products, address and contact details. Tested with a UK address (test order #3089, deleted afterwards).
 - ✅ Order screen: "International shipping fee" box. Enter the fee → Update → total recalculated; option to email the payment link (status "Payment link sent").
 - Rates tested through the store: every emirate gives the right rate (25 / 35), and orders ≥ AED 150 get free shipping.
+- ✅ Plugin 1.0.1 installed by client. The Remote area list now shows only for "Remote areas" (the theme forces every form row visible, so a stronger rule was added on the checkout page, widget f1e2cp0). It uses the same dropdown style as Country/Emirate. Checked at 390px and 1366px.
+- Plugin source is at 1.0.2 (the same hide rule inside the plugin). Uploading it is optional; the live site already has the fix.
+- Client decision: keep free UAE delivery from AED 150.

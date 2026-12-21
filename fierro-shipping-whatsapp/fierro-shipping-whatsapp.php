@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       FIERRO Shipping & WhatsApp Orders
  * Description:       UAE delivery by emirate (rates are edited in WooCommerce → Settings → Shipping), a Remote areas list, and WhatsApp order requests for customers outside the UAE with an easy "add shipping fee" box on the order.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Author:            FIERRO
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -153,7 +153,7 @@ final class Fierro_Shipping_WhatsApp {
 		?>
 		<style>
 			.fierro-ship-note{display:block;font-size:12px;font-weight:300;color:#6d6e71;line-height:1.4;margin-top:2px}
-			.fierro-remote-area{display:none!important}.fierro-remote-area.fierro-show{display:block!important}.fierro-hide-intl{display:none!important}
+			#billing_remote_area_field:not(.fierro-show),#shipping_remote_area_field:not(.fierro-show){display:none!important}.fierro-hide-intl{display:none!important}
 		</style>
 		<script>
 		jQuery(function ($) {
