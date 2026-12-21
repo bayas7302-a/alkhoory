@@ -170,3 +170,8 @@ New plugin `fierro-shipping-whatsapp/` (zip: `fierro-shipping-whatsapp.zip`). Ho
   "Payment method: Order via WhatsApp" row hidden, mauve WooCommerce payment box / "Payment methods" label removed,
   "— OR —" + Apple Pay / Google Pay / Link moved below the PAY FOR ORDER button. Mobile: rounded 9px box, 14px text.
 - Snapshot after the change: site-backups/2026-12-21-before-changes/12-checkout-after-orderpay.json
+
+### Checkout fixes — 2026-12-21 (later)
+- Long "There are no shipping options available…" text → short grey "Select your emirate" (UAE, no emirate) / "Not available for this address". Live via JS in checkout widget f1e2cp0; plugin 1.1.1 does the same server-side (cart + checkout).
+- "Use a new payment method": removed the 40px list indent; list hidden when the customer has no saved cards.
+- Tabby: not installed (no Tabby plugin; Stripe 11.3 has no Tabby method). Needs the Tabby WooCommerce plugin + merchant keys.

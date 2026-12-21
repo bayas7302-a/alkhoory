@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       FIERRO Shipping & WhatsApp Orders
  * Description:       UAE delivery by emirate (rates are edited in WooCommerce → Settings → Shipping), a Remote areas list, and WhatsApp order requests for customers outside the UAE with an easy "add shipping fee" box on the order.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Author:            FIERRO
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -51,6 +51,9 @@ final class Fierro_Shipping_WhatsApp {
 
 		// Shipping label: price with the delivery time (method title) as sub text.
 		add_filter( 'woocommerce_cart_shipping_method_full_label', array( __CLASS__, 'shipping_label' ), 20, 2 );
+		add_filter( 'woocommerce_no_shipping_available_html', array( __CLASS__, 'short_no_shipping' ) );
+		add_filter( 'woocommerce_cart_no_shipping_available_html', array( __CLASS__, 'short_no_shipping' ) );
+		add_filter( 'woocommerce_shipping_may_be_available_html', array( __CLASS__, 'short_no_shipping' ) );
 
 		// International: shipping method + WhatsApp "gateway".
 		add_action( 'woocommerce_shipping_init', array( __CLASS__, 'load_shipping_method' ) );
@@ -339,6 +342,24 @@ final class Fierro_Shipping_WhatsApp {
 			}
 		}
 		return '';
+	}
+
+	/**
+	 * Short shipping message instead of WooCommerce's long "There are no shipping options available..." text.
+	 */
+	public static function short_no_shipping( $html ) {
+		$customer = WC()->customer;
+		$country  = $customer ? $customer->get_shipping_country() : '';
+		$state    = $customer ? $customer->get_shipping_state() : '';
+		$states   = WC()->countries->get_states( 'AE' );
+		if ( 'AE' === $country && ( '' === $state || ! isset( $states[ $state ] ) ) ) {
+			$msg = __( 'Select your emirate', 'fierro-shipping-whatsapp' );
+		} elseif ( '' === $country ) {
+			$msg = __( 'Enter your address', 'fierro-shipping-whatsapp' );
+		} else {
+			$msg = __( 'Not available for this address', 'fierro-shipping-whatsapp' );
+		}
+		return '<span class="fierro-ship-msg">' . esc_html( $msg ) . '</span>';
 	}
 
 	public static function shipping_label( $label, $method ) {
