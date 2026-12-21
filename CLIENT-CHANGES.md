@@ -137,4 +137,5 @@ Backups before these changes: `site-backups/2026-12-21-before-changes/` (header 
 
 - ✅ Header (desktop): menu stays on one line on laptop screens. The gap between links shrinks with the screen width (12px at 1280px, back to the full 66px from about 1900px), so CONTACT US no longer drops to a second line or touches the WhatsApp number. Checked 1280–1904px.
 - ✅ Home – Best Sellers: same 40px side margins as the banner rows, so the first and last cards line up with the banners instead of running to the screen edge (checked 1024–1904px; phones unchanged).
+- ✅ Header (desktop): phone number and FIND STOCKIST sit on one line next to the menu on laptop screens (were stacked in two rows below ~1600px). Between 1025 and 1599px they use 16px text and 24px icons (14px / 20px below 1300px); full size from 1600px.
 - ℹ️ At exactly 1024px (tablet landscape) the desktop menu still wraps to two lines; it was like that before and isn't part of this fix.
