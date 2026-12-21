@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       FIERRO Shipping & WhatsApp Orders
  * Description:       UAE delivery by emirate (rates are edited in WooCommerce → Settings → Shipping), a Remote areas list, and WhatsApp order requests for customers outside the UAE with an easy "add shipping fee" box on the order.
- * Version:           1.0.2
+ * Version:           1.1.0
  * Author:            FIERRO
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -27,6 +27,7 @@ final class Fierro_Shipping_WhatsApp {
 	const INTL_METHOD   = 'fierro_intl_quote';
 	const REMOTE_STATE  = 'REM';
 	const DEFAULT_PHONE = '971527794759';
+	const FREE_MIN_OPT  = 'fierro_uae_free_shipping_min';
 
 	public static function init() {
 		// UAE emirates as the "State" list, with a Remote areas option.
@@ -38,6 +39,15 @@ final class Fierro_Shipping_WhatsApp {
 		add_filter( 'woocommerce_order_formatted_shipping_address', array( __CLASS__, 'formatted_shipping' ), 10, 2 );
 		add_action( 'wp_footer', array( __CLASS__, 'checkout_script' ), 30 );
 		add_filter( 'woocommerce_checkout_posted_data', array( __CLASS__, 'clean_posted_area' ) );
+
+		// One "free UAE delivery from" amount for every UAE zone + shortcode.
+		add_filter( 'woocommerce_shipping_settings', array( __CLASS__, 'shipping_settings' ) );
+		add_filter( 'woocommerce_shipping_free_shipping_instance_option', array( __CLASS__, 'free_instance_option' ), 5, 3 );
+		add_filter( 'woocommerce_shipping_free_shipping_is_available', array( __CLASS__, 'free_is_available' ), 20, 3 );
+		add_action( 'update_option_' . self::FREE_MIN_OPT, array( __CLASS__, 'sync_free_methods' ) );
+		add_action( 'add_option_' . self::FREE_MIN_OPT, array( __CLASS__, 'sync_free_methods' ) );
+		add_shortcode( 'fierro_free_shipping_amount', array( __CLASS__, 'sc_free_amount' ) );
+		add_action( 'wp_head', array( __CLASS__, 'head_data' ), 2 );
 
 		// Shipping label: price with the delivery time (method title) as sub text.
 		add_filter( 'woocommerce_cart_shipping_method_full_label', array( __CLASS__, 'shipping_label' ), 20, 2 );
@@ -186,6 +196,128 @@ final class Fierro_Shipping_WhatsApp {
 		});
 		</script>
 		<?php
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Free UAE delivery amount                                           */
+	/* ------------------------------------------------------------------ */
+
+	/** The amount in the shop currency (AED), or null when free UAE delivery is off. */
+	public static function free_min() {
+		$v = trim( (string) get_option( self::FREE_MIN_OPT, '150' ) );
+		return '' === $v ? null : (float) wc_format_decimal( $v );
+	}
+
+	public static function shipping_settings( $settings ) {
+		$field = array(
+			'title'    => 'Free UAE delivery from',
+			'desc'     => 'Order amount in AED for free delivery in every UAE zone (used by the "Free shipping" method in those zones). Leave empty to turn free UAE delivery off. Show it on the site with <code>[fierro_free_shipping_amount]</code>.',
+			'id'       => self::FREE_MIN_OPT,
+			'type'     => 'text',
+			'default'  => '150',
+			'css'      => 'width:100px;',
+			'desc_tip' => false,
+		);
+		$out = array();
+		$done = false;
+		foreach ( $settings as $s ) {
+			if ( ! $done && isset( $s['type'] ) && 'sectionend' === $s['type'] ) {
+				$out[] = $field;
+				$done  = true;
+			}
+			$out[] = $s;
+		}
+		if ( ! $done ) {
+			$out[] = $field;
+		}
+		return $out;
+	}
+
+	/** Whether a shipping zone (by method instance) covers the UAE. */
+	private static function is_uae_instance( $instance_id ) {
+		static $cache = array();
+		$instance_id = (int) $instance_id;
+		if ( ! $instance_id ) {
+			return false;
+		}
+		if ( ! isset( $cache[ $instance_id ] ) ) {
+			$cache[ $instance_id ] = false;
+			$zone = WC_Shipping_Zones::get_zone_by( 'instance_id', $instance_id );
+			if ( $zone ) {
+				foreach ( $zone->get_zone_locations() as $loc ) {
+					if ( 'AE' === $loc->code || 0 === strpos( $loc->code, 'AE:' ) ) {
+						$cache[ $instance_id ] = true;
+						break;
+					}
+				}
+			}
+		}
+		return $cache[ $instance_id ];
+	}
+
+	public static function free_instance_option( $value, $key, $method ) {
+		if ( ! in_array( $key, array( 'min_amount', 'requires' ), true ) || ! self::is_uae_instance( $method->instance_id ) ) {
+			return $value;
+		}
+		$min = self::free_min();
+		if ( null === $min ) {
+			return $value;
+		}
+		return 'min_amount' === $key ? $min : 'min_amount';
+	}
+
+	public static function free_is_available( $available, $package, $method ) {
+		if ( null === self::free_min() && self::is_uae_instance( $method->instance_id ) ) {
+			return false;
+		}
+		return $available;
+	}
+
+	/** Keep the number shown inside each UAE zone's Free shipping method in step with the global field. */
+	public static function sync_free_methods() {
+		$min = self::free_min();
+		if ( null === $min ) {
+			return;
+		}
+		foreach ( WC_Shipping_Zones::get_zones() as $z ) {
+			$zone = new WC_Shipping_Zone( $z['id'] );
+			foreach ( $zone->get_shipping_methods() as $m ) {
+				if ( 'free_shipping' === $m->id && self::is_uae_instance( $m->instance_id ) ) {
+					$key  = $m->get_instance_option_key();
+					$opts = (array) get_option( $key, array() );
+					$opts['min_amount'] = wc_format_decimal( $min );
+					$opts['requires']   = 'min_amount';
+					update_option( $key, $opts );
+				}
+			}
+		}
+		WC_Cache_Helper::get_transient_version( 'shipping', true );
+	}
+
+	/**
+	 * [fierro_free_shipping_amount] -> the free UAE delivery amount in the visitor's currency.
+	 * Accepts the same options as [fierro_convert], e.g. color="white". Empty when free delivery is off.
+	 */
+	public static function sc_free_amount( $atts ) {
+		$min = self::free_min();
+		if ( null === $min ) {
+			return '';
+		}
+		$atts = is_array( $atts ) ? $atts : array();
+		if ( shortcode_exists( 'fierro_convert' ) ) {
+			$attr = 'amount="' . esc_attr( $min ) . '"';
+			foreach ( $atts as $k => $v ) {
+				if ( 'amount' !== $k && ! is_int( $k ) ) {
+					$attr .= ' ' . sanitize_key( $k ) . '="' . esc_attr( $v ) . '"';
+				}
+			}
+			return do_shortcode( '[fierro_convert ' . $attr . ']' );
+		}
+		return wc_price( $min );
+	}
+
+	public static function head_data() {
+		echo '<script>window.fierroFreeShip=' . wp_json_encode( array( 'min' => self::free_min() ) ) . ';</script>' . "\n";
 	}
 
 	/* ------------------------------------------------------------------ */
