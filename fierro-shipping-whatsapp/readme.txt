@@ -1,0 +1,24 @@
+=== FIERRO Shipping & WhatsApp Orders ===
+Version: 1.0.0
+Requires: WooCommerce
+
+UAE delivery by emirate and WhatsApp order requests for customers outside the UAE.
+
+== Where to change things ==
+* Delivery charges and the delivery-time text: WooCommerce → Settings → Shipping.
+  - "UAE – Same day" zone (Dubai, Sharjah, Ajman): Flat rate → Cost (25) and Method title ("Same Day Delivery").
+  - "UAE – Next day" zone (Abu Dhabi & Al Ain, Umm Al Quwain, Ras Al Khaimah, Fujairah, Remote areas): Flat rate → Cost (35) and title ("Next Day Delivery").
+  - The method title is shown under the price at checkout as the sub text.
+  - Free shipping over AED 150 is a separate "Free shipping" method in each UAE zone. Edit the minimum, or delete it to always charge.
+* International: zone "Locations not covered by your other zones" → "International – fee confirmed on WhatsApp".
+* WhatsApp number, title and button text: WooCommerce → Settings → Payments → Order via WhatsApp.
+
+== International orders ==
+1. The customer fills in the checkout and clicks "Send order on WhatsApp".
+2. The order is saved as "Awaiting shipping fee" (you get the New order email) and WhatsApp opens with the products, address and contact details.
+3. On the order screen, type the fee in the "International shipping fee" box and click Update. The total is recalculated.
+4. Tick "Email the payment link to the customer" (or copy the payment link from the box into WhatsApp). The status becomes "Payment link sent".
+5. When the customer pays, the order moves to Processing as usual.
+
+== Remote areas ==
+Choosing "Remote areas" as the emirate shows a second list: Khor Fakkan, Kalba, Dibba, Masfout, Masafi, Other outlying location. The choice is added to the city line of the address on the order and emails.
