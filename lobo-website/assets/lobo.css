@@ -363,7 +363,7 @@ html.lb-menu-open .lb-ov__side{opacity:1;}
 
 /* process / how we work: interactive stepper */
 .lb-site .lb-process{background:var(--lb-paper);overflow:hidden;}
-.lb-pr{margin-top:56px;text-align:left;}
+.lb-pr{margin-top:56px;text-align:start;}
 .lb-pr__rail{position:relative;display:grid;grid-template-columns:repeat(9,1fr);padding-top:4px;}
 .lb-pr__line{position:absolute;left:calc(100% / 18);right:calc(100% / 18);top:13px;height:1px;background:rgba(97,53,60,.2);}
 .lb-pr__line i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--lb-maroon);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .9s cubic-bezier(.65,0,.35,1);}
@@ -577,7 +577,7 @@ html.lb-menu-open .lb-ov__side{opacity:1;}
 .lb-site .lb-mvv-sec{background:var(--lb-navy);color:rgba(255,255,255,.82);overflow:hidden;}
 .lb-site .lb-mvv-sec .lb-title .elementor-heading-title{color:#fff;}
 .lb-site .lb-mvv-sec .lb-eyebrow{color:#d9a8ae;}
-.lb-site .lb-mvv-card{text-align:left;}
+.lb-site .lb-mvv-card{text-align:start;}
 .lb-site .lb-mvv{display:grid !important;grid-template-columns:repeat(3,1fr);gap:0 !important;margin-top:56px;}
 .lb-site .lb-mvv-card{padding:48px 40px !important;border:1px solid rgba(255,255,255,.18);margin-left:-1px;position:relative;overflow:hidden;isolation:isolate;transition:transform .6s var(--lb-ease);}
 .lb-site .lb-mvv-card::before{content:"";position:absolute;inset:0;background:var(--lb-maroon);z-index:-1;transform:translateY(101%);transition:transform .7s var(--lb-ease);}
@@ -704,8 +704,8 @@ html.lb-menu-open .lb-ov__side{opacity:1;}
 .lb-top:focus{background:var(--lb-maroon);} .lb-top:hover{background:var(--lb-navy);}
 
 /* ---------- alignment fixes ---------- */
-.lb-site .lb-card{text-align:left;}
-.lb-loc__list,.lb-loc__map{text-align:left;}
+.lb-site .lb-card{text-align:start;}
+.lb-loc__list,.lb-loc__map{text-align:start;}
 .lb-site .lb-center .lb-lead{margin-top:6px;}
 .lb-site .lb-center .lb-title-rule .elementor-heading-title::after{left:50%;transform:translateX(-50%) scaleX(0);}
 .lb-site .lb-center .is-in.lb-title-rule .elementor-heading-title::after,.lb-site .lb-center .lb-title-rule.is-in .elementor-heading-title::after{transform:translateX(-50%) scaleX(1);}

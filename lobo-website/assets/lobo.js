@@ -82,17 +82,19 @@
         var l = document.createElement('link'); l.id = 'lb-cairo'; l.rel = 'stylesheet';
         l.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap'; document.head.appendChild(l);
       };
-      var sync = function (lang) {
-        var ar = lang === 'ar'; if (ar) cairo();
-        docEl.classList.toggle('lb-ar', ar);
+      // The Arabic layout follows GTranslate's own signal: it adds "translated-rtl" to <html> only once
+      // a translation is actually applied, and removes it when the page returns to English.
+      var apply = function () {
+        var ar = docEl.classList.contains('translated-rtl');
+        if (ar) cairo();
+        if (docEl.classList.contains('lb-ar') !== ar) docEl.classList.toggle('lb-ar', ar);
+        $$('.lb-lang a[data-gt-lang]').forEach(function (x) { x.classList.toggle('gt-current-lang', (x.getAttribute('data-gt-lang') === 'ar') === ar); });
       };
       var stored = function () { try { var s = JSON.parse(localStorage.getItem('__GT_TRANSLATE_LANGS')); return s && s.tgtLang; } catch (e) { return null; } };
-      sync(stored());
-      document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.lb-lang a[data-gt-lang]'); if (a) sync(a.getAttribute('data-gt-lang')); }, true);
-      new MutationObserver(function () {
-        var l = (docEl.getAttribute('lang') || '').slice(0, 2);
-        if ((l === 'ar' || docEl.classList.contains('translated-rtl')) && !docEl.classList.contains('lb-ar')) sync('ar');
-      }).observe(docEl, { attributes: true, attributeFilter: ['lang', 'class'] });
+      if (stored() === 'ar') cairo();   // preload the font while the translation starts
+      document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.lb-lang a[data-gt-lang="ar"]'); if (a) cairo(); }, true);
+      new MutationObserver(apply).observe(docEl, { attributes: true, attributeFilter: ['class'] });
+      setTimeout(apply, 1500); setTimeout(apply, 8000);
       window.gtranslateSettings = { default_language: 'en', languages: ['en', 'ar'], native_language_names: true, wrapper_selector: '.gtranslate_wrapper', detect_browser_language: false };
       var s = document.createElement('script'); s.src = home.replace(/\/?$/, '/') + 'wp-content/plugins/gtranslate/js/ln.js'; s.defer = true; document.body.appendChild(s);
     })();
