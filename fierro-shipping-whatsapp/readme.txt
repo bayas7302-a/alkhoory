@@ -1,5 +1,5 @@
 === FIERRO Shipping & WhatsApp Orders ===
-Version: 1.2.1
+Version: 1.3.0
 Requires: WooCommerce
 
 UAE delivery by emirate, GCC flat rates paid at checkout, and WhatsApp order requests for every other country.
@@ -26,7 +26,14 @@ UAE delivery by emirate, GCC flat rates paid at checkout, and WhatsApp order req
 == Remote areas ==
 Choosing "Remote areas" as the emirate shows a second list: Khor Fakkan, Kalba, Dibba, Masfout, Masafi, Other outlying location. The choice is added to the city line of the address on the order and emails.
 
-== Free UAE delivery amount ==
+== Free delivery amounts ==
+WooCommerce → Settings → Shipping → Shipping settings:
+* "Free UAE delivery from" (AED) — every UAE zone's Free shipping method (currently 200).
+* "Free GCC delivery from" (AED) — the Free shipping method in the Kuwait, Bahrain, Qatar and Oman zones (currently 400).
+* Every other country: no free delivery.
+The header text uses [fierro_free_shipping_amount] plus an element with class "fierro-fs-where"; visitors see the amount and place for their IP country ("in UAE", "in Kuwait" ...). New visitors also start the cart in their IP country.
+
+== Free UAE delivery amount (older notes) ==
 WooCommerce → Settings → Shipping → Shipping settings → "Free UAE delivery from" (AED). It sets the Free shipping minimum in every UAE zone. Leave it empty to turn free UAE delivery off.
 Show the amount anywhere (converted to the visitor's currency) with [fierro_free_shipping_amount]. It takes the same options as [fierro_convert], e.g. [fierro_free_shipping_amount color="white"].
 The cart's "X away from Free Shipping" message uses the same amount.

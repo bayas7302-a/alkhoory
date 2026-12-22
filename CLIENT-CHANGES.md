@@ -199,3 +199,12 @@ New plugin `fierro-shipping-whatsapp/` (zip: `fierro-shipping-whatsapp.zip`). Ho
 - Oman rates corrected: Salalah is AED 50 like Muscat. Zone 8 renamed "Oman – Muscat & Salalah" (OM:MCT + OM:SLL, AED 50); zone 9 "Oman – other areas" (AED 55).
 - Rate not refreshing when the Area changed: WooCommerce skips the refresh while Oman's required Postcode is empty. Checkout widget f1e2cp0 now triggers a refresh on Emirate/Area change (`fierro-state-refresh`); plugin 1.2.1 does the same and renames the option to "Other areas (outside Muscat & Salalah)".
 - Checkout verified in browser: Muscat 50, Salalah 50, Other 55, Kuwait 40, UK → WhatsApp, Dubai 25.
+
+### Free delivery by region + header text by IP — 2026-12-22
+- UAE free delivery from AED 200 (setting "Free UAE delivery from" = 200; UAE zones synced).
+- GCC (Kuwait, Bahrain, Qatar, Oman zones 5–9): "Free shipping" method added, min AED 400. Other countries: no free delivery.
+  Verified with Store API carts: 165 → paid everywhere; 220 → UAE free, GCC paid; 440 → UAE + GCC free; UK → WhatsApp.
+- Header 425: heading 83073db is now `<span class="fierro-fs-where"> in UAE</span>`.
+- Plugin 1.3.0 (needs upload): new "Free GCC delivery from" setting (default 400); [fierro_free_shipping_amount] prints UAE + GCC amounts and a small script shows the one for the visitor's IP country ("Above 400 in Kuwait"), cached 12h in the browser, works with page caching; REST /wp-json/fierro/v1/geo; new visitors start the cart in their IP country (WooCommerce's free geolocation lookup — the "Geolocate" setting needs a MaxMind key, so it stays on "Shop country"); free_shipping only in UAE/GCC zones.
+- Cart script (page 11): free-delivery message uses the GCC amount for GCC customers, hidden for other countries.
+- Note: static "AED 150" text on legal/shipping pages still needs updating to 200 / 400.
