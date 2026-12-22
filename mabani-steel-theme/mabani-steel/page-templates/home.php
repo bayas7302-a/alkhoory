@@ -213,7 +213,7 @@ $cap_on = 1; // Figma shows "Pre-Engineered Buildings" (02 / 05) as the featured
 			$ind = array( 'Industrial & Manufacturing' => 'majdouie-2', 'Warehousing & Logistics' => 'skycargo-1', 'Aviation' => 'hangar-dwc-1', 'Commercial & Retail' => 'ikea-1', 'Energy & Utilities' => 'noor-1' );
 			$n   = 0;
 			foreach ( $ind as $t => $img ) {
-				echo mb_tile( $t, $img, sprintf( '%02d', ++$n ), mb_url( 'projects' ) . '?industry=' . rawurlencode( $t ) ); // phpcs:ignore
+				echo mb_tile( $t, $img, sprintf( '%02d', ++$n ), mb_url( 'projects' ) ); // phpcs:ignore
 			}
 			?>
 		</div>
@@ -231,18 +231,22 @@ $cap_on = 1; // Figma shows "Pre-Engineered Buildings" (02 / 05) as the featured
 		<div class="mb-fp__grid" data-stagger>
 			<?php
 			$featured = array(
-				array( 'Jeddah Airport Aircraft Maintenance Hangars', 'Jeddah, Saudi Arabia', 'Aviation · Hot-Rolled Steel', 'jeddah-1' ),
-				array( 'Hamriyah Independent Power Project', 'Sharjah, United Arab Emirates', 'Energy & Utilities · HRSS', 'hamriyah-1' ),
-				array( 'Avenues Mall, Dubai Silicon Oasis', 'Dubai, United Arab Emirates', 'Commercial & Retail · PEB', 'avenues-1' ),
+				77 => 'jeddah-1',
+				75 => 'hamriyah-1',
+				50 => 'avenues-1',
 			);
-			foreach ( $featured as $i => $f ) :
+			$i        = -1;
+			foreach ( $featured as $ref => $img ) :
+				$i++;
+				list( $t, $region, $client, $product, $pid ) = mb_project_info( $ref );
+				$f = array( $t, $client, mb_product_abbr( $product ), $img );
 				?>
 				<article class="mb-fp__card<?php echo 0 === $i ? ' mb-fp__card--lg' : ''; ?>" data-item>
 					<div class="mb-fp__media">
 						<?php echo mb_img( $f[3], $f[0], array( 'class' => 'mb-fp__img', 'w' => 0 === $i ? 1256 : 604, 'h' => 920 ) ); // phpcs:ignore ?>
 						<span class="mb-fp__tag"><?php echo esc_html( $f[2] ); ?></span>
 					</div>
-					<h3 class="mb-fp__title"><?php echo esc_html( $f[0] ); ?></h3>
+					<h3 class="mb-fp__title"><?php echo $pid ? mb_pcard_name( $pid, $f[0] ) : esc_html( $f[0] ); // phpcs:ignore ?></h3>
 					<p class="mb-fp__loc"><?php echo esc_html( $f[1] ); ?></p>
 				</article>
 			<?php endforeach; ?>

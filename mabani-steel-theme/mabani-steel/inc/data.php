@@ -146,29 +146,6 @@ function mb_solutions() {
 	return array( 'Pre-Engineered Buildings' => 'PEB', 'Hot-Rolled Steel Structures' => 'HRSS', 'Building Accessories' => 'Accessories' );
 }
 
-/**
- * Seed projects (handoff §6 — shown in the design).
- * TODO: Industry tags were assigned by the agency — confirm with Mabani. Remaining
- * projects from the old site (61 in total) must be added from Mabani's records.
- */
-function mb_seed_projects() {
-	return array(
-		array( 'Jeddah Airport Aircraft Maintenance Hangars', 'Jeddah', 'Saudi Arabia', 'Aviation', 'Hot-Rolled Steel Structures', 'Saudi Aerospace Engineering Industries', array( 'jeddah-1', 'jeddah-2' ) ),
-		array( 'Hamriyah Independent Power Project', 'Sharjah', 'United Arab Emirates', 'Energy & Utilities', 'Hot-Rolled Steel Structures', 'Shipco Power Company', array( 'hamriyah-1', 'hamriyah-2' ) ),
-		array( 'Avenues Mall, Dubai Silicon Oasis', 'Dubai', 'United Arab Emirates', 'Commercial & Retail', 'Pre-Engineered Buildings', 'Line Investments & Property', array( 'avenues-1', 'avenues-2' ) ),
-		array( 'Galvanizing Complex', 'Abu Dhabi', 'United Arab Emirates', 'Industrial & Manufacturing', 'Pre-Engineered Buildings', 'Al Ghurair Iron & Steel', array( 'pj-galvanizing', 'dsc0296' ) ),
-		array( 'Dubai Noor Energy 1', 'Dubai', 'United Arab Emirates', 'Energy & Utilities', 'Pre-Engineered Buildings', 'DEWA', array( 'noor-1', 'noor-2' ) ),
-		array( 'Cityland Mall', 'Dubai', 'United Arab Emirates', 'Commercial & Retail', 'Hot-Rolled Steel Structures', 'CATIC', array( 'pj-cityland' ) ),
-		array( 'DEWA Solar Innovation Centre', 'Dubai', 'United Arab Emirates', 'Energy & Utilities', 'Pre-Engineered Buildings', 'DEWA', array( 'pj-dewa' ) ),
-		array( 'King Abdullah Petroleum Studies & Research Center', 'Riyadh', 'Saudi Arabia', 'Commercial & Retail', 'Hot-Rolled Steel Structures', 'Saudi Aramco', array( 'pj-kapsarc' ) ),
-		array( 'Wide Body Aircraft Hangar at DWC', 'Dubai', 'United Arab Emirates', 'Aviation', 'Pre-Engineered Buildings', 'Falcon Aviation', array( 'hangar-dwc-1', 'hangar-dwc-2' ) ),
-		array( 'Emirates SkyCargo', 'Dubai', 'United Arab Emirates', 'Warehousing & Logistics', 'Pre-Engineered Buildings', 'Fly Emirates', array( 'skycargo-1', 'skycargo-2' ) ),
-		array( 'Borouge Permanent Warehouse', 'Abu Dhabi', 'United Arab Emirates', 'Warehousing & Logistics', 'Pre-Engineered Buildings', 'Abu Dhabi Ports', array( 'borouge-1', 'borouge-2' ) ),
-		array( 'Mageco Warehouses', 'Abu Dhabi', 'United Arab Emirates', 'Warehousing & Logistics', 'Pre-Engineered Buildings', 'MAGECO', array( 'mageco-1', 'mageco-2' ) ),
-		array( 'IKEA', 'Manama', 'Bahrain', 'Commercial & Retail', 'Hot-Rolled Steel Structures', '', array( 'ikea-1', 'ikea-2' ) ),
-	);
-}
-
 /** Seed certificates (Figma: Certifications). TODO: all fields to be confirmed by Mabani. */
 function mb_seed_certificates() {
 	return array(

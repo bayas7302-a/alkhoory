@@ -7,12 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MB_VERSION', '1.3.0' );
+define( 'MB_VERSION', '1.3.1' );
+define( 'MB_PROJECTS_SYNC', 1 ); // Raise to re-apply inc/projects-data.php to the project records.
 define( 'MB_DIR', get_stylesheet_directory() );
 define( 'MB_URI', get_stylesheet_directory_uri() );
 
 require MB_DIR . '/inc/i18n.php';
 require MB_DIR . '/inc/data.php';
+require MB_DIR . '/inc/projects-data.php';
 require MB_DIR . '/inc/helpers.php';
 require MB_DIR . '/inc/setup.php';
 require MB_DIR . '/inc/post-types.php';

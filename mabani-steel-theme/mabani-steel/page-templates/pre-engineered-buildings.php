@@ -123,17 +123,19 @@ echo mabani_split( // phpcs:ignore
 		<div class="pg-pgrid" data-stagger>
 			<?php
 			$projects = array(
-				array( 'Warehouse · Pre-Engineered Building', 'Borouge Permanent Warehouse', 'Abu Dhabi, United Arab Emirates', 'peb-borouge-site' ),
-				array( 'Logistics · Pre-Engineered Building', 'Emirates SkyCargo', 'Dubai, United Arab Emirates', 'skycargo-1' ),
-				array( 'Warehousing · Pre-Engineered Building', 'Mageco Warehouses', 'Abu Dhabi, United Arab Emirates', 'mageco-1' ),
+				53 => 'peb-borouge-site',
+				67 => 'skycargo-1',
+				84 => 'mageco-1',
 			);
-			foreach ( $projects as $p ) :
+			foreach ( $projects as $ref => $img ) :
+				list( $t, $region, $client, $product, $pid ) = mb_project_info( $ref );
+				$p = array( $product, $t, $client, $img );
 				?>
 				<article class="pg-project" data-item>
 					<div class="pg-project__media"><?php echo mb_img( $p[3], $p[1], array( 'class' => 'pg-project__img' ) ); // phpcs:ignore ?></div>
 					<div class="pg-project__body">
 						<p class="pg-project__ind"><?php echo esc_html( $p[0] ); ?></p>
-						<h3 class="pg-project__title"><?php echo esc_html( $p[1] ); ?></h3>
+						<h3 class="pg-project__title"><?php echo $pid ? mb_pcard_name( $pid, $p[1] ) : esc_html( $p[1] ); // phpcs:ignore ?></h3>
 						<p class="pg-project__loc"><?php echo esc_html( $p[2] ); ?></p>
 					</div>
 				</article>

@@ -63,25 +63,6 @@ function mb_register_types() {
 		)
 	);
 
-	$tax = array(
-		'mb_industry' => array( 'Industries', 'Industry' ),
-		'mb_solution' => array( 'Solution Types', 'Solution Type' ),
-		'mb_country'  => array( 'Countries', 'Country' ),
-	);
-	foreach ( $tax as $slug => $l ) {
-		register_taxonomy(
-			$slug,
-			'mb_project',
-			array(
-				'labels'            => array( 'name' => $l[0], 'singular_name' => $l[1] ),
-				'public'            => false,
-				'show_ui'           => true,
-				'show_admin_column' => true,
-				'show_in_rest'      => true,
-				'hierarchical'      => true,
-			)
-		);
-	}
 	register_taxonomy(
 		'mb_department',
 		'mb_vacancy',
@@ -93,12 +74,10 @@ function mb_register_types() {
 function mb_meta_fields() {
 	return array(
 		'mb_project'     => array(
-			'_mb_location' => array( 'Location line (City, country)', 'text' ),
-			'_mb_client'   => array( 'Client (internal reference)', 'text' ),
-			'_mb_scope'    => array( 'Mabani Scope — one confirmed service per line (e.g. Engineering, Fabrication, Surface treatment, Supply, Erection). Leave empty until confirmed.', 'textarea' ),
-			'_mb_year'     => array( 'Completion year (only if approved)', 'text' ),
-			'_mb_gallery'  => array( 'Gallery — attachment IDs, comma separated', 'text' ),
-			'_mb_caption'  => array( 'Gallery caption (factual; identify in-progress images)', 'text' ),
+			'_mb_region'  => array( 'Location (e.g. GCC, Africa, Far East & Asia)', 'text' ),
+			'_mb_client'  => array( 'Client', 'text' ),
+			'_mb_product' => array( 'Product type (e.g. Hot Rolled Steel Structures (HRSS))', 'text' ),
+			'_mb_gallery' => array( 'Gallery — Media Library image IDs, comma separated (leave empty to use the photos from the old website)', 'text' ),
 		),
 		'mb_vacancy'     => array(
 			'_mb_location'       => array( 'Location', 'text' ),
@@ -192,14 +171,17 @@ add_filter(
 	'manage_mb_project_posts_columns',
 	function ( $c ) {
 		$c['mb_location'] = 'Location';
+		$c['mb_client']   = 'Client';
+		$c['mb_product']  = 'Product type';
 		return $c;
 	}
 );
 add_action(
 	'manage_mb_project_posts_custom_column',
 	function ( $col, $id ) {
-		if ( 'mb_location' === $col ) {
-			echo esc_html( get_post_meta( $id, '_mb_location', true ) );
+		$keys = array( 'mb_location' => '_mb_region', 'mb_client' => '_mb_client', 'mb_product' => '_mb_product' );
+		if ( isset( $keys[ $col ] ) ) {
+			echo esc_html( get_post_meta( $id, $keys[ $col ], true ) );
 		}
 	},
 	10,

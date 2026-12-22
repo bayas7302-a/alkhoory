@@ -114,26 +114,18 @@ echo mabani_split( // phpcs:ignore
 		</div>
 		<div class="mb-grid mb-grid--3 mb-hr-pcards" data-stagger>
 			<?php
-			$related = array(
-				'Jeddah Airport Aircraft Maintenance Hangars' => 'jeddah-1',
-				'Hamriyah Independent Power Project'          => 'hamriyah-1',
-				'King Abdullah Petroleum Studies & Research Center' => 'pj-kapsarc',
-			);
-			// Titles are matched as WordPress renders them (texturized, e.g. & as &#038;).
-			$ids     = mb_projects( array_map( 'wptexturize', array_keys( $related ) ), 3 );
-			foreach ( $ids as $pid ) :
-				$name = get_the_title( $pid );
-				$raw  = html_entity_decode( $name, ENT_QUOTES, 'UTF-8' );
-				$img  = isset( $related[ $raw ] ) ? $related[ $raw ] : '';
+			$related = array( 77 => 'jeddah-1', 75 => 'hamriyah-1', 79 => 'pj-kapsarc' );
+			foreach ( $related as $ref => $img ) :
+				list( $raw, $region, $client, $product, $pid ) = mb_project_info( $ref );
 				?>
-				<article class="mb-pcard mb-hr-pcard<?php echo mb_projects_clickable() ? ' mb-pcard--link' : ''; ?>" data-item>
+				<article class="mb-pcard mb-hr-pcard<?php echo $pid && mb_projects_clickable() ? ' mb-pcard--link' : ''; ?>" data-item>
 					<div class="mb-pcard__media">
-						<?php echo $img ? mb_img( $img, $raw, array( 'class' => 'mb-pcard__img' ) ) : mb_post_img( $pid, $raw, array( 'class' => 'mb-pcard__img' ) ); // phpcs:ignore ?>
+						<?php echo mb_img( $img, $raw, array( 'class' => 'mb-pcard__img' ) ); // phpcs:ignore ?>
 					</div>
 					<div class="mb-pcard__body">
-						<p class="mb-pcard__ind">Hot-Rolled Steel Structures</p>
-						<h3 class="mb-pcard__title"><?php echo mb_pcard_name( $pid, $raw ); // phpcs:ignore ?></h3>
-						<p class="mb-pcard__loc"><?php echo esc_html( get_post_meta( $pid, '_mb_location', true ) ); ?></p>
+						<p class="mb-pcard__ind"><?php echo esc_html( $product ); ?></p>
+						<h3 class="mb-pcard__title"><?php echo $pid ? mb_pcard_name( $pid, $raw ) : esc_html( $raw ); // phpcs:ignore ?></h3>
+						<p class="mb-pcard__loc"><?php echo esc_html( $client ); ?></p>
 					</div>
 				</article>
 			<?php endforeach; ?>

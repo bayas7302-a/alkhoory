@@ -50,6 +50,12 @@ The 17 pages are code templates, so their copy is edited in the theme files. To 
   - **Languages & Settings**: Arabic on/off, switcher on/off and labels, custom CSS for Arabic pages, reset.
 - Built-in translations: `inc/lang/ar.php`. Form e-mails stay in English.
 
+## Projects
+
+- The 61 projects are copied exactly from www.mabanisteel.com/projects: full title, Location, Client, Product type and every gallery photo (photos in `assets/img/projects`, data in `inc/projects-data.php`).
+- Updating the theme updates the existing project records once (the earlier 13 shortened projects are corrected in place, the others are added). Edits made afterwards in Projects are kept.
+- To use other photos for a project, set a Featured image and/or the Gallery field (Media Library IDs) in the project editor.
+
 ## Project detail pages
 
 Settings → Mabani Site → **Make projects clickable**. On: project cards link to each project's page. Off (default): cards are not links and project URLs redirect to the Projects page.

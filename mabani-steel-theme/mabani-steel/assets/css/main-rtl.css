@@ -653,11 +653,12 @@ div.mb-head__side { display: flex; flex-direction: column; align-items: flex-end
 .mb-pcard--link:hover .mb-pcard__title a, .mb-pcard--link .mb-pcard__title a:focus-visible { color: var(--crimson); }
 .mb-pcard--link:hover .mb-pcard__media img { transform: scale(1.04); }
 .mb-empty { padding: 20px 24px; background: var(--cream); font-size: 15px; margin-top: 24px; }
-.mb-pager { display: flex; justify-content: center; gap: 8px; margin-top: 56px; }
+.mb-pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 56px; }
 .mb-pager button { min-width: 44px; height: 44px; padding: 0 14px; border: 1px solid var(--field); font-size: 14px; font-weight: 600; transition: background .3s, color .3s, border-color .3s; }
 .mb-pager button:hover { border-color: var(--charcoal); }
 .mb-pager button[aria-current="page"] { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
 .mb-pager button[disabled] { opacity: .35; cursor: default; }
+@media (max-width: 600px) { .mb-pager { gap: 6px; } .mb-pager button { min-width: 38px; height: 40px; padding: 0 10px; } }
 
 /* ---------- Project detail ---------- */
 .mb-facts { background: var(--surface); padding: 28px 0; }

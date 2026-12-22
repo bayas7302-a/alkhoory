@@ -20,18 +20,20 @@ echo mb_hero( // phpcs:ignore
 
 $ids = get_posts( array( 'post_type' => 'mb_project', 'posts_per_page' => -1, 'post_status' => 'publish', 'orderby' => 'menu_order date', 'order' => 'ASC', 'fields' => 'ids' ) );
 
-/** Only offer filter values that exist on verified project records. */
-$terms = function ( $tax ) use ( $ids ) {
-	if ( ! $ids ) {
-		return array();
+/** Filter values as used on the project records (same order as the records). */
+$vals    = function ( $key ) use ( $ids ) {
+	$v = array();
+	foreach ( $ids as $id ) {
+		$x = get_post_meta( $id, $key, true );
+		if ( $x ) {
+			$v[ $x ] = 1;
+		}
 	}
-	$t = wp_get_object_terms( $ids, $tax, array( 'fields' => 'names', 'orderby' => 'name' ) );
-	return array_values( array_unique( (array) $t ) );
+	return array_keys( $v );
 };
 $filters = array(
-	'industry' => array( 'Industry', $terms( 'mb_industry' ) ),
-	'country'  => array( 'Country', $terms( 'mb_country' ) ),
-	'solution' => array( 'Solution Type', $terms( 'mb_solution' ) ),
+	'region'  => array( 'Location', $vals( '_mb_region' ) ),
+	'product' => array( 'Product Type', $vals( '_mb_product' ) ),
 );
 ?>
 <section class="mb-section mb-portfolio-section" id="portfolio">
@@ -54,7 +56,7 @@ $filters = array(
 			<?php endforeach; ?>
 			<label class="mb-filters__search">
 				<span class="screen-reader-text">Search</span>
-				<input type="search" placeholder="Search by project name or location." data-filter-search>
+				<input type="search" placeholder="Search by project name, location or client." data-filter-search>
 			</label>
 			</div>
 			<button type="button" class="mb-btn mb-btn--link" data-filter-clear><span class="mb-btn__label">Clear Filters</span><?php echo mb_arrow(); // phpcs:ignore ?></button>
@@ -64,31 +66,10 @@ $filters = array(
 
 		<div class="mb-grid mb-grid--3 mb-portfolio" data-portfolio>
 			<?php
-			$abbr = mb_solutions();
-			foreach ( $ids as $pid ) :
-				$ind  = wp_get_post_terms( $pid, 'mb_industry', array( 'fields' => 'names' ) );
-				$sol  = wp_get_post_terms( $pid, 'mb_solution', array( 'fields' => 'names' ) );
-				$cty  = wp_get_post_terms( $pid, 'mb_country', array( 'fields' => 'names' ) );
-				$loc  = get_post_meta( $pid, '_mb_location', true );
-				$tag  = $sol ? ( isset( $abbr[ $sol[0] ] ) ? $abbr[ $sol[0] ] : $sol[0] ) : '';
-				$name = get_the_title( $pid );
-				?>
-				<article class="mb-pcard<?php echo mb_projects_clickable() ? ' mb-pcard--link' : ' mb-pcard--static'; ?>" data-item
-					data-industry="<?php echo esc_attr( implode( '|', $ind ) ); ?>"
-					data-solution="<?php echo esc_attr( implode( '|', $sol ) ); ?>"
-					data-country="<?php echo esc_attr( implode( '|', $cty ) ); ?>"
-					data-search="<?php echo esc_attr( strtolower( $name . ' ' . $loc ) ); ?>">
-					<div class="mb-pcard__media">
-						<?php echo mb_post_img( $pid, $name, array( 'class' => 'mb-pcard__img' ) ); // phpcs:ignore ?>
-						<?php if ( $tag ) : ?><span class="mb-pcard__tag"><?php echo esc_html( $tag ); ?></span><?php endif; ?>
-					</div>
-					<div class="mb-pcard__body">
-						<?php if ( $ind ) : ?><p class="mb-pcard__ind"><?php echo esc_html( $ind[0] ); ?></p><?php endif; ?>
-						<h3 class="mb-pcard__title"><?php echo mb_pcard_name( $pid, $name ); // phpcs:ignore ?></h3>
-						<?php if ( $loc ) : ?><p class="mb-pcard__loc"><?php echo esc_html( $loc ); ?></p><?php endif; ?>
-					</div>
-				</article>
-			<?php endforeach; ?>
+			foreach ( $ids as $pid ) {
+				echo mb_project_card( $pid ); // phpcs:ignore
+			}
+			?>
 		</div>
 		<p class="mb-empty" data-empty hidden>No projects match your selection. Try another filter or clear your search.</p>
 		<nav class="mb-pager" aria-label="Project pages" data-pager></nav>

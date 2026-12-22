@@ -82,58 +82,8 @@ function mb_install() {
 		wp_trash_post( $sample->ID );
 	}
 
-	// 4. Taxonomy terms.
-	foreach ( mb_industries() as $t ) {
-		if ( ! term_exists( $t, 'mb_industry' ) ) {
-			wp_insert_term( $t, 'mb_industry' );
-		}
-	}
-	foreach ( array_keys( mb_solutions() ) as $t ) {
-		if ( ! term_exists( $t, 'mb_solution' ) ) {
-			wp_insert_term( $t, 'mb_solution' );
-		}
-	}
-
-	// 5. Projects.
-	$order = 0;
-	foreach ( mb_seed_projects() as $pr ) {
-		list( $title, $city, $country, $industry, $solution, $client, $imgs ) = $pr;
-		$order++;
-		$found = get_posts( array( 'post_type' => 'mb_project', 'title' => $title, 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) );
-		if ( $found ) {
-			continue;
-		}
-		$pid = wp_insert_post(
-			array(
-				'post_type'   => 'mb_project',
-				'post_status' => 'publish',
-				'post_title'  => $title,
-				'menu_order'  => $order,
-			)
-		);
-		if ( ! $pid || is_wp_error( $pid ) ) {
-			continue;
-		}
-		update_post_meta( $pid, '_mb_location', $city . ', ' . $country );
-		update_post_meta( $pid, '_mb_client', $client );
-		update_post_meta( $pid, '_mb_theme_img', $imgs[0] );
-		wp_set_object_terms( $pid, $industry, 'mb_industry' );
-		wp_set_object_terms( $pid, $solution, 'mb_solution' );
-		wp_set_object_terms( $pid, $country, 'mb_country' );
-
-		// Import images into the Media Library so editors can manage them.
-		$gallery = array();
-		foreach ( $imgs as $i => $img ) {
-			$aid = mb_import_theme_image( $img, $title, $pid );
-			if ( $aid ) {
-				$gallery[] = $aid;
-				if ( 0 === $i ) {
-					set_post_thumbnail( $pid, $aid );
-				}
-			}
-		}
-		update_post_meta( $pid, '_mb_gallery', implode( ',', $gallery ) );
-	}
+	// 5. Projects: exactly as published on the old website.
+	mb_sync_projects();
 
 	// 6. Certificates (placeholders — TODO confirm with Mabani).
 	$order = 0;
@@ -156,6 +106,70 @@ function mb_install() {
 	}
 	flush_rewrite_rules();
 	update_option( 'mb_installed', MB_VERSION );
+}
+
+/**
+ * Create / update the project records from inc/projects-data.php (once per data version).
+ * Earlier theme versions created 13 shortened projects; they are updated in place.
+ */
+function mb_sync_projects() {
+	if ( (int) get_option( 'mb_projects_sync', 0 ) >= MB_PROJECTS_SYNC ) {
+		return;
+	}
+	$old = array(
+		'Jeddah Airport Aircraft Maintenance Hangars'       => 77,
+		'Hamriyah Independent Power Project'                => 75,
+		'Avenues Mall, Dubai Silicon Oasis'                 => 50,
+		'Galvanizing Complex'                               => 72,
+		'Dubai Noor Energy 1'                               => 66,
+		'Cityland Mall'                                     => 56,
+		'DEWA Solar Innovation Centre'                      => 63,
+		'King Abdullah Petroleum Studies & Research Center' => 79,
+		'Wide Body Aircraft Hangar at DWC'                  => 101,
+		'Emirates SkyCargo'                                 => 67,
+		'Borouge Permanent Warehouse'                       => 53,
+		'Mageco Warehouses'                                 => 84,
+		'IKEA'                                              => 76,
+	);
+	$order = 0;
+	foreach ( mb_project_records() as $r ) {
+		list( $ref, $title, $region, $client, $product, $thumb, $gallery ) = $r;
+		$order++;
+		$found = get_posts( array( 'post_type' => 'mb_project', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_mb_ref', 'meta_value' => $ref ) ); // phpcs:ignore
+		if ( ! $found ) {
+			$old_title = array_search( $ref, $old, true );
+			$found     = $old_title ? get_posts( array( 'post_type' => 'mb_project', 'title' => $old_title, 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) ) : array();
+		}
+		$post = array(
+			'post_type'   => 'mb_project',
+			'post_status' => 'publish',
+			'post_title'  => $title,
+			'post_name'   => sanitize_title( $title ),
+			'menu_order'  => $order,
+		);
+		if ( $found ) {
+			$post['ID'] = $found[0];
+			$pid        = wp_update_post( wp_slash( $post ) );
+		} else {
+			$pid = wp_insert_post( wp_slash( $post ) );
+		}
+		if ( ! $pid || is_wp_error( $pid ) ) {
+			continue;
+		}
+		update_post_meta( $pid, '_mb_ref', $ref );
+		update_post_meta( $pid, '_mb_region', $region );
+		update_post_meta( $pid, '_mb_client', $client );
+		update_post_meta( $pid, '_mb_product', $product );
+		update_post_meta( $pid, '_mb_theme_img', 'projects/pj' . $ref . '-card' );
+		update_post_meta( $pid, '_mb_theme_hero', $thumb );
+		update_post_meta( $pid, '_mb_theme_gallery', implode( ',', $gallery ) );
+		// Fields and images from earlier versions that were not published on the old website.
+		foreach ( array( '_mb_location', '_mb_scope', '_mb_year', '_mb_caption', '_mb_gallery' ) as $k ) {
+			delete_post_meta( $pid, $k );
+		}
+		delete_post_thumbnail( $pid );
+	}
+	update_option( 'mb_projects_sync', MB_PROJECTS_SYNC );
 }
 
 /** Copy a theme image into the Media Library. */

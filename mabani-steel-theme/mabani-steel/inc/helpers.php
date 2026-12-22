@@ -299,30 +299,66 @@ function mb_stat( $num, $suffix, $label, $prefix = '' ) {
 }
 
 /** Project card markup. */
+/** Project title exactly as entered (no typographic dash or quote changes). */
+function mb_project_title( $post_id ) {
+	return html_entity_decode( (string) get_post_field( 'post_title', $post_id ), ENT_QUOTES, 'UTF-8' );
+}
+
+/** Short product label: the abbreviation in brackets, e.g. "HRSS" or "PEBSS". */
+function mb_product_abbr( $product ) {
+	return preg_match( '/\(([^)]+)\)\s*$/', (string) $product, $m ) ? $m[1] : (string) $product;
+}
+
+/** Project card image: featured image if one is set, otherwise the photo from the old website. */
+function mb_project_card_img( $post_id, $class = 'mb-pcard__img' ) {
+	$name = mb_project_title( $post_id );
+	if ( get_post_thumbnail_id( $post_id ) ) {
+		return mb_post_img( $post_id, $name, array( 'class' => $class ) );
+	}
+	$img = get_post_meta( $post_id, '_mb_theme_img', true );
+	return mb_img( $img ? $img : 'poster1', $name, array( 'class' => $class, 'w' => 800, 'h' => 600 ) );
+}
+
+/** Project gallery: list of array( full image URL, <img> HTML ). */
+function mb_project_gallery( $post_id ) {
+	$out = array();
+	$ids = array_filter( array_map( 'absint', explode( ',', (string) get_post_meta( $post_id, '_mb_gallery', true ) ) ) );
+	$alt = mb_project_title( $post_id );
+	foreach ( $ids as $aid ) {
+		$url = wp_get_attachment_image_url( $aid, 'full' );
+		if ( $url ) {
+			$out[] = array( $url, wp_get_attachment_image( $aid, 'large', false, array( 'loading' => 'lazy', 'alt' => $alt ) ) );
+		}
+	}
+	if ( ! $out ) {
+		foreach ( array_filter( explode( ',', (string) get_post_meta( $post_id, '_mb_theme_gallery', true ) ) ) as $name ) {
+			$out[] = array( mb_img_url( $name ), mb_img( $name, $alt, array( 'w' => 1600, 'h' => 1200 ) ) );
+		}
+	}
+	return $out;
+}
+
+/** Project card (portfolio grid). Shows only the information published for the project. */
 function mb_project_card( $post_id ) {
-	$ind  = wp_get_post_terms( $post_id, 'mb_industry', array( 'fields' => 'names' ) );
-	$sol  = wp_get_post_terms( $post_id, 'mb_solution', array( 'fields' => 'names' ) );
-	$cty  = wp_get_post_terms( $post_id, 'mb_country', array( 'fields' => 'names' ) );
-	$loc  = get_post_meta( $post_id, '_mb_location', true );
-	$abbr = mb_solutions();
-	$tag  = $sol ? ( isset( $abbr[ $sol[0] ] ) ? $abbr[ $sol[0] ] : $sol[0] ) : '';
-	$name = get_the_title( $post_id );
-	$link = mb_projects_clickable() ? get_permalink( $post_id ) : '';
+	$name    = mb_project_title( $post_id );
+	$region  = get_post_meta( $post_id, '_mb_region', true );
+	$client  = get_post_meta( $post_id, '_mb_client', true );
+	$product = get_post_meta( $post_id, '_mb_product', true );
+	$link    = mb_projects_clickable();
 	ob_start();
 	?>
-	<article class="mb-pcard<?php echo $link ? ' mb-pcard--link' : ''; ?>" data-item
-		data-industry="<?php echo esc_attr( implode( '|', $ind ) ); ?>"
-		data-solution="<?php echo esc_attr( implode( '|', $sol ) ); ?>"
-		data-country="<?php echo esc_attr( implode( '|', $cty ) ); ?>"
-		data-search="<?php echo esc_attr( strtolower( $name . ' ' . $loc ) ); ?>">
+	<article class="mb-pcard<?php echo $link ? ' mb-pcard--link' : ' mb-pcard--static'; ?>" data-item
+		data-region="<?php echo esc_attr( $region ); ?>"
+		data-product="<?php echo esc_attr( $product ); ?>"
+		data-search="<?php echo esc_attr( mb_strtolower( $name . ' ' . $client ) ); ?>">
 		<div class="mb-pcard__media">
-			<?php echo mb_post_img( $post_id, $name, array( 'class' => 'mb-pcard__img' ) ); // phpcs:ignore ?>
-			<?php if ( $tag ) : ?><span class="mb-pcard__tag"><?php echo esc_html( $tag ); ?></span><?php endif; ?>
+			<?php echo mb_project_card_img( $post_id ); // phpcs:ignore ?>
+			<?php if ( $product ) : ?><span class="mb-pcard__tag" title="<?php echo esc_attr( $product ); ?>"><?php echo esc_html( mb_product_abbr( $product ) ); ?></span><?php endif; ?>
 		</div>
 		<div class="mb-pcard__body">
-			<?php if ( $ind ) : ?><p class="mb-pcard__ind"><?php echo esc_html( implode( ' · ', $ind ) ); ?></p><?php endif; ?>
+			<?php if ( $region ) : ?><p class="mb-pcard__ind"><?php echo esc_html( $region ); ?></p><?php endif; ?>
 			<h3 class="mb-pcard__title"><?php echo mb_pcard_name( $post_id, $name ); // phpcs:ignore ?></h3>
-			<?php if ( $loc ) : ?><p class="mb-pcard__loc"><?php echo esc_html( $loc ); ?></p><?php endif; ?>
+			<?php if ( $client ) : ?><p class="mb-pcard__loc"><?php echo esc_html( $client ); ?></p><?php endif; ?>
 		</div>
 	</article>
 	<?php
@@ -338,30 +374,31 @@ function mb_pcard_name( $post_id, $name ) {
 	return '<a href="' . esc_url( get_permalink( $post_id ) ) . '" data-cursor="View">' . esc_html( $name ) . '</a>';
 }
 
-/** Fetch projects by title list (keeps given order) or latest. */
-function mb_projects( $titles = array(), $limit = 3, $solution = '' ) {
-	$args = array( 'post_type' => 'mb_project', 'posts_per_page' => $limit, 'post_status' => 'publish', 'orderby' => 'menu_order date', 'order' => 'ASC' );
-	if ( $solution ) {
-		$args['tax_query'] = array( array( 'taxonomy' => 'mb_solution', 'field' => 'name', 'terms' => $solution ) ); // phpcs:ignore
-	}
-	$posts = get_posts( $args + array( 'fields' => 'ids' ) );
-	if ( $titles ) {
-		$all = get_posts( array( 'post_type' => 'mb_project', 'posts_per_page' => -1, 'fields' => 'ids', 'post_status' => 'publish' ) );
-		$map = array();
-		foreach ( $all as $id ) {
-			$map[ html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) ] = $id;
-		}
-		$picked = array();
-		foreach ( $titles as $t ) {
-			if ( isset( $map[ $t ] ) ) {
-				$picked[] = $map[ $t ];
+/** A project as published on the old website: array( title, location, client, product type, post ID or 0 ). */
+function mb_project_info( $ref ) {
+	foreach ( mb_project_records() as $r ) {
+		if ( (int) $r[0] === (int) $ref ) {
+			$ids = mb_projects( array( $ref ) );
+			if ( $ids ) {
+				$p = $ids[0];
+				return array( mb_project_title( $p ), get_post_meta( $p, '_mb_region', true ), get_post_meta( $p, '_mb_client', true ), get_post_meta( $p, '_mb_product', true ), $p );
 			}
-		}
-		if ( $picked ) {
-			return array_slice( $picked, 0, $limit );
+			return array( $r[1], $r[2], $r[3], $r[4], 0 );
 		}
 	}
-	return $posts;
+	return array( '', '', '', '', 0 );
+}
+
+/** Published projects by their reference on the old website (keeps the given order). */
+function mb_projects( $refs = array() ) {
+	$ids = array();
+	foreach ( $refs as $ref ) {
+		$found = get_posts( array( 'post_type' => 'mb_project', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_mb_ref', 'meta_value' => (int) $ref ) ); // phpcs:ignore
+		if ( $found ) {
+			$ids[] = $found[0];
+		}
+	}
+	return $ids;
 }
 
 /** Simple country list for selects. */
