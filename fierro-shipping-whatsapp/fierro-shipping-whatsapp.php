@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       FIERRO Shipping & WhatsApp Orders
  * Description:       UAE delivery by emirate and GCC flat rates (all edited in WooCommerce → Settings → Shipping), a Remote areas list, Oman areas, and WhatsApp order requests for countries without a shipping rate, with an easy "add shipping fee" box on the order.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Author:            FIERRO
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -485,13 +485,14 @@ final class Fierro_Shipping_WhatsApp {
 				var where = document.querySelectorAll('.fierro-fs-where');
 				for (var j = 0; j < where.length; j++) { where[j].textContent = ' in ' + (gcc ? (cfg.names[country] || country) : 'UAE'); }
 			}
-			var KEY = 'fierro_geo', c = null;
-			try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && v.c !== undefined && Date.now() - v.t < 12 * 3600 * 1000) { c = v.c; } } catch (e) {}
+			// Asked on every page load (the server caches each IP's lookup), so a new network / VPN shows straight away.
+			// The last answer is shown first to avoid a flicker, then corrected if the country changed.
+			var KEY = 'fierro_geo';
 			function run() {
-				if (c !== null) { apply(c); return; }
+				try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && v.c) { apply(v.c); } } catch (e) {}
 				if (!window.fetch) { return; }
 				fetch(cfg.url, { credentials: 'omit', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-					c = (d && d.country) || '';
+					var c = (d && d.country) || '';
 					try { localStorage.setItem(KEY, JSON.stringify({ c: c, t: Date.now() })); } catch (e) {}
 					apply(c);
 				}).catch(function () {});

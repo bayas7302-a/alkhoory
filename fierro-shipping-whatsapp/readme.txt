@@ -1,5 +1,5 @@
 === FIERRO Shipping & WhatsApp Orders ===
-Version: 1.3.0
+Version: 1.3.1
 Requires: WooCommerce
 
 UAE delivery by emirate, GCC flat rates paid at checkout, and WhatsApp order requests for every other country.
