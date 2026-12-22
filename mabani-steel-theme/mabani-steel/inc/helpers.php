@@ -24,6 +24,25 @@ function mb_url( $key ) {
 }
 
 /** Theme option with default. */
+/**
+ * Home hero video: the URL in Settings → Mabani Site, otherwise the newest MP4 in the
+ * Media Library whose file name starts with "Mabani-Corporate".
+ */
+function mb_hero_video() {
+	$url = mb_opt( 'hero_video' );
+	if ( $url ) {
+		return $url;
+	}
+	$ids = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'post_mime_type' => 'video/mp4', 'posts_per_page' => 10, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'DESC' ) );
+	foreach ( $ids as $id ) {
+		$file = (string) get_attached_file( $id );
+		if ( 0 === stripos( wp_basename( $file ), 'mabani-corporate' ) ) {
+			return wp_get_attachment_url( $id );
+		}
+	}
+	return '';
+}
+
 /** Settings → Mabani Site → "Project detail pages": cards link to each project's own page. */
 function mb_projects_clickable() {
 	return (bool) get_option( 'mb_projects_clickable', false );

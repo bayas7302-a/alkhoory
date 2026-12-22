@@ -19,7 +19,7 @@ function mb_settings_fields() {
 		'linkedin'         => array( 'LinkedIn URL', '', '' ),
 		'youtube'          => array( 'YouTube URL', '', '' ),
 		'instagram'        => array( 'Instagram URL', '', '' ),
-		'hero_video'       => array( 'Home hero video URL (MP4, optional)', '', 'Optional muted background video for the Home hero; the still image remains the poster/fallback.' ),
+		'hero_video'       => array( 'Home hero video URL (MP4, optional)', '', 'Leave empty to use the newest "Mabani-Corporate…" MP4 from the Media Library. Plays muted and looping; the still image shows while it loads and where video cannot play.' ),
 	);
 }
 

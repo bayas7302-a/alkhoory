@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 get_header();
-$video = mb_opt( 'hero_video' );
+$video = mb_hero_video();
 $caps  = array(
 	array( 'engineering', 'Engineering', 'Structural design, modelling, and detailing that translate project requirements into practical building solutions.', 'Explore Engineering', 'peb' ),
 	array( 'peb', 'Pre-Engineered Buildings', 'Integrated steel building systems configured around the space, function, and performance your project requires.', 'Explore Pre-Engineered Buildings', 'landing2' ),
@@ -22,7 +22,7 @@ $cap_on = 1; // Figma shows "Pre-Engineered Buildings" (02 / 05) as the featured
 	<div class="mb-hero__media" data-parallax>
 		<?php echo mb_img( 'landing1', 'Steel hangar structure supplied by Mabani Steel', array( 'class' => 'mb-hero__img', 'lazy' => false, 'w' => 1920, 'h' => 1080 ) ); // phpcs:ignore ?>
 		<?php if ( $video ) : ?>
-			<video class="mb-hero__video" autoplay muted loop playsinline preload="none" poster="<?php echo esc_url( mb_img_url( 'landing1' ) ); ?>" data-hero-video><source src="<?php echo esc_url( $video ); ?>" type="video/mp4"></video>
+			<video class="mb-hero__video" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture data-hero-video><source src="<?php echo esc_url( $video ); ?>" type="video/mp4"></video>
 		<?php endif; ?>
 	</div>
 	<div class="mb-hero__shade" aria-hidden="true"></div>

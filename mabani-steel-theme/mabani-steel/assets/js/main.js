@@ -758,7 +758,8 @@
 		var v = $('[data-hero-video]');
 		if (!v) return;
 		if (reduce || (navigator.connection && navigator.connection.saveData)) { v.remove(); return; }
-		v.addEventListener('error', function () { v.remove(); });
+		v.addEventListener('error', function () { v.remove(); }, true);
+		v.addEventListener('playing', function () { v.classList.add('is-playing'); });
 		var p = v.play(); if (p && p.catch) p.catch(function () { v.remove(); });
 	}
 

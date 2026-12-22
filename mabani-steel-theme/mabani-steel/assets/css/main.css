@@ -377,7 +377,8 @@ body.mb-menu-open { overflow: hidden; }
 .mb-hero__media { position: absolute; inset: -8% 0 -8% 0; }
 .mb-hero__media picture, .mb-hero__img, .mb-hero__img img, .mb-hero__video { width: 100%; height: 100%; object-fit: cover; }
 .mb-hero__img img { width: 100%; height: 100%; object-fit: cover; }
-.mb-hero__video { position: absolute; inset: 0; }
+.mb-hero__video { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+.mb-hero__video.is-playing { opacity: 1; }
 .mb-hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28, 31, 31, .92) 0%, rgba(28, 31, 31, .55) 55%, rgba(28, 31, 31, .15) 100%); }
 .mb-hero__shade::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28, 31, 31, 0) 60%, rgba(28, 31, 31, .7) 100%); }
 .mb-hero__inner { position: relative; z-index: 2; }
