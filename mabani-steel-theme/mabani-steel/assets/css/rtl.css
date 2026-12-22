@@ -3,8 +3,8 @@
  * generated with rtlcss from the English stylesheets).
  */
 
-/* Arabic typeface first; Latin words (brands, codes) keep IBM Plex Sans. */
-:root { --font: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif; }
+/* Arabic pages use Cairo for Arabic and Latin text. */
+:root { --font: 'Cairo', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif; }
 body, button, input, select, textarea { font-family: var(--font); }
 
 /* Letter-spacing breaks the joined Arabic letters; capitals do not exist. */

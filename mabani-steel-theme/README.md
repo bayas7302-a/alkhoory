@@ -40,7 +40,7 @@ The 17 pages are code templates, so their copy is edited in the theme files. To 
 
 ## English / Arabic
 
-- Arabic pages live under `/ar/` (e.g. `/mabani/ar/capabilities/engineering/`); the EN | عربي switch is in the header. Arabic pages are right-to-left with IBM Plex Sans Arabic.
+- Arabic pages live under `/ar/` (e.g. `/mabani/ar/capabilities/engineering/`); the EN | عربي switch is in the header. Arabic pages are right-to-left in the Cairo typeface.
 - Every visible text (theme pages, menus, footer, forms, form messages, page titles and meta descriptions) is translated by matching its English text. Built-in translations: `inc/lang/ar.php`.
 - **Settings → Mabani Translations**: download a CSV (column A English, column B Arabic), edit it in Excel / Google Sheets, import it back. Imported rows override the built-in ones; empty cells are ignored. English text added later (new projects, edited pages) is listed automatically after someone visits the Arabic page, so "Only texts not translated yet" gives the to-do list.
 - Headings: ` | ` marks a line break; keep `<em>` around the highlighted words.

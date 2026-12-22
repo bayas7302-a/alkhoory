@@ -281,7 +281,7 @@ body { padding-top: var(--header-h); }
 /* ---------- Language switcher (EN | عربي) ---------- */
 .mb-lang { display: flex; align-items: center; gap: 10px; flex: none; }
 .mb-lang__link { position: relative; padding: 6px 0; font-size: 14px; font-weight: 500; color: var(--muted); transition: color .25s ease; }
-.mb-lang__link[lang="ar"] { font-family: 'IBM Plex Sans Arabic', var(--font); font-size: 15px; }
+.mb-lang__link[lang="ar"] { font-family: 'Cairo', 'Segoe UI', Tahoma, var(--font); font-size: 15px; }
 .mb-lang__link:hover { color: var(--charcoal); }
 .mb-lang__link.is-current { color: var(--crimson); }
 .mb-lang__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transition: transform .35s var(--ease); }
