@@ -174,6 +174,17 @@
       });
     });
 
+
+    /* ---- policy pop-ups ---- */
+    $$('[data-modal]').forEach(function (a) {
+      var m = d.getElementById(a.getAttribute('data-modal'));
+      if (!m || !m.showModal) return;
+      a.addEventListener('click', function (e) { e.preventDefault(); m.showModal(); d.documentElement.classList.add('mby-lock'); });
+    });
+    $$('.mby-modal').forEach(function (m) {
+      m.addEventListener('close', function () { d.documentElement.classList.remove('mby-lock'); });
+      m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('[data-close]')) m.close(); });
+    });
     onScroll();
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
