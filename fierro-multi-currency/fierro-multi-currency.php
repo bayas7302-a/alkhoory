@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       FIERRO Multi Currency
  * Description:       Shows WooCommerce prices in GCC currencies and USD. Exchange rates update automatically from a free API, and any rate can be overridden manually. Shortcodes: [fierro_currency_switcher], [fierro_currency_rates], [fierro_convert].
- * Version:           1.0.3
+ * Version:           1.0.4
  * Author:            FIERRO
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -557,24 +557,47 @@ final class Fierro_Multi_Currency {
 				);
 			}
 		} else {
-			echo '<select class="fierro-mc-select" aria-label="Currency" onchange="if(this.value){window.location=this.value;}">';
+			// Custom dropdown (the browser's own <select> list can't be styled): <details> opens/closes without JS.
+			echo '<details class="fierro-mc-dd"><summary class="fierro-mc-current" aria-label="Currency: ' . esc_attr( $current ) . '">' . esc_html( $current ) . '</summary><ul class="fierro-mc-list" role="list">';
 			foreach ( $codes as $code ) {
-				printf( '<option value="%s"%s>%s</option>', $url( $code ), selected( $code, $current, false ), esc_html( $code ) );
+				printf(
+					'<li><a href="%s" class="fierro-mc-opt%s" rel="nofollow"%s>%s</a></li>',
+					$url( $code ), // already escaped
+					$code === $current ? ' is-active' : '',
+					$code === $current ? ' aria-current="true"' : '',
+					esc_html( $code )
+				);
 			}
-			echo '</select>';
+			echo '</ul></details>';
 		}
 		echo '</div>';
+		static $js_done = false;
+		if ( ! $js_done ) {
+			$js_done = true;
+			// Close the list on an outside click or Escape, and keep only one open.
+			echo '<script>(function(){function closeAll(x){document.querySelectorAll(".fierro-mc-dd[open]").forEach(function(d){if(d!==x){d.removeAttribute("open");}});}document.addEventListener("click",function(e){closeAll(e.target.closest?e.target.closest(".fierro-mc-dd"):null);});document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeAll(null);}});})();</script>';
+		}
 		echo '<style>
 			/* Closed: no background, no border, sharp edges. White text on desktop, black on mobile. */
 			.fierro-mc-switcher{display:inline-flex;align-items:center;gap:6px;font-family:"Jost",sans-serif;font-weight:300;color:#ffffff}
-			.fierro-mc-switcher .fierro-mc-select{-webkit-appearance:none;-moz-appearance:none;appearance:none;font:inherit;font-size:14px;line-height:1.2;color:#ffffff;background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22 viewBox=%220 0 10 6%22%3E%3Cpath d=%22M1 1l4 4 4-4%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%221.2%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;background-size:10px 6px;border:0;border-radius:0;box-shadow:none;outline:none;padding:2px 16px 2px 0;margin:0;height:auto;min-height:0;width:auto;cursor:pointer}
-			/* Open list: solid background */
-			.fierro-mc-switcher .fierro-mc-select option{background:#ffffff;color:#222222}
+			.fierro-mc-dd{position:relative;display:inline-block}
+			.fierro-mc-dd>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;line-height:1.2;color:inherit;padding:4px 0;user-select:none;outline:none}
+			.fierro-mc-dd>summary::-webkit-details-marker{display:none}
+			.fierro-mc-dd>summary::marker{content:""}
+			.fierro-mc-dd>summary::after{content:"";width:10px;height:6px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22 viewBox=%220 0 10 6%22%3E%3Cpath d=%22M1 1l4 4 4-4%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.2%22/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22 viewBox=%220 0 10 6%22%3E%3Cpath d=%22M1 1l4 4 4-4%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.2%22/%3E%3C/svg%3E") no-repeat center/contain;transition:transform .2s}
+			.fierro-mc-dd[open]>summary::after{transform:rotate(180deg)}
+			.fierro-mc-dd>summary:focus-visible{outline:1px dotted currentColor;outline-offset:3px}
+			.fierro-mc-list{position:absolute;top:calc(100% + 8px);left:-12px;z-index:100000;min-width:96px;margin:0;padding:6px 0;list-style:none;background:#ffffff;border:0.5px solid #e2e2e2;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+			.fierro-mc-list li{margin:0;padding:0;list-style:none}
+			.fierro-mc-list .fierro-mc-opt{display:block;padding:9px 18px;font-family:"Jost",sans-serif;font-weight:300;font-size:14px;line-height:1.2;letter-spacing:.04em;color:#222222;text-decoration:none;white-space:nowrap;transition:background .15s}
+			.fierro-mc-list .fierro-mc-opt:hover,.fierro-mc-list .fierro-mc-opt:focus-visible{background:#f5f5f5;color:#000;outline:none}
+			.fierro-mc-list .fierro-mc-opt.is-active{font-weight:500;color:#000;background:#f7f7f7}
 			.fierro-mc-btn{padding:3px 8px;border:0.5px solid currentColor;border-radius:0;color:inherit;background:transparent;text-decoration:none;font-size:13px}
 			.fierro-mc-btn.is-active{background:#222;color:#fff;border-color:#222}
 			@media (max-width:767px){
 				.fierro-mc-switcher{color:#000000}
-				.fierro-mc-switcher .fierro-mc-select{color:#000000;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22 viewBox=%220 0 10 6%22%3E%3Cpath d=%22M1 1l4 4 4-4%22 fill=%22none%22 stroke=%22%23000000%22 stroke-width=%221.2%22/%3E%3C/svg%3E")}
+				.fierro-mc-list{left:-10px;min-width:84px}
+				.fierro-mc-list .fierro-mc-opt{padding:10px 16px;font-size:14px}
 			}
 		</style>';
 		return ob_get_clean();
