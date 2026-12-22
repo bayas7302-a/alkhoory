@@ -109,8 +109,8 @@ body.elementor-template-canvas{background:#fff;margin:0;}
    HEADER (global — output by the child theme; same markup before activation)
    ====================================================================== */
 .lb-site .lb-header-w{position:relative;z-index:50;}
-.lb-skip{position:absolute;left:-9999px;top:0;z-index:10000;background:#fff;color:var(--lb-navy);padding:10px 16px;}
-.lb-skip:focus{left:12px;top:12px;}
+.lb-skip{position:absolute;left:12px;top:12px;z-index:10000;background:#fff;color:var(--lb-navy);padding:10px 16px;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;}
+.lb-skip:focus{clip-path:none;width:auto;height:auto;}
 .lb-hd{position:fixed;inset:0 0 auto 0;z-index:999;font-family:var(--lb-body);color:#fff;}
 .lb-hd a{color:#fff;text-decoration:none;}
 .lb-hd svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;display:block;flex:0 0 auto;}
@@ -884,3 +884,26 @@ button.lb-top{border:0;border-radius:50%;padding:0;}
 .lb-ft__loc small{display:block;margin-top:2px;}
 .lb-hd__loc b{font-weight:400;color:#d9a8ae;margin:0 2px;}
 .lb-ov__shop{margin:0 0 14px;}
+
+/* ---- language switcher (GTranslate) ---- */
+.lb-lang{display:inline-flex;align-items:center;gap:0;border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:3px;margin-right:4px;}
+.lb-lang a.glink{display:inline-block;padding:4px 12px;border-radius:30px;font-size:11px;letter-spacing:.08em;line-height:1.4;color:rgba(255,255,255,.75) !important;font-weight:400 !important;opacity:1 !important;transition:background .35s,color .35s;}
+.lb-lang a.glink[data-gt-lang="ar"]{font-family:"Cairo",var(--lb-body);letter-spacing:0;font-size:12px;}
+.lb-lang a.glink:hover{color:#fff !important;}
+.lb-lang a.glink.gt-current-lang{background:var(--lb-maroon);color:#fff !important;}
+.lb-ov__side .lb-lang{border-color:rgba(255,255,255,.3);margin-top:4px;}
+.lb-ov__side .lb-lang a.glink{font-size:13px;padding:6px 16px;}
+/* Arabic: Cairo everywhere, no letter-spacing, right-to-left text */
+html.lb-ar{--lb-display:"Cairo",sans-serif;--lb-body:"Cairo",sans-serif;}
+html.lb-ar body,html.lb-ar body :not(svg):not(svg *):not(.lb-lang a[data-gt-lang="en"]){font-family:"Cairo",sans-serif !important;letter-spacing:0 !important;}
+html.lb-ar :is(h1,h2,h3,h4,h5,h6,.elementor-heading-title){line-height:1.45 !important;text-transform:none !important;}
+html.lb-ar body{direction:rtl;}
+html.lb-ar .lb-marquee,html.lb-ar .lb-track,html.lb-ar .lb-ft__mark,html.lb-ar .lb-lang,html.lb-ar .lb-hero-dots,html.lb-ar .lb-pr__nav{direction:ltr;}
+html.lb-ar .lb-site .lb-card,html.lb-ar .lb-site .lb-svx-row,html.lb-ar .lb-pr{text-align:right;}
+html.lb-ar .lb-site .lb-eyebrow::before{transform-origin:right;}
+html.lb-ar .lb-site .lb-title-rule .elementor-heading-title::after{left:auto;right:0;transform-origin:right;}
+html.lb-ar .lb-site .lb-link .elementor-button::after{transform:scaleX(-1);}
+html.lb-ar .lb-site .lb-slide::after{background:linear-gradient(270deg,rgba(22,26,35,.88) 0%,rgba(22,26,35,.55) 45%,rgba(22,26,35,.15) 100%),linear-gradient(0deg,rgba(22,26,35,.6),transparent 40%);}
+html.lb-ar .lb-site .lb-banner::after{background:linear-gradient(260deg,rgba(31,36,48,.95) 30%,rgba(31,36,48,.55) 70%,rgba(97,53,60,.5));}
+html.lb-ar .lb-site .lb-eyebrow,html.lb-ar .lb-small,html.lb-ar .lb-hd__note,html.lb-ar .lb-step-k{text-transform:none;}
+html.lb-ar a[href^="tel"],html.lb-ar a[href^="mailto"],html.lb-ar .lb-hd__util a{direction:ltr;unicode-bidi:isolate;}
