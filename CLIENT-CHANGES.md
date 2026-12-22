@@ -193,3 +193,9 @@ New plugin `fierro-shipping-whatsapp/` (zip: `fierro-shipping-whatsapp.zip`). Ho
 ### Currency dropdown — 2026-12-22
 - FIERRO Multi Currency 1.0.4 (needs upload): the switcher's open list was the browser's native <select> popup (no padding/font control on Windows). Replaced with a custom dropdown (<details>, works without JS): white panel, 4px radius, soft shadow, Jost 300, 9–10px × 16–18px item padding, current currency bold on light grey, hover grey; closes on outside click / Esc.
 - Header 425 widget 274869d custom CSS: 18px size kept for the new dropdown.
+
+### Oman fix + live checks — 2026-12-22
+- Both plugins uploaded by the user and verified live: Shipping 1.2.0 (GCC pays by card, SA/GB → WhatsApp, Oman Area dropdown) and Multi Currency 1.0.4 (styled dropdown, closes on outside click).
+- Oman rates corrected: Salalah is AED 50 like Muscat. Zone 8 renamed "Oman – Muscat & Salalah" (OM:MCT + OM:SLL, AED 50); zone 9 "Oman – other areas" (AED 55).
+- Rate not refreshing when the Area changed: WooCommerce skips the refresh while Oman's required Postcode is empty. Checkout widget f1e2cp0 now triggers a refresh on Emirate/Area change (`fierro-state-refresh`); plugin 1.2.1 does the same and renames the option to "Other areas (outside Muscat & Salalah)".
+- Checkout verified in browser: Muscat 50, Salalah 50, Other 55, Kuwait 40, UK → WhatsApp, Dubai 25.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       FIERRO Shipping & WhatsApp Orders
  * Description:       UAE delivery by emirate and GCC flat rates (all edited in WooCommerce → Settings → Shipping), a Remote areas list, Oman areas, and WhatsApp order requests for countries without a shipping rate, with an easy "add shipping fee" box on the order.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Author:            FIERRO
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -99,11 +99,11 @@ final class Fierro_Shipping_WhatsApp {
 			'FU'               => 'Fujairah',
 			self::REMOTE_STATE => 'Remote areas',
 		);
-		// Oman: Muscat has its own rate; Salalah and other areas share one.
+		// Oman: Muscat & Salalah share one rate, other areas another (zones in WooCommerce → Settings → Shipping).
 		$states['OM'] = apply_filters( 'fierro_oman_areas', array(
 			'MCT' => 'Muscat',
 			'SLL' => 'Salalah',
-			'OTH' => 'Other areas (outside Muscat)',
+			'OTH' => 'Other areas (outside Muscat & Salalah)',
 		) );
 		return $states;
 	}
@@ -207,6 +207,12 @@ final class Fierro_Shipping_WhatsApp {
 			function sync() { enhance(); syncArea('billing'); syncArea('shipping'); syncExpress(); }
 			$(document.body).on('change', '#billing_country, #billing_state, #shipping_country, #shipping_state, #ship-to-different-address-checkbox', function () { setTimeout(sync, 0); });
 			$(document.body).on('country_to_state_changed updated_checkout', function () { setTimeout(sync, 0); });
+			// Refresh the shipping rate as soon as the Emirate / Area changes: WooCommerce skips it while another
+			// required address field (e.g. Oman's Postcode) is still empty, which left the previous area's rate showing.
+			$(document.body).on('change', '#billing_state, #shipping_state', function () {
+				var ship = $('#ship-to-different-address-checkbox').is(':checked');
+				if ((this.id === 'shipping_state') === ship) { setTimeout(function () { $(document.body).trigger('update_checkout'); }, 0); }
+			});
 			sync();
 		});
 		</script>
