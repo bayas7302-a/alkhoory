@@ -11,6 +11,7 @@ $privacy = mb_opt( 'privacy_url', get_privacy_policy_url() );
 $social  = array( 'LinkedIn' => mb_opt( 'linkedin' ), 'YouTube' => mb_opt( 'youtube' ), 'Instagram' => mb_opt( 'instagram' ) );
 ?>
 </main>
+<!--mb:region:footer-->
 
 <footer class="mb-footer">
 	<div class="mb-container">
@@ -56,6 +57,7 @@ $social  = array( 'LinkedIn' => mb_opt( 'linkedin' ), 'YouTube' => mb_opt( 'yout
 	<button class="mb-top" type="button" aria-label="Back to top" data-top><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4.5 7.5 9 3l4.5 4.5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
 </footer>
 
+<!--mb:region:skip-->
 <?php wp_footer(); ?>
 </body>
 </html>

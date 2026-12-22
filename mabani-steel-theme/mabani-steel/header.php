@@ -17,6 +17,7 @@ $pages   = mb_pages();
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<!--mb:region:header-->
 <a class="mb-skip" href="#main">Skip to content</a>
 
 <div class="mb-transition" aria-hidden="true"><span></span><span></span></div>
@@ -100,4 +101,5 @@ $pages   = mb_pages();
 	</div>
 </div>
 
+<!--mb:region:page-->
 <main id="main" class="mb-main" data-main>

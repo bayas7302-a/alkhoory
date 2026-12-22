@@ -40,11 +40,15 @@ The 17 pages are code templates, so their copy is edited in the theme files. To 
 
 ## English / Arabic
 
-- Arabic pages live under `/ar/` (e.g. `/mabani/ar/capabilities/engineering/`); the EN | عربي switch is in the header. Arabic pages are right-to-left in the Cairo typeface.
-- Every visible text (theme pages, menus, footer, forms, form messages, page titles and meta descriptions) is translated by matching its English text. Built-in translations: `inc/lang/ar.php`.
-- **Settings → Mabani Translations**: download a CSV (column A English, column B Arabic), edit it in Excel / Google Sheets, import it back. Imported rows override the built-in ones; empty cells are ignored. English text added later (new projects, edited pages) is listed automatically after someone visits the Arabic page, so "Only texts not translated yet" gives the to-do list.
-- Headings: ` | ` marks a line break; keep `<em>` around the highlighted words.
-- Emails sent by the forms stay in English.
+- Arabic pages live under `/ar/`; the EN | عربي switch is in the header (also `[mabani_language_switcher]`). Arabic pages are right-to-left in the Cairo typeface.
+- Dashboard → **Translations** (works like Elementor Sheet Translator):
+  - **Content & Export**: every page, project, the header, footer and form messages with its own Arabic progress; Translate / XLSX / CSV / SEO / Images per page; "Scan all pages" lists new texts; export as Excel (one sheet per page), ZIP of CSVs or a single CSV, optionally with SEO and Images sheets.
+  - **Import**: upload the filled .xlsx / .zip / .csv; rows matched by English text; empty cells never delete.
+  - **Edit Translations**: side-by-side editor per page, search, "only untranslated".
+  - **SEO**: Arabic meta title and description per page.
+  - **Images**: a different image for Arabic pages.
+  - **Languages & Settings**: Arabic on/off, switcher on/off and labels, custom CSS for Arabic pages, reset.
+- Built-in translations: `inc/lang/ar.php`. Form e-mails stay in English.
 
 ## Project detail pages
 
