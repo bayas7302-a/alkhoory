@@ -35,7 +35,6 @@ $cap_on = 1; // Figma shows "Pre-Engineered Buildings" (02 / 05) as the featured
 			<?php echo mb_btn( 'Discuss Your Project', 'quote', 'outline-light' ); // phpcs:ignore ?>
 		</div>
 	</div>
-	<a class="mb-scroll" href="#glance" aria-label="Scroll to content"><span class="mb-scroll__line"></span>Scroll</a>
 	<span class="mb-hero__line" aria-hidden="true"></span>
 </section>
 

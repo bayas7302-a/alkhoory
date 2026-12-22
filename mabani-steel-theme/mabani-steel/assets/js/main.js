@@ -238,31 +238,18 @@
 		var header = $('[data-header]');
 		var top = $('[data-top]');
 		if (!header) return;
-		var last = window.pageYOffset, travel = 0, hidden = false, scrolled = false, ticking = false;
-		var TOL = 10; // px of travel in one direction before the header reacts
-		var setHidden = function (h) { if (h !== hidden) { hidden = h; header.classList.toggle('is-hidden', h); } };
-		var locked = function () {
-			return document.body.classList.contains('mb-menu-open') || $('.mb-nav__item.is-open') || header.contains(document.activeElement);
-		};
+		// The header stays visible at all times; scrolling only shrinks it and adds a shadow.
+		var scrolled = false, ticking = false;
 		var update = function () {
 			ticking = false;
 			var y = Math.max(0, window.pageYOffset);
-			var d = y - last;
-			last = y;
 			// Hysteresis so the shrink never toggles back and forth near the top.
 			if (!scrolled && y > 40) { scrolled = true; header.classList.add('is-scrolled'); }
 			else if (scrolled && y < 8) { scrolled = false; header.classList.remove('is-scrolled'); }
 			if (top) top.classList.toggle('is-visible', y > 900);
-			if (locked() || y < header.offsetHeight * 2) { travel = 0; setHidden(false); return; }
-			if (d === 0) return;
-			// Accumulate distance in the current direction; reset when the direction flips.
-			travel = (d > 0) === (travel > 0) ? travel + d : d;
-			if (travel > TOL) setHidden(true);
-			else if (travel < -TOL) setHidden(false);
 		};
 		var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 		window.addEventListener('scroll', onScroll, { passive: true });
-		header.addEventListener('focusin', function () { setHidden(false); });
 		update();
 		if (top) top.addEventListener('click', function () { if (lenis) lenis.scrollTo(0, { duration: 1.6 }); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
 	}
