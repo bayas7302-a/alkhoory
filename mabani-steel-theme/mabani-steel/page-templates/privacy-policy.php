@@ -32,7 +32,7 @@ while ( have_posts() ) :
 		<div class="mb-container">
 			<?php echo mb_eyebrow( 'Legal' ); // phpcs:ignore ?>
 			<h1 class="mb-h1" data-split="hero"><?php the_title(); ?></h1>
-			<p class="mb-legal-head__meta" data-anim="fade">Last updated <?php echo esc_html( get_the_modified_date( 'j F Y' ) ); ?></p>
+			<p class="mb-legal-head__meta" data-anim="fade"><?php echo esc_html( mb_t( 'Last updated' ) . ' ' . mb_date( get_the_modified_date( 'U' ) ) ); ?></p>
 		</div>
 	</section>
 

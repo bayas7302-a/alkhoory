@@ -54,18 +54,14 @@ while ( have_posts() ) :
 
 	<section class="mb-section">
 		<div class="mb-container mb-overview">
-			<div>
-				<?php echo mb_eyebrow( 'Overview' ) . mb_h( 'Project Overview.', 'h2', 'mb-h3' ); // phpcs:ignore ?>
-			</div>
-			<div class="mb-overview__body" data-anim="fade">
-				<?php
-				if ( trim( get_the_content() ) ) {
-					the_content();
-				} else {
-					echo mb_todo( 'Short description of the development and the purpose of its steel structure — from approved project records.' ); // phpcs:ignore
-				}
-				?>
-			</div>
+			<?php if ( trim( get_the_content() ) ) : ?>
+				<div>
+					<?php echo mb_eyebrow( 'Overview' ) . mb_h( 'Project Overview.', 'h2', 'mb-h3' ); // phpcs:ignore ?>
+				</div>
+				<div class="mb-overview__body" data-anim="fade">
+					<?php the_content(); ?>
+				</div>
+			<?php endif; ?>
 			<div>
 				<?php echo mb_eyebrow( 'Mabani Scope' ) . mb_h( 'Our Contribution.', 'h2', 'mb-h3' ); // phpcs:ignore ?>
 			</div>

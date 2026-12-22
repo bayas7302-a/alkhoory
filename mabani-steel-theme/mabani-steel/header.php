@@ -52,6 +52,7 @@ $pages   = mb_pages();
 			</ul>
 		</nav>
 
+		<?php echo mb_lang_switcher( 'mb-header__lang' ); // phpcs:ignore ?>
 		<div class="mb-header__cta">
 			<?php echo mb_btn( 'Request a Quote', 'quote', 'primary' ); // phpcs:ignore ?>
 		</div>

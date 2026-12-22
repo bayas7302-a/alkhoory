@@ -38,6 +38,18 @@ Upload file: `mabani-steel.zip` (in this folder).
 
 The 17 pages are code templates, so their copy is edited in the theme files. To rebuild any page in Elementor instead, set **Page Attributes → Template** to *Default template* and edit it with Elementor; new pages you add work with Elementor as normal.
 
+## English / Arabic
+
+- Arabic pages live under `/ar/` (e.g. `/mabani/ar/capabilities/engineering/`); the EN | عربي switch is in the header. Arabic pages are right-to-left with IBM Plex Sans Arabic.
+- Every visible text (theme pages, menus, footer, forms, form messages, page titles and meta descriptions) is translated by matching its English text. Built-in translations: `inc/lang/ar.php`.
+- **Settings → Mabani Translations**: download a CSV (column A English, column B Arabic), edit it in Excel / Google Sheets, import it back. Imported rows override the built-in ones; empty cells are ignored. English text added later (new projects, edited pages) is listed automatically after someone visits the Arabic page, so "Only texts not translated yet" gives the to-do list.
+- Headings: ` | ` marks a line break; keep `<em>` around the highlighted words.
+- Emails sent by the forms stay in English.
+
+## Project detail pages
+
+Settings → Mabani Site → **Make projects clickable**. On: project cards link to each project's page. Off (default): cards are not links and project URLs redirect to the Projects page.
+
 ## Content still needed from Mabani
 
 The pages follow the Figma "Direction 1 — Final Copy v2" frames, including their text. Nothing on the site shows placeholder or TODO notes. The items below still need confirming by Mabani:

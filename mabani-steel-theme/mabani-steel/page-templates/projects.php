@@ -73,7 +73,7 @@ $filters = array(
 				$tag  = $sol ? ( isset( $abbr[ $sol[0] ] ) ? $abbr[ $sol[0] ] : $sol[0] ) : '';
 				$name = get_the_title( $pid );
 				?>
-				<article class="mb-pcard mb-pcard--static" data-item
+				<article class="mb-pcard<?php echo mb_projects_clickable() ? ' mb-pcard--link' : ' mb-pcard--static'; ?>" data-item
 					data-industry="<?php echo esc_attr( implode( '|', $ind ) ); ?>"
 					data-solution="<?php echo esc_attr( implode( '|', $sol ) ); ?>"
 					data-country="<?php echo esc_attr( implode( '|', $cty ) ); ?>"
@@ -84,7 +84,7 @@ $filters = array(
 					</div>
 					<div class="mb-pcard__body">
 						<?php if ( $ind ) : ?><p class="mb-pcard__ind"><?php echo esc_html( $ind[0] ); ?></p><?php endif; ?>
-						<h3 class="mb-pcard__title"><?php echo esc_html( $name ); ?></h3>
+						<h3 class="mb-pcard__title"><?php echo mb_pcard_name( $pid, $name ); // phpcs:ignore ?></h3>
 						<?php if ( $loc ) : ?><p class="mb-pcard__loc"><?php echo esc_html( $loc ); ?></p><?php endif; ?>
 					</div>
 				</article>

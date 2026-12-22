@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Request a Quote — Figma 114:605
+   ========================================================================== */
+
+/* ---------- Hero (560px, 60px title) ---------- */
+.mb-page-quote .mb-hero { min-height: 560px; padding: 120px 0 96px; }
+.mb-page-quote .mb-hero .mb-eyebrow { margin-bottom: 24px; }
+.mb-page-quote .mb-hero .mb-h1 { font-size: clamp(38px, 4.17vw, 60px); line-height: 1.04; letter-spacing: -.02em; max-width: 760px; }
+.mb-page-quote .mb-hero__text { margin-top: 24px; max-width: 640px; }
+
+/* ---------- Layout: 820px form + side column ---------- */
+.mb-page-quote .mb-quote { grid-template-columns: minmax(0, 820px) minmax(0, 1fr); gap: 64px; }
+
+/* ---------- Form card ---------- */
+.mb-page-quote .mb-quote__main .mb-form--card { display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding: 48px; }
+.mb-page-quote .mb-quote__main .mb-form--card[hidden] { display: none; }
+.mb-page-quote .mb-quote__intro { display: grid; gap: 10px; }
+.mb-page-quote .mb-quote__intro .mb-form__title--lg { margin: 0; font-size: clamp(24px, 2.08vw, 30px); line-height: 1.04; letter-spacing: -.02em; }
+.mb-page-quote .mb-quote__intro .mb-body { font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+.mb-page-quote .mb-fieldset { padding: 0; border: 0; }
+.mb-page-quote .mb-fieldset + .mb-fieldset { padding-top: 32px; border-top: 1px solid rgba(29, 30, 30, .1); }
+.mb-page-quote .mb-fieldset legend { margin-bottom: 20px; font-size: 20px; line-height: 1.3; letter-spacing: -.01em; }
+.mb-page-quote .mb-form__grid { gap: 20px; }
+.mb-page-quote .mb-field textarea { min-height: 140px; height: 140px; }
+.mb-page-quote .mb-help { font-size: 12px; line-height: 1.5; color: var(--muted-2); }
+.mb-page-quote .mb-field select:has(option[value=""]:checked) { color: var(--muted-2); }
+.mb-page-quote .mb-field select option { color: var(--charcoal); }
+
+/* File field styled as an input (Figma "Drag & drop or browse") */
+.mb-page-quote .mb-drop--input { padding: 14px 16px; border: 1px solid var(--field); background: #fff; gap: 0; }
+.mb-page-quote .mb-drop--input .mb-drop__text { font-size: 15px; line-height: 1.3; color: var(--muted-2); }
+.mb-page-quote .mb-drop--input.is-over, .mb-page-quote .mb-drop--input:hover { border-color: var(--charcoal); background: #fff; }
+
+/* Consent */
+.mb-page-quote .mb-check { margin: 0; gap: 12px; font-size: 14px; line-height: 1.3; color: var(--muted); max-width: 600px; }
+.mb-page-quote .mb-check input { width: 18px; height: 18px; margin: 0; }
+
+.mb-page-quote .mb-form button[type="submit"] { margin-top: 0; align-self: flex-start; }
+.mb-page-quote .mb-form__status { margin-top: -16px; }
+.mb-page-quote .mb-form__status:empty { display: none; }
+
+/* Confirmation (replaces the form after submit) */
+.mb-page-quote .mb-quote__main .mb-form__done { display: grid; gap: 12px; padding: 32px; border: 1px solid var(--crimson); background: #fff; }
+.mb-page-quote .mb-quote__main .mb-form__done[hidden] { display: none; }
+.mb-page-quote .mb-quote__done-title { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; text-transform: uppercase; }
+.mb-page-quote .mb-quote__done-text { font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 560px; }
+.mb-page-quote .mb-quote__done-note { font-size: 13px; line-height: 1.55; color: var(--muted); }
+.mb-page-quote .mb-quote__done-note a { color: var(--crimson); }
+
+/* ---------- Side: speak to our team ---------- */
+.mb-page-quote .mb-quote__side .mb-darkcard { display: flex; flex-direction: column; gap: 16px; padding: 32px; }
+.mb-page-quote .mb-quote__side-title { font-size: 22px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; text-transform: uppercase; color: #fff; }
+.mb-page-quote .mb-quote__side .mb-dl { margin: 0; }
+.mb-page-quote .mb-quote__side .mb-dl dt { margin: 16px 0 2px; font-size: 11px; font-weight: 500; line-height: 1.3; letter-spacing: .16em; color: var(--muted-2); }
+.mb-page-quote .mb-quote__side .mb-dl dt:first-child { margin-top: 0; }
+.mb-page-quote .mb-quote__side .mb-dl dd { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
+
+@media (min-width: 1281px) {
+	.mb-page-quote .mb-quote__side-title { white-space: nowrap; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+	.mb-page-quote .mb-quote { grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; }
+}
+@media (max-width: 1024px) {
+	.mb-page-quote .mb-quote { grid-template-columns: 1fr; gap: 32px; }
+	.mb-page-quote .mb-quote__side { max-width: 560px; }
+}
+@media (max-width: 768px) {
+	.mb-page-quote .mb-hero { min-height: 480px; padding: 88px 0 72px; }
+	.mb-page-quote .mb-hero .mb-h1 { font-size: 40px; }
+	.mb-page-quote .mb-hero__text { font-size: 18px; }
+	.mb-page-quote .mb-quote__main .mb-form--card { padding: 28px 22px; gap: 28px; }
+	.mb-page-quote .mb-fieldset + .mb-fieldset { padding-top: 28px; }
+	.mb-page-quote .mb-quote__side .mb-darkcard { padding: 28px 22px; }
+	.mb-page-quote .mb-quote__main .mb-form__done { padding: 28px 22px; }
+}
+@media (max-width: 480px) {
+	.mb-page-quote .mb-hero .mb-h1 { font-size: 34px; }
+	.mb-page-quote .mb-form button[type="submit"] { align-self: stretch; justify-content: space-between; }
+}
+.mb-page-quote .mb-quote__main .mb-form__done p + p { margin-top: 0; }

@@ -24,6 +24,11 @@ function mb_url( $key ) {
 }
 
 /** Theme option with default. */
+/** Settings → Mabani Site → "Project detail pages": cards link to each project's own page. */
+function mb_projects_clickable() {
+	return (bool) get_option( 'mb_projects_clickable', false );
+}
+
 function mb_opt( $key, $default = '' ) {
 	$opts = get_option( 'mabani_settings', array() );
 	return ( isset( $opts[ $key ] ) && '' !== $opts[ $key ] ) ? $opts[ $key ] : $default;
@@ -283,9 +288,10 @@ function mb_project_card( $post_id ) {
 	$abbr = mb_solutions();
 	$tag  = $sol ? ( isset( $abbr[ $sol[0] ] ) ? $abbr[ $sol[0] ] : $sol[0] ) : '';
 	$name = get_the_title( $post_id );
+	$link = mb_projects_clickable() ? get_permalink( $post_id ) : '';
 	ob_start();
 	?>
-	<article class="mb-pcard" data-item
+	<article class="mb-pcard<?php echo $link ? ' mb-pcard--link' : ''; ?>" data-item
 		data-industry="<?php echo esc_attr( implode( '|', $ind ) ); ?>"
 		data-solution="<?php echo esc_attr( implode( '|', $sol ) ); ?>"
 		data-country="<?php echo esc_attr( implode( '|', $cty ) ); ?>"
@@ -296,12 +302,21 @@ function mb_project_card( $post_id ) {
 		</div>
 		<div class="mb-pcard__body">
 			<?php if ( $ind ) : ?><p class="mb-pcard__ind"><?php echo esc_html( implode( ' · ', $ind ) ); ?></p><?php endif; ?>
-			<h3 class="mb-pcard__title"><?php echo esc_html( $name ); ?></h3>
+			<h3 class="mb-pcard__title"><?php echo mb_pcard_name( $post_id, $name ); // phpcs:ignore ?></h3>
 			<?php if ( $loc ) : ?><p class="mb-pcard__loc"><?php echo esc_html( $loc ); ?></p><?php endif; ?>
 		</div>
 	</article>
 	<?php
 	return ob_get_clean();
+}
+
+/** Project card title: a link to the project page when project pages are switched on. */
+function mb_pcard_name( $post_id, $name ) {
+	$name = html_entity_decode( $name, ENT_QUOTES, 'UTF-8' );
+	if ( ! mb_projects_clickable() ) {
+		return esc_html( $name );
+	}
+	return '<a href="' . esc_url( get_permalink( $post_id ) ) . '" data-cursor="View">' . esc_html( $name ) . '</a>';
 }
 
 /** Fetch projects by title list (keeps given order) or latest. */

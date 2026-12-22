@@ -1,0 +1,35 @@
+/*
+ * Arabic pages — additions on top of the mirrored styles (main-rtl.css, pages/*-rtl.css,
+ * generated with rtlcss from the English stylesheets).
+ */
+
+/* Arabic typeface first; Latin words (brands, codes) keep IBM Plex Sans. */
+:root { --font: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif; }
+body, button, input, select, textarea { font-family: var(--font); }
+
+/* Letter-spacing breaks the joined Arabic letters; capitals do not exist. */
+.mb-lang-ar *, .mb-lang-ar *::before, .mb-lang-ar *::after { letter-spacing: 0 !important; }
+.mb-lang-ar [class] { text-transform: none; }
+
+/* Arabic needs more room between lines than the tight English display type. */
+.mb-lang-ar h1, .mb-lang-ar h2, .mb-lang-ar h3, .mb-lang-ar .mb-h1, .mb-lang-ar .mb-h2, .mb-lang-ar .mb-h1--home, .mb-lang-ar .mb-h2--xl { line-height: 1.3; }
+.mb-lang-ar .mb-h1--home { font-size: clamp(40px, 5.2vw, 74px); line-height: 1.25; }
+.mb-lang-ar .mb-h1 { font-weight: 700; }
+.mb-lang-ar p, .mb-lang-ar li, .mb-lang-ar .mb-lead, .mb-lang-ar .mb-body { line-height: 1.85; }
+.mb-lang-ar .mb-stat__num { line-height: 1.05; }
+/* Word-by-word reveal masks: room for Arabic ascenders/descenders. */
+.mb-lang-ar [data-split] .w, .mb-lang-ar [data-split] .mb-w { padding-block: .08em; }
+
+/* Arrows point the way you read. */
+.mb-lang-ar .mb-arrow, .mb-lang-ar .mb-sub__arr { transform: scaleX(-1); }
+.mb-lang-ar .mb-btn:hover .mb-arrow { transform: scaleX(-1) translateX(4px); }
+.mb-lang-ar .mb-card--link:hover .mb-card__go .mb-arrow, .mb-lang-ar .mb-next__link:hover .mb-arrow { transform: scaleX(-1) translateX(6px); }
+.mb-lang-ar .mb-sub__arr { transform: scaleX(-1) translateX(-10px); }
+.mb-lang-ar .mb-sub a:hover .mb-sub__arr, .mb-lang-ar .mb-sub a:focus-visible .mb-sub__arr, .mb-lang-ar .mb-sub a[aria-current] .mb-sub__arr { transform: scaleX(-1); }
+
+/* Phone numbers, emails and codes read left to right inside Arabic text. */
+.mb-lang-ar a[href^="tel:"], .mb-lang-ar a[href^="mailto:"] { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.mb-lang-ar input[type="email"], .mb-lang-ar input[type="tel"], .mb-lang-ar input[type="url"] { direction: ltr; text-align: right; }
+
+/* The language switcher keeps its natural order. */
+.mb-lang-ar .mb-lang__link[lang="en"] { font-family: 'IBM Plex Sans', system-ui, sans-serif; }

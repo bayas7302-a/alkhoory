@@ -11,10 +11,10 @@ add_action(
 	'template_redirect',
 	function () {
 		$req  = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
-		$base = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		$base = mb_home_path() . '/'; // Unfiltered: Arabic requests arrive with /ar already stripped.
 		$path = trim( substr( $req, strlen( rtrim( $base, '/' ) ) ), '/' );
 		// Individual project URLs (old and new) → portfolio; project detail pages are hidden for now.
-		if ( preg_match( '#^projects/.+#i', $path ) ) {
+		if ( ! mb_projects_clickable() && preg_match( '#^projects/.+#i', $path ) ) {
 			wp_safe_redirect( mb_url( 'projects' ), 302 );
 			exit;
 		}

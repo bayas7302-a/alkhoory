@@ -126,13 +126,13 @@ echo mabani_split( // phpcs:ignore
 				$raw  = html_entity_decode( $name, ENT_QUOTES, 'UTF-8' );
 				$img  = isset( $related[ $raw ] ) ? $related[ $raw ] : '';
 				?>
-				<article class="mb-pcard mb-hr-pcard" data-item>
+				<article class="mb-pcard mb-hr-pcard<?php echo mb_projects_clickable() ? ' mb-pcard--link' : ''; ?>" data-item>
 					<div class="mb-pcard__media">
 						<?php echo $img ? mb_img( $img, $raw, array( 'class' => 'mb-pcard__img' ) ) : mb_post_img( $pid, $raw, array( 'class' => 'mb-pcard__img' ) ); // phpcs:ignore ?>
 					</div>
 					<div class="mb-pcard__body">
 						<p class="mb-pcard__ind">Hot-Rolled Steel Structures</p>
-						<h3 class="mb-pcard__title"><?php echo esc_html( $raw ); ?></h3>
+						<h3 class="mb-pcard__title"><?php echo mb_pcard_name( $pid, $raw ); // phpcs:ignore ?></h3>
 						<p class="mb-pcard__loc"><?php echo esc_html( get_post_meta( $pid, '_mb_location', true ) ); ?></p>
 					</div>
 				</article>

@@ -1,0 +1,75 @@
+/* Sustainability (Figma 113:676) — page-level tweaks. */
+
+/* Hero: 60px / 1.04, 24px rhythm */
+.mb-page-sustainability .mb-hero .mb-h1 { font-size: clamp(38px, 4.2vw, 60px); line-height: 1.04; letter-spacing: -.02em; max-width: 760px; }
+.mb-page-sustainability .mb-hero .mb-eyebrow { margin-bottom: 24px; }
+.mb-page-sustainability .mb-hero__text { margin-top: 24px; }
+.mb-page-sustainability .mb-hero .mb-btns { margin-top: 24px; }
+
+/* Split sections: text column + 560×480 image, 96px gap, no crimson rule */
+.mb-page-sustainability .mb-split { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 96px; }
+.mb-page-sustainability .mb-split--reverse { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); }
+.mb-page-sustainability .mb-split__media { aspect-ratio: 560 / 480; }
+.mb-page-sustainability .mb-split__media::after { display: none; }
+.mb-page-sustainability .mb-split__text { max-width: 624px; }
+.mb-page-sustainability .mb-split__text .mb-h2, .mb-page-sustainability .mb-split__text .mb-body { max-width: 560px; }
+.mb-page-sustainability .mb-split__text .mb-eyebrow { margin-bottom: 24px; }
+.mb-page-sustainability .mb-split__text .mb-h2 { font-size: clamp(32px, 3.1vw, 44px); line-height: 1.04; letter-spacing: -.02em; margin-bottom: 24px; }
+.mb-page-sustainability .mb-split__text .mb-body { font-size: 17px; line-height: 1.65; color: #3A3C3D; }
+.mb-page-sustainability .mb-split__text .mb-body + .mb-body { margin-top: 24px; }
+.mb-page-sustainability .mb-split__text .mb-btns { margin-top: 24px; }
+
+/* Minimising wastage: 48px head, 56px to list, no top rule */
+.mb-page-sustainability .mb-section--dark .mb-head { margin-bottom: 56px; }
+.mb-page-sustainability .mb-section--dark .mb-h2 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.04; }
+.mb-page-sustainability .mb-section--dark .mb-eyebrow:not(.mb-eyebrow--light) { color: var(--crimson); }
+.mb-page-sustainability .mb-numlist { border-top: 0; }
+.mb-page-sustainability .mb-numlist__row { grid-template-columns: 16px minmax(0, 380px) minmax(0, 720px); gap: 32px; align-items: start; padding: 28px 0; }
+.mb-page-sustainability .mb-numlist__n { font-size: 13px; font-weight: 500; line-height: 1.3; }
+.mb-page-sustainability .mb-numlist__title { font-size: 22px; line-height: 1.3; }
+.mb-page-sustainability .mb-numlist__text { font-size: 16px; line-height: 1.6; }
+
+@media (max-width: 1280px) {
+	.mb-page-sustainability .mb-split, .mb-page-sustainability .mb-split--reverse { gap: 64px; }
+	.mb-page-sustainability .mb-numlist__row { grid-template-columns: 16px minmax(0, 1fr) minmax(0, 1.6fr); }
+}
+@media (max-width: 1024px) {
+	.mb-page-sustainability .mb-split, .mb-page-sustainability .mb-split--reverse { grid-template-columns: 1fr; gap: 48px; }
+	.mb-page-sustainability .mb-split__media { max-width: 640px; }
+}
+@media (max-width: 768px) {
+	.mb-page-sustainability .mb-numlist__row { grid-template-columns: 28px minmax(0, 1fr); gap: 8px 16px; padding: 24px 0; }
+	.mb-page-sustainability .mb-numlist__title { font-size: 19px; }
+	.mb-page-sustainability .mb-numlist__text { grid-column: 2; font-size: 15px; }
+	.mb-page-sustainability .mb-split__text .mb-body { font-size: 16px; }
+	.mb-page-sustainability .mb-hero .mb-h1 { font-size: 40px; }
+}
+@media (max-width: 480px) {
+	.mb-page-sustainability .mb-hero .mb-h1 { font-size: 28px; }
+	.mb-page-sustainability .mb-split__text .mb-h2 { font-size: 30px; }
+}
+
+/* Design decisions: model drawing contained on surface, no frame */
+.mb-page-sustainability .mb-split__media--contain { background: var(--surface); border: 0; }
+.mb-page-sustainability .mb-split__media--contain img { padding: 0; object-fit: contain; }
+
+/* Machinery: 44px head, 40px rhythm, white cards (16px gap) with a 300×190 image slot as drawn in Figma */
+.mb-page-sustainability .mb-machinery .mb-head { margin-bottom: 40px; }
+.mb-page-sustainability .mb-machinery .mb-h2 { font-size: clamp(30px, 3.1vw, 44px); line-height: 1.04; }
+.mb-page-sustainability .mb-machinery .mb-grid { gap: 16px; align-items: start; }
+.mb-page-sustainability .mb-machinery .mb-card { border: 0; background: #fff; }
+.mb-page-sustainability .mb-machinery .mb-card__media { aspect-ratio: auto; height: 190px; background: #fff; }
+.mb-page-sustainability .mb-machinery .mb-card__media picture { width: 300px; max-width: 100%; height: 100%; }
+.mb-page-sustainability .mb-machinery .mb-card:hover .mb-card__media img { transform: none; }
+.mb-page-sustainability .mb-machinery .mb-card__body { padding: 24px 24px 28px; gap: 12px; }
+.mb-page-sustainability .mb-machinery .mb-card__bar { margin: 0; }
+.mb-page-sustainability .mb-machinery .mb-card:hover .mb-card__bar { width: 28px; }
+.mb-page-sustainability .mb-machinery .mb-card__title { font-size: 19px; letter-spacing: -.01em; margin: 0; }
+.mb-page-sustainability .mb-machinery .mb-card__text { font-size: 15px; line-height: 1.6; }
+.mb-page-sustainability .mb-machinery .mb-grid + .mb-btns { margin-top: 40px; }
+
+@media (max-width: 768px) {
+	.mb-page-sustainability .mb-machinery .mb-card__media { height: auto; aspect-ratio: 16 / 10; }
+	.mb-page-sustainability .mb-machinery .mb-card__media picture { width: 100%; }
+}
+.mb-page-sustainability .mb-machinery .mb-card__title, .mb-page-sustainability .mb-machinery .mb-card__text { max-width: 336px; }

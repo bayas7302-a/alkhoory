@@ -35,6 +35,14 @@ add_action(
 	function () {
 		register_setting(
 			'mabani_settings',
+			'mb_projects_clickable',
+			array(
+				'type'              => 'boolean',
+				'sanitize_callback' => function ( $v ) { return $v ? 1 : 0; },
+			)
+		);
+		register_setting(
+			'mabani_settings',
 			'mabani_settings',
 			array(
 				'sanitize_callback' => function ( $in ) {
@@ -50,6 +58,19 @@ add_action(
 	}
 );
 
+add_action( 'update_option_mb_projects_clickable', function () { update_option( 'mb_flush_rewrite', 1 ); } );
+add_action( 'add_option_mb_projects_clickable', function () { update_option( 'mb_flush_rewrite', 1 ); } );
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'mb_flush_rewrite' ) ) {
+			delete_option( 'mb_flush_rewrite' );
+			flush_rewrite_rules( false );
+		}
+	},
+	99
+);
+
 function mb_settings_page() {
 	$opts = get_option( 'mabani_settings', array() );
 	?>
@@ -61,6 +82,14 @@ function mb_settings_page() {
 		<form method="post" action="options.php">
 			<?php settings_fields( 'mabani_settings' ); ?>
 			<table class="form-table">
+				<tr>
+					<th>Project detail pages</th>
+					<td>
+						<input type="hidden" name="mb_projects_clickable" value="0">
+						<label><input type="checkbox" name="mb_projects_clickable" value="1" <?php checked( mb_projects_clickable() ); ?>> Make projects clickable</label>
+						<p class="description">On: each project card links to its own page (photos, scope, location). Off: cards are not clickable and project URLs go to the Projects page.</p>
+					</td>
+				</tr>
 				<?php foreach ( mb_settings_fields() as $k => $f ) : ?>
 					<tr>
 						<th><label for="mb-<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $f[0] ); ?></label></th>

@@ -50,12 +50,12 @@ function mb_field_key( $label ) {
 
 function mb_handle_form() {
 	if ( ! check_ajax_referer( 'mb_form', 'nonce', false ) ) {
-		wp_send_json_error( array( 'message' => 'Your session has expired. Please refresh the page and try again.' ), 400 );
+		wp_send_json_error( array( 'message' => mb_t( 'Your session has expired. Please refresh the page and try again.' ) ), 400 );
 	}
 	$type = isset( $_POST['form'] ) ? sanitize_key( wp_unslash( $_POST['form'] ) ) : '';
 	$defs = mb_form_defs();
 	if ( ! isset( $defs[ $type ] ) ) {
-		wp_send_json_error( array( 'message' => 'Unknown form.' ), 400 );
+		wp_send_json_error( array( 'message' => mb_t( 'Unknown form.' ) ), 400 );
 	}
 	$def = $defs[ $type ];
 
@@ -65,7 +65,7 @@ function mb_handle_form() {
 	}
 	$t = isset( $_POST['mb_t'] ) ? (int) $_POST['mb_t'] : 0;
 	if ( $t && ( time() - (int) ( $t / 1000 ) ) < 3 ) {
-		wp_send_json_error( array( 'message' => 'Please take a moment to complete the form.' ), 400 );
+		wp_send_json_error( array( 'message' => mb_t( 'Please take a moment to complete the form.' ) ), 400 );
 	}
 
 	// reCAPTCHA v3 (only if keys configured).
@@ -75,7 +75,7 @@ function mb_handle_form() {
 		$res   = wp_remote_post( 'https://www.google.com/recaptcha/api/siteverify', array( 'body' => array( 'secret' => $secret, 'response' => $token ), 'timeout' => 10 ) );
 		$body  = json_decode( wp_remote_retrieve_body( $res ), true );
 		if ( empty( $body['success'] ) || ( isset( $body['score'] ) && $body['score'] < 0.5 ) ) {
-			wp_send_json_error( array( 'message' => 'We could not verify your submission. Please try again or email us directly.' ), 400 );
+			wp_send_json_error( array( 'message' => mb_t( 'We could not verify your submission. Please try again or email us directly.' ) ), 400 );
 		}
 	}
 
@@ -94,7 +94,7 @@ function mb_handle_form() {
 		$data[ $label ] = $val;
 	}
 	if ( $errors ) {
-		wp_send_json_error( array( 'message' => 'Please check the highlighted fields.', 'errors' => $errors ), 422 );
+		wp_send_json_error( array( 'message' => mb_t( 'Please check the highlighted fields.' ), 'errors' => $errors ), 422 );
 	}
 
 	// Files.
@@ -105,7 +105,7 @@ function mb_handle_form() {
 		$files     = $_FILES['files']; // phpcs:ignore
 		$count     = is_array( $files['name'] ) ? count( $files['name'] ) : 0;
 		if ( $count > $max_count ) {
-			wp_send_json_error( array( 'message' => sprintf( 'Please attach up to %d file(s).', $max_count ) ), 422 );
+			wp_send_json_error( array( 'message' => sprintf( mb_t( 'Please attach up to %d file(s).' ), $max_count ) ), 422 );
 		}
 		$up  = wp_upload_dir();
 		$dir = trailingslashit( $up['basedir'] ) . 'mabani-forms/' . gmdate( 'Y/m' );
@@ -117,16 +117,16 @@ function mb_handle_form() {
 				continue;
 			}
 			if ( UPLOAD_ERR_OK !== $files['error'][ $i ] ) {
-				wp_send_json_error( array( 'message' => 'A file could not be uploaded. Please email it to ' . mb_contact()['email'] . ' instead.' ), 422 );
+				wp_send_json_error( array( 'message' => sprintf( mb_t( 'A file could not be uploaded. Please email it to %s instead.' ), mb_contact()['email'] ) ), 422 );
 			}
 			$name  = sanitize_file_name( $files['name'][ $i ] );
 			$ext   = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
 			$total += (int) $files['size'][ $i ];
 			if ( ! in_array( $ext, $allowed, true ) ) {
-				wp_send_json_error( array( 'message' => 'File type not supported: ' . $name . '. Allowed: ' . strtoupper( implode( ', ', $allowed ) ) . '.' ), 422 );
+				wp_send_json_error( array( 'message' => sprintf( mb_t( 'File type not supported: %1$s. Allowed: %2$s.' ), $name, strtoupper( implode( ', ', $allowed ) ) ) ), 422 );
 			}
 			if ( $total > $max_bytes ) {
-				wp_send_json_error( array( 'message' => 'Files exceed the ' . mb_opt( 'upload_mb', 20 ) . ' MB limit. Please email larger files to ' . mb_contact()['email'] . '.' ), 422 );
+				wp_send_json_error( array( 'message' => sprintf( mb_t( 'Files exceed the %1$s MB limit. Please email larger files to %2$s.' ), mb_opt( 'upload_mb', 20 ), mb_contact()['email'] ) ), 422 );
 			}
 			$dest = $dir . '/' . wp_generate_password( 10, false ) . '-' . $name;
 			if ( move_uploaded_file( $files['tmp_name'][ $i ], $dest ) ) {
@@ -162,7 +162,7 @@ function mb_handle_form() {
 		'enquiry'     => 'Thank you for contacting Mabani Steel. Your enquiry has been submitted to our team.',
 		'application' => 'Thank you for your application. It has been submitted to our recruitment team for review.',
 	);
-	wp_send_json_success( array( 'message' => $msgs[ $type ] ) );
+	wp_send_json_success( array( 'message' => mb_t( $msgs[ $type ] ) ) );
 }
 
 /** Deny web access to stored form files. */

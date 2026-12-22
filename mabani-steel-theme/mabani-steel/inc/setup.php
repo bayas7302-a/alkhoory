@@ -54,6 +54,8 @@ add_action(
 				'nonce'     => wp_create_nonce( 'mb_form' ),
 				'recaptcha' => $site_key,
 				'maxMb'     => (int) mb_opt( 'upload_mb', 20 ),
+				'lang'      => mb_lang(),
+				'i18n'      => mb_js_strings(),
 			)
 		);
 	},

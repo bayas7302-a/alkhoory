@@ -31,7 +31,7 @@
 .mb-page-projects .mb-portfolio { gap: 32px 24px; }
 .mb-page-projects .mb-pcard { background: #fff; }
 .mb-page-projects .mb-pcard__media { aspect-ratio: auto; height: 260px; }
-.mb-page-projects .mb-pcard__media img { transition: none; }
+.mb-page-projects .mb-pcard__media img { transition: transform 1s var(--ease); }
 .mb-page-projects .mb-pcard__tag { left: 16px; top: 16px; padding: 6px 10px; font-size: 11px; font-weight: 600; letter-spacing: .12em; line-height: 1.25; }
 .mb-page-projects .mb-pcard__body { display: flex; flex-direction: column; gap: 6px; padding: 20px 24px 24px; }
 .mb-page-projects .mb-pcard__ind { margin: 0; font-size: 11px; letter-spacing: .14em; line-height: 1.3; }

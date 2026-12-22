@@ -16,6 +16,9 @@
 	var arriving = false;
 	try { arriving = !!sessionStorage.getItem('mbTransit'); } catch (e) {}
 	var headerH = function () { var h = $('[data-header]'); return h ? h.offsetHeight : 0; };
+	var RTL = doc.dir === 'rtl';
+	// Translated interface strings (Arabic pages); English text is the key.
+	var T = function (str) { var m = (window.MABANI && window.MABANI.i18n) || {}; return m[str] || str; };
 
 	function ready() { doc.classList.add('mb-ready'); }
 
@@ -141,7 +144,7 @@
 		// Eyebrows
 		$$('[data-anim="eyebrow"]').forEach(function (el) {
 			if (inHero(el)) return;
-			gsap.fromTo(el, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.7, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+			gsap.fromTo(el, { opacity: 0, x: RTL ? 10 : -10 }, { opacity: 1, x: 0, duration: 0.7, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
 			gsap.fromTo($('.mb-eyebrow__bar', el), { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'power2.inOut', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
 		});
 
@@ -651,16 +654,16 @@
 				$$('[required]', form).forEach(function (el) {
 					var name = el.name.replace('[]', '');
 					var bad = el.type === 'checkbox' ? !el.checked : !String(el.value).trim();
-					if (!bad && el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) { setErr(name, 'Please enter a valid email address.'); ok = false; first = first || el; return; }
-					if (bad) { setErr(name, el.type === 'checkbox' ? 'Please confirm to continue.' : 'This field is required.'); ok = false; first = first || el; }
+					if (!bad && el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) { setErr(name, T('Please enter a valid email address.')); ok = false; first = first || el; return; }
+					if (bad) { setErr(name, el.type === 'checkbox' ? T('Please confirm to continue.') : T('This field is required.')); ok = false; first = first || el; }
 				});
 				var fileInput = $('input[type="file"]', form);
 				if (fileInput && fileInput.files.length) {
 					var total = 0; Array.prototype.forEach.call(fileInput.files, function (f) { total += f.size; });
-					if (total > (cfg.maxMb || 20) * 1048576) { setErr('files', 'Files exceed the ' + (cfg.maxMb || 20) + ' MB limit. Please email larger files instead.'); ok = false; first = first || fileInput; }
+					if (total > (cfg.maxMb || 20) * 1048576) { setErr('files', T('Files exceed the %s MB limit. Please email larger files instead.').replace('%s', cfg.maxMb || 20)); ok = false; first = first || fileInput; }
 				}
 				if (!ok) {
-					status.textContent = 'Please check the highlighted fields.'; status.classList.add('is-error');
+					status.textContent = T('Please check the highlighted fields.'); status.classList.add('is-error');
 					if (first) { scrollToEl(first.closest('[data-field]') || first); setTimeout(function () { first.focus({ preventScroll: true }); }, 600); }
 					return;
 				}
@@ -669,9 +672,10 @@
 					var fd = new FormData(form);
 					fd.append('action', 'mb_form');
 					fd.append('nonce', cfg.nonce || '');
+					fd.append('mb_lang', cfg.lang || 'en');
 					if (token) fd.append('recaptcha', token);
 					form.classList.add('is-loading');
-					status.textContent = 'Sending…';
+					status.textContent = T('Sending…');
 					fetch(cfg.ajax, { method: 'POST', body: fd, credentials: 'same-origin' })
 						.then(function (r) { return r.json(); })
 						.then(function (res) {
@@ -693,14 +697,14 @@
 								}
 							} else {
 								var d = (res && res.data) || {};
-								status.textContent = d.message || 'Something went wrong. Please try again or email us directly.';
+								status.textContent = d.message || T('Something went wrong. Please try again or email us directly.');
 								status.classList.add('is-error');
 								if (d.errors) Object.keys(d.errors).forEach(function (k) { setErr(k, d.errors[k]); });
 							}
 						})
 						.catch(function () {
 							form.classList.remove('is-loading');
-							status.textContent = 'Connection problem. Please try again or email us directly.';
+							status.textContent = T('Connection problem. Please try again or email us directly.');
 							status.classList.add('is-error');
 						});
 				};
@@ -718,7 +722,7 @@
 				e.preventDefault();
 				var box = document.createElement('div');
 				box.className = 'mb-lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-				box.innerHTML = '<button type="button" aria-label="Close">×</button><img alt="">';
+				box.innerHTML = '<button type="button" aria-label="' + T('Close') + '">×</button><img alt="">';
 				$('img', box).src = a.href;
 				$('img', box).alt = ($('img', a) || {}).alt || '';
 				document.body.appendChild(box);

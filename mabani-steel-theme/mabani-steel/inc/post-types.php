@@ -14,8 +14,8 @@ function mb_register_types() {
 		array(
 			'labels'        => array( 'name' => 'Projects', 'singular_name' => 'Project', 'add_new_item' => 'Add Project', 'edit_item' => 'Edit Project', 'all_items' => 'All Projects' ),
 			'public'             => true,
-			'publicly_queryable' => false, // Project detail pages hidden for now.
-			'exclude_from_search' => true,
+			'publicly_queryable' => mb_projects_clickable(), // Settings → Mabani Site → Project detail pages.
+			'exclude_from_search' => ! mb_projects_clickable(),
 			'show_in_rest'       => true,
 			'menu_icon'          => 'dashicons-building',
 			'menu_position' => 21,
