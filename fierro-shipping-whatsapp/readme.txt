@@ -1,8 +1,8 @@
 === FIERRO Shipping & WhatsApp Orders ===
-Version: 1.1.1
+Version: 1.2.0
 Requires: WooCommerce
 
-UAE delivery by emirate and WhatsApp order requests for customers outside the UAE.
+UAE delivery by emirate, GCC flat rates paid at checkout, and WhatsApp order requests for every other country.
 
 == Where to change things ==
 * Delivery charges and the delivery-time text: WooCommerce → Settings → Shipping.
@@ -10,7 +10,10 @@ UAE delivery by emirate and WhatsApp order requests for customers outside the UA
   - "UAE – Next day" zone (Abu Dhabi & Al Ain, Umm Al Quwain, Ras Al Khaimah, Fujairah, Remote areas): Flat rate → Cost (35) and title ("Next Day Delivery").
   - The method title is shown under the price at checkout as the sub text.
   - Free shipping over AED 150 is a separate "Free shipping" method in each UAE zone. Edit the minimum, or delete it to always charge.
-* International: zone "Locations not covered by your other zones" → "International – fee confirmed on WhatsApp".
+  - GCC zones (Kuwait 40, Bahrain 40, Qatar 55, Oman – Muscat 50, Oman – Salalah & other areas 55): Flat rate → Cost and title. These customers pay by card at checkout like UAE customers (no free shipping).
+  - Oman shows an "Area" dropdown (Muscat / Salalah / Other areas). Keep the "Oman – Muscat" zone ABOVE "Oman – Salalah & other areas" in the zone list.
+  - To give another country a fixed rate (e.g. Saudi Arabia), add a zone for it with a Flat rate: it then pays at checkout instead of WhatsApp.
+* Every other country: zone "Locations not covered by your other zones" → "International – fee confirmed on WhatsApp".
 * WhatsApp number, title and button text: WooCommerce → Settings → Payments → Order via WhatsApp.
 
 == International orders ==

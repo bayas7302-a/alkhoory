@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       FIERRO Shipping & WhatsApp Orders
- * Description:       UAE delivery by emirate (rates are edited in WooCommerce → Settings → Shipping), a Remote areas list, and WhatsApp order requests for customers outside the UAE with an easy "add shipping fee" box on the order.
- * Version:           1.1.1
+ * Description:       UAE delivery by emirate and GCC flat rates (all edited in WooCommerce → Settings → Shipping), a Remote areas list, Oman areas, and WhatsApp order requests for countries without a shipping rate, with an easy "add shipping fee" box on the order.
+ * Version:           1.2.0
  * Author:            FIERRO
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -99,12 +99,23 @@ final class Fierro_Shipping_WhatsApp {
 			'FU'               => 'Fujairah',
 			self::REMOTE_STATE => 'Remote areas',
 		);
+		// Oman: Muscat has its own rate; Salalah and other areas share one.
+		$states['OM'] = apply_filters( 'fierro_oman_areas', array(
+			'MCT' => 'Muscat',
+			'SLL' => 'Salalah',
+			'OTH' => 'Other areas (outside Muscat)',
+		) );
 		return $states;
 	}
 
 	public static function locale( $locale ) {
 		$locale['AE']['state'] = array(
 			'label'    => 'Emirate',
+			'required' => true,
+			'hidden'   => false,
+		);
+		$locale['OM']['state'] = array(
+			'label'    => 'Area',
 			'required' => true,
 			'hidden'   => false,
 		);
@@ -179,9 +190,10 @@ final class Fierro_Shipping_WhatsApp {
 				if (!show) { $('#' + prefix + '_remote_area').val(''); }
 			}
 			function syncExpress() {
-				// Apple Pay / Google Pay / Link are for UAE orders only; international orders go to WhatsApp.
-				var c = $('#' + shipsTo() + '_country').val() || $('#billing_country').val();
-				$('.fierro-express, #wc-stripe-express-checkout-element, #wc-stripe-express-checkout-button-separator').toggleClass('fierro-hide-intl', !!c && c !== 'AE');
+				// Apple Pay / Google Pay / Link are hidden when the order goes to WhatsApp (no shipping rate for that country).
+				var m = $('#payment .wc_payment_method');
+				var waOnly = m.length === 1 && m.hasClass('payment_method_<?php echo esc_js( self::GATEWAY_ID ); ?>');
+				$('.fierro-express, #wc-stripe-express-checkout-element, #wc-stripe-express-checkout-button-separator').toggleClass('fierro-hide-intl', waOnly);
 			}
 			function enhance() {
 				// Same dropdown style as Country and Emirate.
@@ -320,7 +332,7 @@ final class Fierro_Shipping_WhatsApp {
 	}
 
 	public static function head_data() {
-		echo '<script>window.fierroFreeShip=' . wp_json_encode( array( 'min' => self::free_min() ) ) . ';</script>' . "\n";
+		echo '<script>window.fierroFreeShip=' . wp_json_encode( array( 'min' => self::free_min(), 'country' => self::customer_country() ) ) . ';</script>' . "\n";
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -351,9 +363,11 @@ final class Fierro_Shipping_WhatsApp {
 		$customer = WC()->customer;
 		$country  = $customer ? $customer->get_shipping_country() : '';
 		$state    = $customer ? $customer->get_shipping_state() : '';
-		$states   = WC()->countries->get_states( 'AE' );
+		$states   = $country ? WC()->countries->get_states( $country ) : array();
 		if ( 'AE' === $country && ( '' === $state || ! isset( $states[ $state ] ) ) ) {
 			$msg = __( 'Select your emirate', 'fierro-shipping-whatsapp' );
+		} elseif ( $states && ( '' === $state || ! isset( $states[ $state ] ) ) ) {
+			$msg = __( 'Select your area', 'fierro-shipping-whatsapp' );
 		} elseif ( '' === $country ) {
 			$msg = __( 'Enter your address', 'fierro-shipping-whatsapp' );
 		} else {
@@ -408,6 +422,40 @@ final class Fierro_Shipping_WhatsApp {
 		return $c ? $c : WC()->customer->get_billing_country();
 	}
 
+	/**
+	 * True when the destination has no shipping rate of its own (only the "rest of the world" zone matches),
+	 * so the order is sent on WhatsApp and the fee is added by the shop. UAE and countries with a zone (GCC) pay at checkout.
+	 */
+	public static function is_quote_destination( $country, $state = '', $postcode = '' ) {
+		if ( ! $country || 'AE' === $country || ! class_exists( 'WC_Shipping_Zones' ) ) {
+			return false;
+		}
+		$zone = WC_Shipping_Zones::get_zone_matching_package( array(
+			'destination' => array( 'country' => $country, 'state' => $state, 'postcode' => $postcode ),
+		) );
+		if ( ! $zone || 0 === (int) $zone->get_id() ) {
+			return true;
+		}
+		foreach ( $zone->get_shipping_methods( true ) as $m ) {
+			if ( self::INTL_METHOD !== $m->id ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** is_quote_destination() for the current customer session. */
+	public static function customer_is_quote() {
+		if ( ! function_exists( 'WC' ) || ! WC()->customer ) {
+			return false;
+		}
+		$c = WC()->customer;
+		if ( $c->get_shipping_country() ) {
+			return self::is_quote_destination( $c->get_shipping_country(), $c->get_shipping_state(), $c->get_shipping_postcode() );
+		}
+		return self::is_quote_destination( $c->get_billing_country(), $c->get_billing_state(), $c->get_billing_postcode() );
+	}
+
 	public static function filter_gateways( $gateways ) {
 		if ( is_admin() && ! wp_doing_ajax() ) {
 			return $gateways;
@@ -417,8 +465,7 @@ final class Fierro_Shipping_WhatsApp {
 			unset( $gateways[ self::GATEWAY_ID ] );
 			return $gateways;
 		}
-		$country = self::customer_country();
-		if ( $country && 'AE' !== $country && isset( $gateways[ self::GATEWAY_ID ] ) ) {
+		if ( self::customer_is_quote() && isset( $gateways[ self::GATEWAY_ID ] ) ) {
 			return array( self::GATEWAY_ID => $gateways[ self::GATEWAY_ID ] );
 		}
 		unset( $gateways[ self::GATEWAY_ID ] );
@@ -429,11 +476,14 @@ final class Fierro_Shipping_WhatsApp {
 		$prefix  = ! empty( $data['ship_to_different_address'] ) ? 'shipping' : 'billing';
 		$country = isset( $data[ $prefix . '_country' ] ) ? $data[ $prefix . '_country' ] : '';
 		$method  = isset( $data['payment_method'] ) ? $data['payment_method'] : '';
+		$state   = isset( $data[ $prefix . '_state' ] ) ? $data[ $prefix . '_state' ] : '';
+		$pc      = isset( $data[ $prefix . '_postcode' ] ) ? $data[ $prefix . '_postcode' ] : '';
+		$quote   = self::is_quote_destination( $country, $state, $pc );
 
+		if ( ! $quote && self::GATEWAY_ID === $method ) {
+			$errors->add( 'fierro_wa', 'Please choose a payment method.' );
+		}
 		if ( 'AE' === $country ) {
-			if ( self::GATEWAY_ID === $method ) {
-				$errors->add( 'fierro_wa', 'Please choose a payment method.' );
-			}
 			foreach ( array( 'billing', 'shipping' ) as $p ) {
 				if ( 'shipping' === $p && 'shipping' !== $prefix ) {
 					continue;
@@ -442,8 +492,8 @@ final class Fierro_Shipping_WhatsApp {
 					$errors->add( 'fierro_area_' . $p, '<strong>Remote area</strong> is a required field.' );
 				}
 			}
-		} elseif ( $country && self::GATEWAY_ID !== $method ) {
-			$errors->add( 'fierro_wa', 'For delivery outside the UAE, please send your order on WhatsApp so we can confirm the shipping fee.' );
+		} elseif ( $quote && self::GATEWAY_ID !== $method ) {
+			$errors->add( 'fierro_wa', 'For delivery to this country, please send your order on WhatsApp so we can confirm the shipping fee.' );
 		}
 	}
 

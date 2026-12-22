@@ -182,3 +182,10 @@ New plugin `fierro-shipping-whatsapp/` (zip: `fierro-shipping-whatsapp.zip`). Ho
 - Cart (11, f1e2fs0 script): a new/incognito visitor saw "TO BE CONFIRMED" (no emirate known). Now "Free" once the free-delivery amount is reached, otherwise "Calculated at checkout".
 - WooCommerce notices (error / added to cart / info) site-wide: icon no longer overlaps the text (header 425, widget c82e0b2 custom CSS, `fierro-notice-fix`).
 - Backups: site-backups/2026-12-21-before-changes/1327-login-popup.json, 443-single-product.json, 425-header-before-notice-fix.json
+
+### GCC shipping rates — 2026-12-22
+- New shipping zones (WooCommerce → Settings → Shipping), Flat rate "Standard Delivery", no tax, no free shipping:
+  Kuwait (zone 5) AED 40 · Bahrain (6) AED 40 · Qatar (7) AED 55 · Oman – Muscat (8, OM:MCT) AED 50 · Oman – Salalah & other areas (9, OM) AED 55.
+  Verified with Store API carts: KW 40, BH 40, QA 55, OM Muscat 50, Salalah 55, other Oman 55; SA → Via WhatsApp; UAE unchanged.
+- Plugin 1.2.0 (needs upload): Oman "Area" dropdown (Muscat / Salalah / Other areas); GCC countries pay at checkout (card, Apple/Google Pay) — only countries with no zone rate use the WhatsApp order flow; short "Select your area" message.
+- Cart script (page 11): "Free Shipping" message hidden when the customer's country is known and isn't UAE (needs 1.2.0).

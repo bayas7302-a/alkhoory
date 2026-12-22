@@ -1,6 +1,6 @@
 <?php
 /**
- * "Order via WhatsApp" for customers outside the UAE: saves the order as "Awaiting shipping fee"
+ * "Order via WhatsApp" for countries without a shipping rate (outside the UAE and GCC): saves the order as "Awaiting shipping fee"
  * and sends the customer to WhatsApp with the order details.
  */
 
@@ -11,7 +11,7 @@ class Fierro_WhatsApp_Gateway extends WC_Payment_Gateway {
 	public function __construct() {
 		$this->id                 = Fierro_Shipping_WhatsApp::GATEWAY_ID;
 		$this->method_title       = 'Order via WhatsApp (international)';
-		$this->method_description = 'Shown only to customers outside the UAE. The order is saved as "Awaiting shipping fee" and the customer is sent to WhatsApp with the order details. Add the shipping fee on the order screen, then send the payment link.';
+		$this->method_description = 'Shown only for countries without a shipping rate of their own (not UAE or the GCC zones). The order is saved as "Awaiting shipping fee" and the customer is sent to WhatsApp with the order details. Add the shipping fee on the order screen, then send the payment link.';
 		$this->has_fields         = false;
 		$this->supports           = array( 'products' );
 
@@ -41,7 +41,7 @@ class Fierro_WhatsApp_Gateway extends WC_Payment_Gateway {
 			'description' => array(
 				'title'   => 'Description',
 				'type'    => 'textarea',
-				'default' => 'Shipping outside the UAE depends on the destination and parcel weight. Send us your order on WhatsApp and we will confirm the shipping fee and send you a secure payment link.',
+				'default' => 'Shipping to your country depends on the destination and parcel weight. Send us your order on WhatsApp and we will confirm the shipping fee and send you a secure payment link.',
 			),
 			'button_text' => array(
 				'title'   => 'Button text',
