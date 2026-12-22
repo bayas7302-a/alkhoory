@@ -50,8 +50,12 @@
 .s-hero__label svg{width:16px;height:16px}
 .s-hero__title{font-weight:300;font-size:60px;line-height:1.14;letter-spacing:-.03em;color:#fff;max-width:720px}
 .s-hero__title .mline{display:block}
+.s-hero__head{container-type:inline-size}
+.s-hero__title--fit{font-size:min(60px,calc(min(100cqi,720px) / var(--k)))}
 .s-hero__platforms{display:flex;flex-wrap:wrap;align-items:center;gap:16px;font-weight:500;font-size:20px;line-height:1.5;color:#fff}
 .s-hero__platforms i{font-style:normal;font-weight:300;color:rgba(255,255,255,.35)}
+.s-hero__short{max-width:560px;margin-top:-12px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.72)}
+.s-hero__scope{max-width:600px;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.5)}
 .s-hero__offer{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .s-hero__vr{width:1px;height:40px;background:rgba(255,255,255,.2);flex:0 0 auto}
 .s-hero__vr--sm{height:18px}
@@ -183,12 +187,14 @@ html:not(.lp-seg-js) .seg__opt input:checked+span{background:rgba(255,255,255,.1
 	.s-hero__body{padding:36px 6px 0;gap:36px}
 	.s-hero__head{gap:20px;padding-top:0}
 	.s-hero__label{font-size:12px}
-	.s-hero__title{font-size:38px;line-height:1.12}
+	.s-hero__title,.s-hero__title--fit{font-size:38px;line-height:1.12}
 	.s-hero__title .mline{display:inline}
 	.s-hero__title .mline__in{display:inline}
 	.lp-js .s-hero [data-hero-mask] .mline__in{transform:none}
 	.lp-js .s-hero:not(.is-ready) [data-hero-mask]{opacity:0;transform:translateY(20px)}
 	.s-hero__platforms{font-size:15px;gap:8px}
+	.s-hero__short{margin-top:-8px;font-size:14px}
+	.s-hero__scope{font-size:12px}
 	.s-hero__offer{gap:16px}
 	.s-hero__offer .s-hero__vr{display:none}
 	.s-hero__score{gap:10px;font-size:14px}

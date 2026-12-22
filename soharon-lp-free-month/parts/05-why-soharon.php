@@ -21,7 +21,7 @@ $soharon_lp_stats = array(
 
 	<div class="s-why__head">
 		<h2 class="s-why__h" id="why-title" data-mask><?php echo soharon_lp_mask_lines( array( 'Why ' . soharon_lp_accent( 'Soharon Infotech?', 0 ) ) ); // phpcs:ignore ?></h2>
-		<p class="s-why__lead" data-reveal>Our digital marketing strategies are focused on results rather than fancy presentations.</p>
+		<p class="s-why__lead" data-reveal><?php echo esc_html( soharon_lp_v( 'why' ) ); ?></p>
 	</div>
 
 	<ul class="s-why__stats" data-why-stats>

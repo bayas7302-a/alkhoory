@@ -114,7 +114,53 @@ function soharon_lp_icon( $name, $opts = array() ) {
 	}
 	$class = 'lp-ico' . ( empty( $opts['class'] ) ? '' : ' ' . $opts['class'] );
 	$a11y  = empty( $opts['label'] ) ? ' aria-hidden="true" focusable="false"' : ' role="img" aria-label="' . esc_attr( $opts['label'] ) . '"';
+	if ( ! empty( $opts['use'] ) ) {
+		return soharon_lp_sprite_use( $name . ( empty( $opts['current'] ) ? '' : '-c' ), $svg, $class, $a11y );
+	}
 	return preg_replace( '/<svg\b/', '<svg class="' . esc_attr( $class ) . '"' . $a11y, $svg, 1 );
+}
+
+/**
+ * Repeated icons: the drawing is printed once in a hidden sprite (see
+ * soharon_lp_sprite()) and each copy is a tiny <svg><use href="#…"></svg>.
+ * Same look, a fraction of the HTML.
+ */
+function soharon_lp_sprite_use( $key, $svg = null, $class = 'lp-ico', $a11y = ' aria-hidden="true" focusable="false"' ) {
+	$syms = &soharon_lp_sprite_store();
+	$id   = 'lpi-' . preg_replace( '/[^A-Za-z0-9_-]/', '', $key );
+	preg_match( '/<svg\b([^>]*)>/', $svg, $root );
+	$attrs = isset( $root[1] ) ? $root[1] : '';
+	$keep  = '';
+	foreach ( array( 'viewBox', 'width', 'height', 'preserveAspectRatio', 'overflow' ) as $a ) {
+		if ( preg_match( '/\b' . $a . '="([^"]*)"/', $attrs, $m ) ) {
+			$keep .= ' ' . $a . '="' . $m[1] . '"';
+		}
+	}
+	if ( ! isset( $syms[ $id ] ) ) {
+		$paint = '';
+		foreach ( array( 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin' ) as $a ) {
+			if ( preg_match( '/\s' . $a . '="([^"]*)"/', $attrs, $m ) ) {
+				$paint .= ' ' . $a . '="' . $m[1] . '"';
+			}
+		}
+		$inner = preg_replace( array( '/^.*?<svg\b[^>]*>/s', '/<\/svg>\s*$/s' ), '', trim( $svg ) );
+		$vb    = preg_match( '/\bviewBox="([^"]*)"/', $attrs, $m ) ? ' viewBox="' . $m[1] . '"' : '';
+		$syms[ $id ] = '<symbol id="' . $id . '"' . $vb . ( preg_match( '/overflow="visible"/', $attrs ) ? ' overflow="visible"' : '' ) . '><g' . $paint . '>' . $inner . '</g></symbol>';
+	}
+	return '<svg' . ( $class ? ' class="' . esc_attr( $class ) . '"' : '' ) . $a11y . $keep . '><use href="#' . $id . '"/></svg>';
+}
+
+function &soharon_lp_sprite_store() {
+	static $syms = array();
+	return $syms;
+}
+
+/** Print the sprite (once, at the end of the page). */
+function soharon_lp_sprite() {
+	$syms = soharon_lp_sprite_store();
+	if ( $syms ) {
+		echo '<svg class="lp-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">' . implode( '', $syms ) . '</svg>'; // phpcs:ignore
+	}
 }
 
 /** Small inline arrow used inside knobs. $dir: up-right | right | down. */
@@ -125,7 +171,8 @@ function soharon_lp_arrow_svg( $dir = 'up-right' ) {
 		'down'     => 'M10.5 4.5v12M6 12l4.5 4.5L15 12',
 	);
 	$d = isset( $paths[ $dir ] ) ? $paths[ $dir ] : $paths['up-right'];
-	return '<svg viewBox="0 0 21 21" width="21" height="21" fill="none" aria-hidden="true" focusable="false"><path d="' . $d . '" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+	$k = isset( $paths[ $dir ] ) ? $dir : 'up-right';
+	return soharon_lp_sprite_use( 'arrow-' . $k, '<svg viewBox="0 0 21 21" width="21" height="21" fill="none"><path d="' . $d . '" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', '' );
 }
 
 /**

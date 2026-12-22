@@ -40,7 +40,7 @@ if ( ! function_exists( 'soharon_lp_industry_group' ) ) {
 	function soharon_lp_industry_group( $items, $hidden = false ) {
 		$out = '<ul class="s-ind__group"' . ( $hidden ? ' aria-hidden="true"' : '' ) . '>';
 		foreach ( $items as $icon => $label ) {
-			$out .= '<li class="s-ind__pill"><span class="s-ind__chip">' . soharon_lp_icon( 'ind-' . $icon, array( 'current' => true ) ) . '</span><span class="s-ind__label">' . esc_html( $label ) . '</span></li>';
+			$out .= '<li class="s-ind__pill"><span class="s-ind__chip">' . soharon_lp_icon( 'ind-' . $icon, array( 'current' => true, 'use' => true ) ) . '</span><span class="s-ind__label">' . esc_html( $label ) . '</span></li>';
 		}
 		return $out . '</ul>';
 	}

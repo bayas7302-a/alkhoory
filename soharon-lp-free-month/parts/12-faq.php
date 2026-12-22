@@ -13,6 +13,7 @@ $soharon_lp_faqs = array(
 	array( 'What is the minimum ad budget?', 'We work with businesses that can invest AED 2,000 or more per month in ads. Below that, it is hard to get enough data to show real results in 30 days.' ),
 	array( 'Why is the first month free?', 'We want you to see how we work and the leads we bring before you pay us. That is why we accept only 5 businesses each month and need a UAE trade licence and a website.' ),
 );
+$soharon_lp_faqs = array_merge( $soharon_lp_faqs, (array) soharon_lp_v( 'faqs' ) );
 $soharon_lp_faq_ld = array(
 	'@context'   => 'https://schema.org',
 	'@type'      => 'FAQPage',

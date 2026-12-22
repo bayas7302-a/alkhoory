@@ -58,7 +58,7 @@ if ( ! function_exists( 'soharon_lp_review_stars' ) ) {
 	function soharon_lp_review_stars( $class = '' ) {
 		$out = '<span class="s-rev__stars' . ( $class ? ' ' . esc_attr( $class ) : '' ) . '" role="img" aria-label="5 out of 5 stars">';
 		for ( $i = 0; $i < 5; $i++ ) {
-			$out .= soharon_lp_icon( 'reviews-star' );
+			$out .= soharon_lp_icon( 'reviews-star', array( 'use' => true ) );
 		}
 		return $out . '</span>';
 	}
@@ -72,7 +72,7 @@ if ( ! function_exists( 'soharon_lp_review_card' ) ) {
 		$out .= '<div class="s-rev__head">';
 		$out .= '<img class="s-rev__av" src="' . esc_url( $base . $r['avatar'] ) . '" width="40" height="40" alt="" loading="lazy" decoding="async">';
 		$out .= '<div class="s-rev__who"><' . ( $hidden ? 'p' : 'figcaption' ) . ' class="s-rev__name">' . esc_html( $r['name'] ) . '</' . ( $hidden ? 'p' : 'figcaption' ) . '>' . soharon_lp_review_stars() . '</div>';
-		$out .= soharon_lp_icon( 'reviews-google', array( 'class' => 's-rev__g', 'label' => $hidden ? '' : 'Google review' ) );
+		$out .= soharon_lp_icon( 'reviews-google', array( 'use' => true, 'class' => 's-rev__g', 'label' => $hidden ? '' : 'Google review' ) );
 		$out .= '</div><blockquote class="s-rev__text">';
 		foreach ( $r['text'] as $p ) {
 			$out .= '<p>' . esc_html( $p ) . '</p>';

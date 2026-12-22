@@ -96,23 +96,45 @@
 	LP.initKnobs = function (root) {
 		if (!gsap || LP.reduced) return;
 		d.documentElement.classList.add('lp-knob-js');
+		/* Speed: a ring only spins while its knob is on screen (same look, no work off screen),
+		   and its tween is created the first time it shows up instead of at load. */
+		function spinOn(k) {
+			if (!k._spin) {
+				var spin = k.querySelector('.knob__spin');
+				if (!spin) return;
+				gsap.set(spin, { rotation: Math.random() * 360 });
+				k._spin = gsap.to(spin, { rotation: '+=360', duration: 4, ease: 'none', repeat: -1 });
+			} else {
+				k._spin.resume();
+			}
+		}
+		if (!LP._knobIO) {
+			LP._knobIO = 'IntersectionObserver' in w ? new IntersectionObserver(function (entries) {
+				entries.forEach(function (e) {
+					if (e.isIntersecting) spinOn(e.target); else if (e.target._spin) e.target._spin.pause();
+				});
+			}, { rootMargin: '120px 0px' }) : null;
+		}
 		LP.qa('.knob', root).forEach(function (k) {
-			if (k._spin) return;
-			var spin = k.querySelector('.knob__spin');
-			if (!spin) return;
-			gsap.set(spin, { rotation: Math.random() * 360 });
-			k._spin = gsap.to(spin, { rotation: '+=360', duration: 4, ease: 'none', repeat: -1 });
+			if (k._kio) return;
+			k._kio = 1;
+			if (LP._knobIO) LP._knobIO.observe(k); else spinOn(k);
 		});
 		if (!LP.fine) return;
 		LP.qa('[data-kbtn]', root).forEach(function (b) {
 			if (b._kb) return;
 			b._kb = 1;
 			var knob = b.querySelector('.knob');
-			var xTo = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'power3.out' });
-			var yTo = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'power3.out' });
-			b.addEventListener('mouseenter', function () { LP.knobSpeed(knob, 1.6, 0.9); });
-			b.addEventListener('mouseleave', function () { LP.knobSpeed(knob, 1, 0.6); xTo(0); yTo(0); });
+			var xTo, yTo;
+			function mk() {
+				if (xTo) return;
+				xTo = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'power3.out' });
+				yTo = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'power3.out' });
+			}
+			b.addEventListener('mouseenter', function () { mk(); LP.knobSpeed(knob, 1.6, 0.9); });
+			b.addEventListener('mouseleave', function () { LP.knobSpeed(knob, 1, 0.6); if (xTo) { xTo(0); yTo(0); } });
 			b.addEventListener('mousemove', function (e) {
+				mk();
 				var r = b.getBoundingClientRect();
 				var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
 				var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
@@ -303,8 +325,18 @@
 		update();
 	}
 
+	/* ---------- speed: pause CSS loops (marquees, shimmer, floats) in sections that are off screen ---------- */
+	function initOffscreen() {
+		if (!('IntersectionObserver' in w)) return;
+		var o = new IntersectionObserver(function (entries) {
+			entries.forEach(function (e) { e.target.classList.toggle('lp-off', !e.isIntersecting); });
+		}, { rootMargin: '200px 0px' });
+		LP.qa('.lp-sec').forEach(function (s) { o.observe(s); });
+	}
+
 	/* ---------- boot ---------- */
 	function boot() {
+		initOffscreen();
 		LP.splitLabels(d);
 		LP.initKnobs(d);
 		LP.initAccents(d);

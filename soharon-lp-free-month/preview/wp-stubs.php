@@ -44,6 +44,10 @@ function soharon_lp_preview_files( $dir, $ext ) {
 
 function wp_head() {
 	echo '<title>Free Digital Marketing For 30 Days | Soharon (preview)</title>' . "\n";
+	if ( isset( $_GET['built'] ) ) { // ?built=1 → production bundles
+		echo '<link rel="stylesheet" href="/assets/css/lp.css">' . "\n";
+		return;
+	}
 	echo '<link rel="stylesheet" href="/assets/css/base.css">' . "\n";
 	foreach ( soharon_lp_preview_files( 'assets/css/sections', 'css' ) as $f ) {
 		echo '<link rel="stylesheet" href="/assets/css/sections/' . basename( $f ) . '">' . "\n";
@@ -51,10 +55,14 @@ function wp_head() {
 }
 
 function wp_footer() {
-	foreach ( array( 'gsap', 'ScrollTrigger', 'Flip' ) as $v ) {
+	echo '<script>window.LP_CFG=' . json_encode( array( 'rest' => '/wp-json/soharon/v1/', 'nonce' => 'preview', 'whatsapp' => 'https://wa.me/971551514803', 'year' => (int) gmdate( 'Y' ), 'thanks' => '/message-sent-dm-free-month/', 'flip' => '/assets/vendor/Flip.min.js', 'preview' => true ) ) . ';</script>' . "\n";
+	if ( isset( $_GET['built'] ) ) {
+		echo '<script src="/assets/js/lp.js" defer></script>' . "\n";
+		return;
+	}
+	foreach ( array( 'gsap', 'ScrollTrigger' ) as $v ) {
 		echo '<script src="/assets/vendor/' . $v . '.min.js"></script>' . "\n";
 	}
-	echo '<script>window.LP_CFG=' . json_encode( array( 'rest' => '/wp-json/soharon/v1/', 'nonce' => 'preview', 'whatsapp' => 'https://wa.me/971551514803', 'year' => (int) gmdate( 'Y' ), 'thanks' => '/message-sent-dm-free-month/', 'preview' => true ) ) . ';</script>' . "\n";
 	foreach ( soharon_lp_preview_files( 'assets/js/src', 'js' ) as $f ) {
 		echo '<script src="/assets/js/src/' . basename( $f ) . '"></script>' . "\n";
 	}

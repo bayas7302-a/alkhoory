@@ -74,6 +74,11 @@ if ( ! function_exists( 'soharon_lp_case_card' ) ) {
 }
 
 $soharon_lp_tabs  = soharon_lp_case_tabs();
+// Page variants: Google Ads page = Google Ads portfolio only, social page = social only, digital = all.
+$soharon_lp_only = soharon_lp_v( 'case_tabs' );
+if ( $soharon_lp_only ) {
+	$soharon_lp_tabs = array_intersect_key( $soharon_lp_tabs, array_flip( $soharon_lp_only ) );
+}
 $soharon_lp_icons = array(
 	'google-ads' => 'cases-tab-google-ads',
 	'seo'        => 'cases-tab-seo',
@@ -83,7 +88,7 @@ $soharon_lp_data  = array();
 foreach ( array_keys( $soharon_lp_tabs ) as $soharon_lp_key ) {
 	$soharon_lp_data[ $soharon_lp_key ] = soharon_lp_get_case_studies( $soharon_lp_key, 1, 6 );
 }
-$soharon_lp_first = 'google-ads';
+$soharon_lp_first = (string) key( $soharon_lp_tabs );
 $soharon_lp_json  = array();
 foreach ( $soharon_lp_data as $soharon_lp_key => $soharon_lp_res ) {
 	$soharon_lp_json[ $soharon_lp_key ] = array(
@@ -118,10 +123,10 @@ $soharon_lp_clients    = array(
 					?>
 				</h2>
 			</div>
-			<p class="s-cases__lead" data-reveal data-delay="0.15">As a digital marketing and advertising agency based in Dubai, we have worked with various industries across the UAE for PPC campaigns, search engine optimization and Google ads to drive potential inquiries for businesses of all sizes. Our case studies will explain our campaign conversion rates, ROI achieved, and the remarkable growth we have delivered to our clients.</p>
+			<p class="s-cases__lead" data-reveal data-delay="0.15"><?php echo esc_html( soharon_lp_v( 'cases' ) ); ?></p>
 		</header>
 
-		<div class="s-cases__tabs" role="tablist" aria-label="Case study type" data-reveal>
+		<div class="s-cases__tabs" role="tablist" aria-label="Case study type" data-reveal<?php echo count( $soharon_lp_tabs ) < 2 ? ' hidden' : ''; ?>>
 			<span class="s-cases__pill" aria-hidden="true"></span>
 			<?php foreach ( $soharon_lp_tabs as $soharon_lp_key => $soharon_lp_tab ) : ?>
 				<?php $soharon_lp_on = $soharon_lp_key === $soharon_lp_first; ?>

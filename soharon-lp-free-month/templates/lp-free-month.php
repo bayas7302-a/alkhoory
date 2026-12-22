@@ -48,6 +48,7 @@ soharon_lp_part( 'dock' );
 soharon_lp_part( 'float-contact' );
 soharon_lp_part( 'mmenu' );
 soharon_lp_part( 'case-popup' );
+soharon_lp_sprite();
 wp_footer();
 ?>
 </body>

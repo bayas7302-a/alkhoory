@@ -23,7 +23,9 @@ writeFileSync(p('assets/css/lp.css'), cssOut.code);
 // ---- JS: src (sorted, 00-core first) ----
 const js = list('assets/js/src', '.js').map((f) => `/* ${f} */\n` + readFileSync(p('assets/js/src', f), 'utf8')).join('\n;\n');
 const jsOut = await esbuild.transform(js, { loader: 'js', minify: true, target: ['es2017'] });
-writeFileSync(p('assets/js/lp.js'), jsOut.code);
+// GSAP + ScrollTrigger go in front of the page script: one request instead of three.
+const vendor = ['gsap.min.js', 'ScrollTrigger.min.js'].map((f) => readFileSync(p('assets/vendor', f), 'utf8').replace(/\/\/# sourceMappingURL=.*$/m, '').trim()).join('\n;\n');
+writeFileSync(p('assets/js/lp.js'), vendor + '\n;\n' + jsOut.code);
 
 // ---- images → WebP (keeps originals for the preview) ----
 let converted = 0;
@@ -40,7 +42,9 @@ for (const f of readdirSync(p('assets/img'))) {
 	const name = basename(f);
 	const cap = /^manage-/.test(name) ? 1000 : /^(cases-client-|logo-)/.test(name) ? 480 : /^benefits-/.test(name) ? 1400 : 2400;
 	const maxW = Math.min(meta.width, cap);
-	await img.resize({ width: maxW, withoutEnlargement: true }).webp({ quality: ext === '.png' && meta.hasAlpha ? 90 : 78, alphaQuality: 90, effort: 5 }).toFile(out);
+	// client logos show ~28px tall: 64px tall is enough for 2x screens
+	const size = /^logo-/.test(name) ? { height: Math.min(meta.height, 64) } : { width: maxW };
+	await img.resize({ ...size, withoutEnlargement: true }).webp({ quality: ext === '.png' && meta.hasAlpha ? 90 : 78, alphaQuality: 90, effort: 5 }).toFile(out);
 	converted++;
 }
 

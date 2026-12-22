@@ -171,3 +171,6 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}
 	.lp-js [data-reveal],.lp-js [data-reveal-stagger]>*,.lp-js [data-mask] .mline__in{opacity:1!important;transform:none!important;filter:none!important}
 }
 .lp-body .elementor-location-popup,.lp-body [data-elementor-type="popup"],.lp-body .e-floating-buttons{display:none!important}
+
+/* speed: CSS loops pause while their section is off screen (set by 00-core.js) */
+.lp-off,.lp-off *,.lp-off ::before,.lp-off ::after{animation-play-state:paused!important}

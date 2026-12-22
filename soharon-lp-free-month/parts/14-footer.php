@@ -28,12 +28,13 @@ $soharon_lp_socials = array(
 		<div class="s-footer__cta">
 			<div class="s-footer__copy">
 				<p class="lp-eyebrow lp-eyebrow--sparkle s-footer__label" data-reveal><?php echo soharon_lp_icon( 'ui-label-star' ); // phpcs:ignore ?><span>Limited spots every month</span></p>
+				<?php $soharon_lp_cta = soharon_lp_v( 'cta' ); ?>
 				<h2 class="s-footer__title" data-mask>
 					<?php
 					echo soharon_lp_mask_lines( // phpcs:ignore
 						array(
-							'Ready to see the ' . soharon_lp_accent( 'leads', 0 ),
-							'before you pay?',
+							esc_html( $soharon_lp_cta[0] ) . soharon_lp_accent( esc_html( $soharon_lp_cta[1] ), 0 ),
+							esc_html( $soharon_lp_cta[2] ),
 						)
 					);
 					?>

@@ -7,13 +7,28 @@
 		var dock = LP.q('[data-dock]');
 		if (!dock) return;
 		var gsap = LP.gsap;
-		var Flip = w.Flip;
 		var pill = LP.q('[data-dock-pill]', dock);
 		var items = LP.qa('[data-dock-item]', dock);
 		var mq = w.matchMedia('(max-width: 1199px)');
 
 		/* ---------- entrance: 600ms after load ---------- */
-		function enter() { setTimeout(function () { dock.classList.add('is-in'); }, LP.reduced ? 0 : 600); }
+		function enter() { setTimeout(function () { dock.classList.add('is-in'); loadFlip(); }, LP.reduced ? 0 : 600); }
+
+		/* GSAP Flip is only needed for the pill glide on tablet / mobile: load it after the page is up. */
+		var flipAsked = false;
+		function loadFlip() {
+			if (flipAsked || w.Flip || !gsap || LP.reduced || !mq.matches || !LP.cfg.flip) return;
+			flipAsked = true;
+			var go = function () {
+				var s = d.createElement('script');
+				s.src = LP.cfg.flip;
+				s.async = true;
+				s.onload = function () { if (w.Flip) gsap.registerPlugin(w.Flip); };
+				d.head.appendChild(s);
+			};
+			if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 200);
+		}
+		if (mq.addEventListener) mq.addEventListener('change', loadFlip);
 		if (d.readyState === 'complete') enter(); else w.addEventListener('load', enter);
 
 		/* ---------- hide on scroll down, show on scroll up ---------- */
@@ -58,6 +73,7 @@
 		function activate(sec) {
 			var el = itemFor(sec);
 			if (el === current) return;
+			var Flip = w.Flip;
 			var animate = !!(gsap && Flip && !LP.reduced && current && el && mq.matches && !hidden);
 			var state = animate ? Flip.getState([pill].concat(items)) : null;
 			items.forEach(function (a) {

@@ -31,7 +31,7 @@
 
 /* ---------- panels + grid ---------- */
 .s-cases__panel{margin-top:48px;outline:0}
-.s-cases__panel[hidden]{display:none}
+.s-cases__panel[hidden],.s-cases__tabs[hidden]{display:none}
 .s-cases__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 
 /* ---------- card ---------- */

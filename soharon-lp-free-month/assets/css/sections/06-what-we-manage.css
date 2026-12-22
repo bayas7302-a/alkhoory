@@ -11,6 +11,7 @@
 
 /* ---------- bento ---------- */
 .s-manage__bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.s-manage__bento--alt{grid-auto-flow:row dense}
 .mcard{position:relative;display:flex;flex-direction:column;gap:22px;min-height:403px;padding:10px 10px 30px;border-radius:30px;overflow:hidden;isolation:isolate;
 	background:#fff;border:1px solid rgba(153,64,51,.12);box-shadow:0 20px 50px rgba(51,26,20,.06);transition:translate .5s var(--ease-out),box-shadow .5s var(--ease-out)}
 .mcard--ai{min-height:452px}

@@ -6,6 +6,18 @@
  *   anything else             → static file
  */
 $uri = parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH );
+// gzip like the live server (LiteSpeed) so speed tests are realistic
+if ( preg_match( '#\.(css|js|svg|json)$#', $uri ) && is_file( dirname( __DIR__ ) . $uri ) ) {
+	$types = array( 'css' => 'text/css', 'js' => 'application/javascript', 'svg' => 'image/svg+xml', 'json' => 'application/json' );
+	header( 'Content-Type: ' . $types[ pathinfo( $uri, PATHINFO_EXTENSION ) ] );
+	header( 'Cache-Control: max-age=0' );
+	ob_start( 'ob_gzhandler' );
+	readfile( dirname( __DIR__ ) . $uri );
+	return true;
+}
+if ( ! preg_match( '#\.[a-z0-9]+$#i', $uri ) ) {
+	ob_start( 'ob_gzhandler' );
+}
 
 if ( preg_match( '#^/wp-json/soharon/v1/(.+)$#', $uri, $m ) ) {
 	require __DIR__ . '/wp-stubs.php';

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Soharon LP – Free Digital Marketing 30 Days
  * Description: Custom page template for the "Free Digital Marketing – 30 Days" landing page (Figma V3). Adds the "LP – Free Month (V3)" page template, the lead form endpoint and the case-studies REST endpoint.
- * Version:     1.0.15
+ * Version:     1.0.16
  * Author:      Soharon Infotech
  * Requires PHP: 7.4
  * Text Domain: soharon-lp
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOHARON_LP_VERSION', '1.0.15' );
+define( 'SOHARON_LP_VERSION', '1.0.16' );
 define( 'SOHARON_LP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SOHARON_LP_URL', plugin_dir_url( __FILE__ ) );
 define( 'SOHARON_LP_TEMPLATE', 'soharon-lp-free-month.php' );
@@ -21,6 +21,7 @@ define( 'SOHARON_LP_TEMPLATE', 'soharon-lp-free-month.php' );
 require_once SOHARON_LP_DIR . 'inc/helpers.php';
 require_once SOHARON_LP_DIR . 'inc/case-studies.php';
 require_once SOHARON_LP_DIR . 'inc/lead-form.php';
+require_once SOHARON_LP_DIR . 'inc/variants.php';
 
 /* ------------------------------------------------------------------
  * Page template registration (works with any theme).
@@ -72,12 +73,36 @@ add_action( 'wp_enqueue_scripts', function () {
 	$css = SOHARON_LP_URL . 'assets/css/lp.css';
 	wp_enqueue_style( 'soharon-lp', $css, array(), $v );
 
-	wp_enqueue_script( 'soharon-lp-gsap', SOHARON_LP_URL . 'assets/vendor/gsap.min.js', array(), '3.15.1', true );
-	wp_enqueue_script( 'soharon-lp-st', SOHARON_LP_URL . 'assets/vendor/ScrollTrigger.min.js', array( 'soharon-lp-gsap' ), '3.15.1', true );
-	wp_enqueue_script( 'soharon-lp-flip', SOHARON_LP_URL . 'assets/vendor/Flip.min.js', array( 'soharon-lp-gsap' ), '3.15.1', true );
-	wp_enqueue_script( 'soharon-lp', SOHARON_LP_URL . 'assets/js/lp.js', array( 'soharon-lp-gsap', 'soharon-lp-st', 'soharon-lp-flip' ), $v, true );
+	// One deferred file: GSAP + ScrollTrigger + the page script (bundled by tools/build.mjs).
+	// GSAP Flip (tablet dock pill only) is loaded later by the page script, when needed.
+	wp_enqueue_script( 'soharon-lp', SOHARON_LP_URL . 'assets/js/lp.js', array(), $v, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_localize_script( 'soharon-lp', 'LP_CFG', soharon_lp_js_config() );
 }, 20 );
+
+/*
+ * Speed: scripts other plugins/theme add on every page but this template
+ * never uses (no Contact Form 7 form, no calculator, no theme menu).
+ * Tracking scripts (GTM, Google tag / Site Kit, Meta pixel, Clarity,
+ * consent) are never in this list.
+ */
+function soharon_lp_unused_scripts() {
+	return apply_filters( 'soharon_lp_unused_scripts', array( 'nbcpf-intlTelInput-script', 'nbcpf-countryFlag-script', 'swcalc-public', 'hello-theme-frontend' ) );
+}
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! soharon_lp_is_own_page() ) {
+		return;
+	}
+	foreach ( soharon_lp_unused_scripts() as $h ) {
+		wp_dequeue_script( $h );
+	}
+}, 999 );
+add_action( 'wp_print_footer_scripts', function () {
+	if ( soharon_lp_is_own_page() ) {
+		foreach ( soharon_lp_unused_scripts() as $h ) {
+			wp_dequeue_script( $h );
+		}
+	}
+}, 1 );
 
 /**
  * The template prints its own markup, so no theme / Elementor / other plugin
@@ -139,6 +164,7 @@ function soharon_lp_js_config() {
 		'rest'     => esc_url_raw( rest_url( 'soharon/v1/' ) ),
 		'nonce'    => wp_create_nonce( 'soharon_lp_lead' ),
 		'whatsapp' => soharon_lp_wa(),
+		'flip'     => SOHARON_LP_URL . 'assets/vendor/Flip.min.js?ver=3.15.1',
 		'thanks'   => esc_url_raw( apply_filters( 'soharon_lp_thanks_url', home_url( '/message-sent-dm-free-month/' ) ) ),
 		'year'     => (int) gmdate( 'Y' ),
 	);
@@ -174,7 +200,17 @@ add_filter( 'rocket_exclude_js', function ( $list ) {
 function soharon_lp_is_staging() {
 	return soharon_lp_is_template() && (int) get_queried_object_id() !== (int) apply_filters( 'soharon_lp_live_page_id', 25265 );
 }
+/* Pages 2 + 3 (ad-group copies): noindex, follow. */
+function soharon_lp_is_variant_noindex() {
+	return soharon_lp_is_template() && soharon_lp_v( 'noindex' );
+}
 add_filter( 'wp_robots', function ( $robots ) {
+	if ( soharon_lp_is_variant_noindex() ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+		unset( $robots['index'], $robots['nofollow'] );
+		return $robots;
+	}
 	if ( soharon_lp_is_staging() ) {
 		$robots['noindex']  = true;
 		$robots['nofollow'] = true;
@@ -183,6 +219,11 @@ add_filter( 'wp_robots', function ( $robots ) {
 	return $robots;
 }, 99 );
 add_filter( 'rank_math/frontend/robots', function ( $robots ) {
+	if ( soharon_lp_is_variant_noindex() ) {
+		$robots['index']  = 'noindex';
+		$robots['follow'] = 'follow';
+		return $robots;
+	}
 	if ( soharon_lp_is_staging() ) {
 		$robots['index']  = 'noindex';
 		$robots['follow'] = 'nofollow';

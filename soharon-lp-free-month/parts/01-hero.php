@@ -39,20 +39,22 @@ $soharon_lp_groups  = array(
 	<div class="s-hero__body">
 		<div class="s-hero__copy">
 			<div class="s-hero__head">
-				<p class="s-hero__label" data-hero-in><?php echo soharon_lp_icon( 'sparkle' ); // phpcs:ignore ?><span>Try our</span></p>
-				<h1 class="s-hero__title" data-hero-mask>
+				<?php $soharon_lp_h1 = soharon_lp_v( 'h1' ); ?>
+				<p class="s-hero__label" data-hero-in><?php echo soharon_lp_icon( 'sparkle' ); // phpcs:ignore ?><span><?php echo esc_html( soharon_lp_v( 'eyebrow' ) ); ?></span></p>
+				<h1 class="s-hero__title<?php echo $soharon_lp_h1[3] ? ' s-hero__title--fit" style="--k:' . esc_attr( $soharon_lp_h1[3] ) : ''; ?>" data-hero-mask>
 					<?php
 					echo soharon_lp_mask_lines( // phpcs:ignore
 						array(
-							'Free Digital Marketing',
-							'Services ' . soharon_lp_accent( 'For 30 Days', 0 ),
+							esc_html( $soharon_lp_h1[0] ),
+							esc_html( $soharon_lp_h1[1] ) . soharon_lp_accent( esc_html( $soharon_lp_h1[2] ), 0 ),
 						)
 					);
 					?>
 				</h1>
 				<p class="s-hero__platforms" data-hero-in>
-					<span>Google Ads</span><i aria-hidden="true">|</i><span>Social Media Ads</span><i aria-hidden="true">|</i><span>AI Ads</span>
+					<?php echo implode( '<i aria-hidden="true">|</i>', array_map( function ( $s ) { return '<span>' . esc_html( $s ) . '</span>'; }, soharon_lp_v( 'services' ) ) ); // phpcs:ignore ?>
 				</p>
+				<p class="s-hero__short" data-hero-in><?php echo esc_html( soharon_lp_v( 'short' ) ); ?></p>
 				<div class="s-hero__offer" data-hero-in>
 					<?php echo soharon_lp_knob_button( 'Claim my free month', array( 'href' => '#get-quote', 'class' => 'lp-track-claim', 'attrs' => array( 'data-open-form' => '', 'id' => 'lp-claim-hero', 'data-track' => 'claim', 'data-track-loc' => 'hero' ) ) ); // phpcs:ignore ?>
 					<span class="s-hero__vr" aria-hidden="true"></span>
@@ -61,6 +63,7 @@ $soharon_lp_groups  = array(
 						<p class="s-hero__price-note">Excluding the ads budget</p>
 					</div>
 				</div>
+				<p class="s-hero__scope" data-hero-in><?php echo esc_html( soharon_lp_v( 'scope' ) ); ?></p>
 			</div>
 
 			<div class="s-hero__trust" data-hero-in>

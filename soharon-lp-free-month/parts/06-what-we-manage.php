@@ -11,6 +11,20 @@ $soharon_lp_small = array(
 	array( 'remarketing', 'manage-remarketing', 'manage-repeat', 'Remarketing', 'Bring back the visitors who saw your website but did not enquire, with display, YouTube and social ads.' ),
 	array( 'tracking', 'manage-tracking', 'manage-target', 'Tracking & landing pages', 'Forms, calls and WhatsApp clicks tracked in Google Analytics and the ad platforms, so you know exactly where every lead came from.' ),
 );
+$soharon_lp_first = soharon_lp_v( 'manage_first' );
+$soharon_lp_mcard = function ( $soharon_lp_c, $soharon_lp_i ) {
+	?>
+		<li class="mcard mcard--<?php echo esc_attr( $soharon_lp_c[0] ); ?>">
+			<div class="mcard__visual">
+				<div class="mcard__float" style="--ph:-<?php echo esc_attr( 1.25 * ( $soharon_lp_i + 1 ) ); ?>s"><?php echo soharon_lp_img( $soharon_lp_c[1], 1536, 864, array( 'class' => 'mcard__img' ) ); // phpcs:ignore ?></div>
+			</div>
+			<div class="mcard__text">
+				<h3 class="mcard__title"><span class="mcard__ico" aria-hidden="true"><?php echo soharon_lp_icon( $soharon_lp_c[2] ); // phpcs:ignore ?></span><span><?php echo esc_html( $soharon_lp_c[3] ); ?></span></h3>
+				<p class="mcard__p"><?php echo esc_html( $soharon_lp_c[4] ); ?></p>
+			</div>
+		</li>
+	<?php
+};
 ?>
 <section class="lp-sec lp-sec--light s-manage" aria-labelledby="manage-title">
 	<div class="s-manage__head">
@@ -23,7 +37,14 @@ $soharon_lp_small = array(
 		<p class="s-manage__lead" data-reveal>We do not sell every service to every client. After the free review we pick the platform that fits what you sell: Google Ads for people searching for your service, Meta catalog and Google Shopping ads for products, and AI ads where your customers are asking AI assistants.</p>
 	</div>
 
-	<ul class="s-manage__bento" data-manage-bento>
+	<ul class="s-manage__bento<?php echo 'google' !== $soharon_lp_first ? ' s-manage__bento--alt' : ''; ?>" data-manage-bento>
+		<?php
+		foreach ( $soharon_lp_small as $soharon_lp_i => $soharon_lp_c ) {
+			if ( $soharon_lp_first === $soharon_lp_c[0] ) {
+				$soharon_lp_mcard( $soharon_lp_c, -1 );
+			}
+		}
+		?>
 		<li class="mcard mcard--google">
 			<div class="mcard__copy">
 				<span class="mcard__chip" aria-hidden="true"><?php echo soharon_lp_icon( 'manage-search' ); // phpcs:ignore ?></span>
@@ -40,15 +61,8 @@ $soharon_lp_small = array(
 			</div>
 		</li>
 		<?php foreach ( $soharon_lp_small as $soharon_lp_i => $soharon_lp_c ) : ?>
-		<li class="mcard mcard--<?php echo esc_attr( $soharon_lp_c[0] ); ?>">
-			<div class="mcard__visual">
-				<div class="mcard__float" style="--ph:-<?php echo esc_attr( 1.25 * ( $soharon_lp_i + 1 ) ); ?>s"><?php echo soharon_lp_img( $soharon_lp_c[1], 1536, 864, array( 'class' => 'mcard__img' ) ); // phpcs:ignore ?></div>
-			</div>
-			<div class="mcard__text">
-				<h3 class="mcard__title"><span class="mcard__ico" aria-hidden="true"><?php echo soharon_lp_icon( $soharon_lp_c[2] ); // phpcs:ignore ?></span><span><?php echo esc_html( $soharon_lp_c[3] ); ?></span></h3>
-				<p class="mcard__p"><?php echo esc_html( $soharon_lp_c[4] ); ?></p>
-			</div>
-		</li>
+		<?php if ( $soharon_lp_first === $soharon_lp_c[0] ) { continue; } ?>
+		<?php $soharon_lp_mcard( $soharon_lp_c, $soharon_lp_i ); ?>
 		<?php endforeach; ?>
 	</ul>
 

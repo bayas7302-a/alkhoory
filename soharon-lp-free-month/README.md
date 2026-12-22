@@ -150,3 +150,25 @@ npm run build            # lp.css + lp.js bundles, WebP images, dist/soharon-lp-
 - **Menu:** Package, Get Quote, Case Studies, FAQ (Portfolio was removed at the owner's request; old `#portfolio` links still land on Case Studies). Each item lights up only for its own section; nothing is highlighted in the hero, and Get Quote lights up when the visitor clicks it or a Claim button.
 - **Header:** after scrolling, the desktop header becomes a compact bar (S mark, text links, WhatsApp button, Claim offer), like the tablet dock in Figma. Tablet keeps the dock with icons + labels; mobile shows icons only. The dock stays on screen while scrolling. The WhatsApp icon is the official logo shape (the Figma icon was a rough outline).
 - **Case study cards** are all light; a card turns dark and shows its arrow on hover (on touch screens the arrow is always shown).
+
+## v1.0.16 – three ad-group pages + speed
+
+**Pages (one template, text picked by page slug – `inc/variants.php`):**
+
+| Page | URL | Robots | Portfolio |
+|---|---|---|---|
+| 1 Digital marketing | /lp/ae/digital-marketing-free-month/ | unchanged | all 3 tabs |
+| 2 Social media marketing | /lp/ae/social-media-marketing-free-month/ | noindex, follow | social only |
+| 3 Google Ads / PPC | /lp/ae/google-ads-management-free-month/ | noindex, follow | Google Ads only |
+
+- Pages 2 and 3 are created automatically (published, same parent, "LP – Free Month (V3)" template) the first time an admin opens wp-admin after the update. Option flag: `soharon_lp_variant_pages`.
+- Per page: SEO title + meta description (Rank Math / Yoast filters, or a plain meta tag), hero eyebrow, the only H1, services line, short line, scope line, Why intro, case-study intro, final CTA, extra FAQs (also in the FAQ JSON-LD), plan lists (+ free-month note on Page 2), "What we manage" order (Meta first on Page 2).
+- Form, WhatsApp/call links, thank-you page and all tracking are shared and unchanged. No script checks the page URL.
+
+**Speed (animations unchanged):**
+- GSAP + ScrollTrigger + page script = one deferred file; GSAP Flip loads later and only on tablet/mobile (dock pill).
+- Knob rings spin only while on screen; their tweens are created when first seen.
+- CSS loops (shimmer, marquees, floats, footer light) pause while their section is off screen (`.lp-off`).
+- Repeated icons (review stars, Google logo, industry icons, plan ticks, knob arrows) printed once as an SVG sprite.
+- Client logos re-encoded at display size (41 KB → 20 KB).
+- Unused scripts dropped on this template only: CF7 country-phone field, website calculator, Hello theme JS (filter `soharon_lp_unused_scripts`).

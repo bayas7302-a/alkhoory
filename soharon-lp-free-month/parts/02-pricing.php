@@ -52,6 +52,14 @@ $soharon_lp_plans = array(
 		),
 	),
 );
+$soharon_lp_vplans = soharon_lp_v( 'plans' );
+if ( $soharon_lp_vplans ) {
+	foreach ( $soharon_lp_plans as $soharon_lp_k => $soharon_lp_pl ) {
+		if ( isset( $soharon_lp_vplans[ $soharon_lp_pl['key'] ] ) ) {
+			$soharon_lp_plans[ $soharon_lp_k ]['features'] = $soharon_lp_vplans[ $soharon_lp_pl['key'] ];
+		}
+	}
+}
 $soharon_lp_acc = 1;
 ?>
 <section class="lp-sec lp-sec--light s-pricing" id="package" data-nav="package" aria-labelledby="pricing-title">
@@ -125,13 +133,17 @@ $soharon_lp_acc = 1;
 				<p class="pcard__free"><?php echo soharon_lp_icon( 'pricing-gift', array( 'current' => true ) ); // phpcs:ignore ?><span>1st month <?php echo soharon_lp_accent( 'FREE' ); // phpcs:ignore ?></span></p>
 				<ul class="pcard__features">
 					<?php foreach ( $soharon_lp_p['features'] as $soharon_lp_f ) : ?>
-					<li><span class="pcard__check" aria-hidden="true"><?php echo soharon_lp_icon( 'pricing-check', array( 'current' => true ) ); // phpcs:ignore ?></span><span><?php echo esc_html( $soharon_lp_f ); ?></span></li>
+					<li><span class="pcard__check" aria-hidden="true"><?php echo soharon_lp_icon( 'pricing-check', array( 'current' => true, 'use' => true ) ); // phpcs:ignore ?></span><span><?php echo esc_html( $soharon_lp_f ); ?></span></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
 		</li>
 		<?php endforeach; ?>
 	</ul>
+
+	<?php if ( soharon_lp_v( 'plan_note' ) ) : ?>
+	<p class="s-pricing__free-note" data-reveal><?php echo esc_html( soharon_lp_v( 'plan_note' ) ); ?></p>
+	<?php endif; ?>
 
 	<div class="s-pricing__foot">
 		<p class="s-pricing__note" data-reveal>SEO is available as a paid add-on and is <strong>not part of the free month</strong>. Not sure which plan fits? Get a free review and we will recommend the right platform and plan for your business and budget.</p>
