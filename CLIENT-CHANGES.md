@@ -210,3 +210,7 @@ New plugin `fierro-shipping-whatsapp/` (zip: `fierro-shipping-whatsapp.zip`). Ho
 - Note: static "AED 150" text on legal/shipping pages still needs updating to 200 / 400.
 - 1.3.0 uploaded and verified: settings UAE 200 / GCC 400; /wp-json/fierro/v1/geo works (test machine = US, no-store); header by country (faked lookup): AE/US/SA → "Above 200 in UAE", KW → "400 in Kuwait", OM → "400 in Oman", QA with QAR → "QAR 396.46 in Qatar".
 - 1.3.1: header no longer trusts a 12-hour browser cache — it asks the site on every page load (server caches per IP), so a VPN / network change shows on the next page.
+
+### Terms & Conditions delivery text — 2026-12-22
+- Page 3083, widget 7bbf130: "free above AED 150 / flat AED 25" → UAE free above AED 200, otherwise AED 25 (Dubai, Sharjah, Ajman, same day) / AED 35 (other emirates & remote areas, next day); new GCC line (free above AED 400; KW 40, BH 40, QA 55, Oman 50 Muscat & Salalah / 55 other areas, paid at checkout); International line now says the fee is confirmed on WhatsApp. Backup: site-backups/2026-12-21-before-changes/3083-terms.json
+- Shipping & Payments page (278) has no amounts in its text — unchanged.
