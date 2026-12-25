@@ -216,7 +216,7 @@ function subaru_form_fields( $type ) {
 				),
 				'name'    => $name,
 				'mobile'  => $mobile,
-				'email'   => $email,
+				'email'   => array_merge( $email, array( 'half' => false ) ), // full width: it is the odd field out in the two-column grid
 				'captcha' => $captcha,
 			);
 			break;
