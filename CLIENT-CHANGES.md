@@ -214,3 +214,9 @@ New plugin `fierro-shipping-whatsapp/` (zip: `fierro-shipping-whatsapp.zip`). Ho
 ### Terms & Conditions delivery text — 2026-12-22
 - Page 3083, widget 7bbf130: "free above AED 150 / flat AED 25" → UAE free above AED 200, otherwise AED 25 (Dubai, Sharjah, Ajman, same day) / AED 35 (other emirates & remote areas, next day); new GCC line (free above AED 400; KW 40, BH 40, QA 55, Oman 50 Muscat & Salalah / 55 other areas, paid at checkout); International line now says the fee is confirmed on WhatsApp. Backup: site-backups/2026-12-21-before-changes/3083-terms.json
 - Shipping & Payments page (278) has no amounts in its text — unchanged.
+
+### Popups scrolled the page to the bottom — 2026-12-25
+- Cause: when a popup opens, Elementor's keyboard navigation moves focus onto the popup's close button; on shorter screens (reproduced at 958×470) the browser then smooth-scrolls the whole page to the end.
+- Fix (header 425, site-wide script widget f1e2gl0): focus inside popups uses preventScroll, and the page position is held for ~1 s while any popup opens. Keyboard focus still goes into the popup.
+- Verified live at 958×470, 1366×768 and iPhone 13: auto sign-up popup → page stays at the top; login popup opened at scroll 1200 → stays at 1200.
+- Backup: site-backups/2026-12-21-before-changes/425-header-before-popup-fix.json
