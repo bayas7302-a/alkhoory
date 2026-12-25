@@ -44,6 +44,16 @@ The site now loads the container **only after the visitor accepts cookies**, wit
 5. Phone-click triggers: the new site's numbers are formatted like `+971 4 314 6218`; trigger on `tel:` links instead of text.
 6. Optional: in Admin → Container settings, turn on Consent Overview, so each tag's consent requirement is visible.
 
+### 4a. Audit of the published container (read from gtm.js, 25 Dec 2026)
+
+Working: GA4 `G-JFVVFH6SPP` (config + page_view), GA4 event `form_submit_main` on the site's `form_submit` dataLayer event, Facebook pixel `2296294077491376` PageView, Clarity `snhvgg8bvw`, Google Ads tag `AW-11508586220` + conversion linker. All of it loads only after the visitor clicks Accept.
+
+Not working on the new site:
+- **Lead conversions** (Ads `16560849016 / tLdqCN-BzfwaEPiA6tg9`, Ads `17197839439 / 7ATnCJzqlJ0bEM_oyIhA`, Facebook lead, GA4 `form_submit`) fire on an Element Visibility trigger for `.SubmitMessage__Title-sc-n9b9ya-2.hbRJpa`, the old site's thank-you text. That element does not exist now, so these never fire. Change the trigger to Custom Event `form_submit`.
+- **Phone clicks** (`phone_click_04 3146218` / `…215`) match link text "04 3146218"; the site writes "+971 4 314 6218". Use Click URL contains `tel:` (or `3146218`).
+- **Landing page view** matches `https://www.subaru-uae.com/landing/`; `/landing/` now redirects to `/book-a-test-drive/`.
+- To check: Ads conversions `16560849016 / o8WcCL3qyfwaEPiA6tg9` and `17197839439 / 2M1lCI_Lh50bEM_oyIhA` fire on **every page view** (All Pages). If they are meant to be leads, they are over-counting.
+
 ## 5. SEO descriptions (Elementor → Page Settings → SEO)
 
 Saved descriptions are kept (not the brief's). Every claim was checked against the page text and, for models, the UAE brochure and 2026 spec sheet. Eight were corrected to remove what could not be confirmed:
