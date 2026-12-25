@@ -895,31 +895,36 @@
 		});
 	}
 
-	/* Accordions: when an item opens, the one closing above it would push the page and leave the
-	   reader at the bottom of the new item. Glide the opened header up under the sticky bars instead. */
+	/* Accordions: when an item opens and another one above it closes, the page would shift and the
+	   clicked header would jump away. Keep the clicked header exactly where it was on screen while the
+	   items animate, and stop the moment the visitor scrolls themselves (wheel, touch, keys, mouse). */
 	function initAccordionScroll() {
 		if (!once(d, 'accscroll')) { return; }
 		var clicked = null;
+		var anchor = 0;
 		d.addEventListener('click', function (e) {
 			var sum = e.target.closest('details.sub-faq-item > summary, .sub-faq details > summary');
 			clicked = sum ? sum.parentNode : null;
+			if (sum) { anchor = sum.getBoundingClientRect().top; }
 		}, true);
 		d.addEventListener('toggle', function (e) {
 			var det = e.target;
 			if (!det.open || det !== clicked || !det.matches || !det.matches('details.sub-faq-item, .sub-faq details')) { return; }
 			clicked = null;
 			var sum = $('summary', det);
+			if (!sum) { return; }
+			var stopped = false;
+			var evs = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+			function stop() { stopped = true; }
+			function cleanup() { evs.forEach(function (n) { w.removeEventListener(n, stop, true); }); }
+			evs.forEach(function (n) { w.addEventListener(n, stop, { capture: true, passive: true }); });
 			var end = Date.now() + 700;
 			(function follow() {
-				// Target: just below whatever sticky bars are on screen right now (header, model sub-nav).
-				var top = 0;
-				[header, subnav].forEach(function (bar) {
-					if (bar && isVisible(bar)) { top = Math.max(top, bar.getBoundingClientRect().bottom); }
-				});
-				var diff = sum.getBoundingClientRect().top - (top + 16);
+				if (stopped) { cleanup(); return; }
+				var diff = sum.getBoundingClientRect().top - anchor;
 				// behavior 'instant': the page's smooth-scroll CSS would otherwise restart on every frame.
-				if (Math.abs(diff) > 1) { w.scrollTo({ top: w.pageYOffset + (reduced() || Date.now() > end - 150 ? diff : diff * 0.25), behavior: 'instant' }); }
-				if (Date.now() < end) { w.requestAnimationFrame(follow); }
+				if (Math.abs(diff) > 1) { w.scrollTo({ top: w.pageYOffset + diff, behavior: 'instant' }); }
+				if (Date.now() < end) { w.requestAnimationFrame(follow); } else { cleanup(); }
 			})();
 		}, true);
 	}

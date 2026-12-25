@@ -367,6 +367,23 @@
 			}
 		}
 		if (panoEl && panoBtn) { panoBtn.addEventListener('click', function () { togglePano(!panoOn); }); }
+		// Pannellum blocks every touch move on the panorama, so on phones a vertical swipe that starts on
+		// the interior 360 view could not scroll the page. Decide on the first move: mostly vertical =
+		// page scroll (Pannellum never sees it), otherwise the panorama turns as before.
+		if (panoEl) {
+			var tx = 0, ty = 0, tdir = '';
+			panoEl.addEventListener('touchstart', function (e) {
+				tdir = e.touches.length === 1 ? '' : 'pano';
+				if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+			}, { capture: true, passive: true });
+			panoEl.addEventListener('touchmove', function (e) {
+				if (!tdir && e.touches.length === 1) {
+					var dx = Math.abs(e.touches[0].clientX - tx), dy = Math.abs(e.touches[0].clientY - ty);
+					tdir = dy > dx ? 'page' : 'pano';
+				}
+				if (tdir === 'page') { e.stopPropagation(); }
+			}, { capture: true, passive: true });
+		}
 		function selectSet(i) {
 			if (!sets[i]) { return; }
 			setIdx = i;
