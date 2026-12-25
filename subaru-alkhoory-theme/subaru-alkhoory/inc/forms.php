@@ -131,7 +131,7 @@ function subaru_enquiry_types() {
 function subaru_form_fields( $type ) {
 	$name    = array( 'label' => __( 'Full Name', 'subaru-alkhoory' ), 'placeholder' => __( 'Enter your full name', 'subaru-alkhoory' ), 'type' => 'text', 'required' => true, 'half' => true, 'autocomplete' => 'name' );
 	$email   = array( 'label' => __( 'E-mail Address', 'subaru-alkhoory' ), 'placeholder' => __( 'name@example.com', 'subaru-alkhoory' ), 'type' => 'email', 'required' => true, 'half' => true, 'autocomplete' => 'email' );
-	$mobile  = array( 'label' => __( 'Phone Number', 'subaru-alkhoory' ), 'placeholder' => __( 'Enter your phone number', 'subaru-alkhoory' ), 'type' => 'tel', 'required' => true, 'half' => true, 'autocomplete' => 'tel' );
+	$mobile  = array( 'label' => __( 'Phone Number', 'subaru-alkhoory' ), 'placeholder' => __( '+971 50 123 4567', 'subaru-alkhoory' ), 'type' => 'tel', 'required' => true, 'half' => true, 'autocomplete' => 'tel-national' );
 	$model   = array( 'label' => __( 'Model', 'subaru-alkhoory' ), 'placeholder' => __( 'Select model', 'subaru-alkhoory' ), 'type' => 'select', 'required' => true, 'half' => true, 'options' => subaru_model_options() );
 	$emirate = array( 'label' => __( 'Emirate', 'subaru-alkhoory' ), 'placeholder' => __( 'Select emirate', 'subaru-alkhoory' ), 'type' => 'select', 'required' => true, 'half' => true, 'options' => subaru_emirate_options() );
 	$date    = array( 'label' => __( 'Preferred Date', 'subaru-alkhoory' ), 'placeholder' => __( 'DD / MM / YYYY', 'subaru-alkhoory' ), 'type' => 'date', 'required' => true, 'half' => true );
@@ -216,6 +216,7 @@ function subaru_form_fields( $type ) {
 				),
 				'name'    => $name,
 				'mobile'  => $mobile,
+				'email'   => $email,
 				'captcha' => $captcha,
 			);
 			break;
@@ -490,7 +491,10 @@ function subaru_render_field( $uid, $key, $f, $value = '', $is_news = false ) {
 				$extra = ' min="' . esc_attr( wp_date( 'Y-m-d', time() + DAY_IN_SECONDS ) ) . '"';
 			}
 			if ( 'tel' === $type ) {
-				$extra = ' inputmode="tel"';
+				// UAE numbers only: the field always starts with +971 (kept in place by forms.js).
+				$value = subaru_format_uae_phone( $value );
+				$value = '' !== $value ? $value : '+971 ';
+				$extra = ' inputmode="tel" data-uae-phone="1" maxlength="20"';
 			}
 			if ( 'number' === $type ) {
 				$extra = ' inputmode="numeric" min="0" max="2000000" step="1"';
@@ -518,8 +522,35 @@ function subaru_render_field( $uid, $key, $f, $value = '', $is_news = false ) {
  * @return bool
  */
 function subaru_valid_phone( $v ) {
-	$digits = preg_replace( '/[\s\-().]/', '', (string) $v );
-	return (bool) preg_match( '/^\+?[0-9]{7,15}$/', $digits );
+	return '' !== subaru_uae_phone_local( $v ) && (bool) preg_match( '/^[1-9][0-9]{7,8}$/', subaru_uae_phone_local( $v ) );
+}
+
+/**
+ * The local part of a UAE number (digits after +971), whatever way it was typed:
+ * "+971 50 123 4567", "00971501234567", "971501234567" or "050 123 4567" all give "501234567".
+ *
+ * @param string $v Value.
+ * @return string
+ */
+function subaru_uae_phone_local( $v ) {
+	$d = preg_replace( '/\D+/', '', (string) $v );
+	if ( 0 === strpos( $d, '00971' ) ) {
+		$d = substr( $d, 5 );
+	} elseif ( 0 === strpos( $d, '971' ) ) {
+		$d = substr( $d, 3 );
+	}
+	return ltrim( $d, '0' );
+}
+
+/**
+ * A UAE number written as "+971 501234567" ('' when there are no digits after +971).
+ *
+ * @param string $v Value.
+ * @return string
+ */
+function subaru_format_uae_phone( $v ) {
+	$local = subaru_uae_phone_local( $v );
+	return '' === $local ? '' : '+971 ' . $local;
 }
 
 /**
@@ -594,9 +625,9 @@ function subaru_form_submit() {
 				}
 				break;
 			case 'tel':
-				$val = sanitize_text_field( $raw );
+				$val = subaru_format_uae_phone( sanitize_text_field( $raw ) );
 				if ( '' !== $val && ! subaru_valid_phone( $val ) ) {
-					$errors[ $key ] = __( 'Please enter a valid phone number.', 'subaru-alkhoory' );
+					$errors[ $key ] = __( 'Please enter a valid UAE number after +971, e.g. 50 123 4567.', 'subaru-alkhoory' );
 				}
 				break;
 			case 'date':

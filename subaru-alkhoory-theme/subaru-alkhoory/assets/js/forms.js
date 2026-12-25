@@ -18,6 +18,47 @@
 
 	function fieldOf(input) { return input.closest('.sa-field'); }
 
+	/* UAE phone fields (data-uae-phone): the value always starts with "+971 ". */
+	var UAE = '+971 ';
+	var UAE_LOCAL = /^[1-9][0-9]{7,8}$/;
+	function uaeLocal(v) {
+		var dg = String(v || '').replace(/\D+/g, '');
+		if (dg.indexOf('00971') === 0) { dg = dg.slice(5); } else if (dg.indexOf('971') === 0) { dg = dg.slice(3); }
+		return dg.replace(/^0+/, '');
+	}
+	function fixUae(input) {
+		var v = input.value;
+		if (v.indexOf(UAE) === 0) { return; }
+		var rest;
+		if (v.charAt(0) === '+') {
+			rest = v.replace(/^\+9?7?1?\s?/, ''); // part of the prefix was deleted or the space removed
+		} else {
+			rest = v.replace(/\D+/g, '');
+			if (rest.indexOf('00971') === 0) { rest = rest.slice(5); } else if (rest.indexOf('971') === 0 && rest.length >= 11) { rest = rest.slice(3); }
+			rest = rest.replace(/^0+/, ''); // e.g. "050 123 4567" pasted
+		}
+		input.value = UAE + rest.replace(/[^0-9 \-]/g, '').replace(/^\s+/, '');
+		var end = input.value.length;
+		try { input.setSelectionRange(end, end); } catch (err) { /* ignore */ }
+	}
+	function guardUae(input) {
+		if (input.__saUae) { return; }
+		input.__saUae = true;
+		if (input.value.indexOf(UAE) !== 0) { fixUae(input); }
+		function caret() {
+			try {
+				if (input.selectionStart < UAE.length && input.selectionStart === input.selectionEnd) { input.setSelectionRange(input.value.length, input.value.length); }
+			} catch (err) { /* ignore */ }
+		}
+		input.addEventListener('focus', function () { setTimeout(caret, 0); });
+		input.addEventListener('click', caret);
+		input.addEventListener('keydown', function (e) {
+			var st = input.selectionStart, en = input.selectionEnd;
+			if ((e.key === 'Backspace' && st <= UAE.length && st === en) || (e.key === 'Delete' && st < UAE.length && st === en)) { e.preventDefault(); }
+		});
+		input.addEventListener('input', function () { fixUae(input); });
+	}
+
 	function setError(field, msg) {
 		if (!field) { return; }
 		var err = field.querySelector('.sa-field__error');
@@ -35,11 +76,15 @@
 		if (!field || field.hidden) { return ''; }
 		var v = input.type === 'checkbox' ? (input.checked ? '1' : '') : String(input.value || '').trim();
 		var msg = '';
+		var uae = input.hasAttribute('data-uae-phone');
+		if (uae && !uaeLocal(v)) { v = ''; } // "+971" on its own counts as empty
 		if (input.required && !v) {
 			msg = input.type === 'checkbox' ? (i18n.consent || 'Please accept to continue.') : (input.getAttribute('data-required-msg') || i18n.required || 'This field is required.');
 		} else if (v && input.type === 'email' && !EMAIL.test(v)) {
 			msg = i18n.email || 'Please enter a valid email address.';
-		} else if (v && input.type === 'tel' && !PHONE.test(v.replace(/[\s\-().]/g, ''))) {
+		} else if (v && uae && !UAE_LOCAL.test(uaeLocal(v))) {
+			msg = i18n.phoneUae || 'Please enter a valid UAE number after +971, e.g. 50 123 4567.';
+		} else if (v && !uae && input.type === 'tel' && !PHONE.test(v.replace(/[\s\-().]/g, ''))) {
 			msg = i18n.phone || 'Please enter a valid phone number.';
 		} else if (v && input.type === 'date' && input.min && v < input.min) {
 			msg = i18n.date || 'Please choose a date from tomorrow onwards.';
@@ -248,6 +293,7 @@
 			src.addEventListener('change', apply);
 			apply();
 		});
+		$$('input[data-uae-phone]', form).forEach(guardUae);
 		$$('select', form).forEach(enhanceSelect);
 		applyConditions(form);
 
@@ -263,7 +309,7 @@
 			applyConditions(form);
 		});
 		form.addEventListener('focusout', function (e) {
-			if (e.target.matches('input, textarea') && e.target.value) { validateInput(e.target); }
+			if (e.target.matches('input, textarea') && e.target.value && !(e.target.hasAttribute('data-uae-phone') && !uaeLocal(e.target.value))) { validateInput(e.target); }
 		});
 
 		form.addEventListener('submit', function (e) {
