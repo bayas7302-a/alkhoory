@@ -244,6 +244,11 @@
 		box.setAttribute('tabindex', '-1');
 		box.innerHTML = '<span class="sa-form__success-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3></h3><p></p>';
 		box.querySelector('h3').textContent = data.title || '';
+		// Stopgap for Tag Manager: the lead tags (Google Ads, Facebook, GA4 form_submit) still wait for the
+		// old site's thank-you title. Giving our title the same classes lets them fire. Remove once the
+		// GTM trigger is switched to the custom event "form_submit". Newsletter sign-ups are not leads.
+		var ftype = form.elements.sa_type ? String(form.elements.sa_type.value || '') : '';
+		if (ftype !== 'newsletter') { box.querySelector('h3').className = 'SubmitMessage__Title-sc-n9b9ya-2 hbRJpa'; }
 		box.querySelector('p').textContent = data.message || '';
 		var h = form.offsetHeight;
 		form.style.minHeight = form.classList.contains('sa-form--inline') ? '' : Math.min(h, 360) + 'px';

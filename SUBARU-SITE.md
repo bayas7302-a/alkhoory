@@ -52,6 +52,8 @@ Until the theme is active, form/news shortcodes show as plain text and the heade
 - v1.1.4: CTA band image fills the full card height (was cut short by a generic img rule).
 
 ## v1.3.7 — Galleries: Elementor's own image lightbox disabled on gallery links (it opened on top of the theme lightbox); Media Gallery uses an even 3/2/1-column grid instead of masonry; duplicate Media Library photos removed and gallery order curated (lifestyle first, then details).
+## v1.5.9 — Tag Manager stopgap: the form thank-you title (not newsletter) also carries the old site's classes `SubmitMessage__Title-sc-n9b9ya-2 hbRJpa`, so the existing Element Visibility lead tags (Google Ads, Facebook, GA4 form_submit) fire. Remove once GTM uses the custom event `form_submit` (see SEO-TRACKING-NOTES.md 4a).
+
 ## v1.5.8 — Service booking form: E-mail field is full width (it was the odd field out in the two-column grid).
 
 ## v1.5.7 — Service booking form (`/after-sales-services/#schedule-service`) gets a required E-mail field (also enables the customer auto-reply). Phone fields on every form start with a fixed `+971 ` (kept by forms.js; pasted `050…`, `00971…`, `971…` are tidied); server stores `+971 <digits>` and accepts UAE numbers only (8–9 digits after +971).
