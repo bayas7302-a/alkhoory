@@ -54,6 +54,14 @@ Not working on the new site:
 - **Landing page view** matches `https://www.subaru-uae.com/landing/`; `/landing/` now redirects to `/book-a-test-drive/`.
 - To check: Ads conversions `16560849016 / o8WcCL3qyfwaEPiA6tg9` and `17197839439 / 2M1lCI_Lh50bEM_oyIhA` fire on **every page view** (All Pages). If they are meant to be leads, they are over-counting.
 
+### 4b. Google Site Kit (installed 25 Dec 2026, v1.194.0)
+
+Used only to show Analytics and Search Console figures in the WordPress dashboard. Tag Manager already loads GA4 after consent, so Site Kit must **not** place any code:
+- Analytics module: "Place Google Analytics code" **off** (Site Kit → Settings → Connected services → Analytics → Edit).
+- Do not connect the Tag Manager module (or leave its snippet off).
+- Site Kit → Settings → Admin settings → Consent Mode: leave **off**; the theme already sets Consent Mode v2.
+Otherwise GA4 would count every visit twice and run before the visitor accepts cookies.
+
 ## 5. SEO descriptions (Elementor → Page Settings → SEO)
 
 Saved descriptions are kept (not the brief's). Every claim was checked against the page text and, for models, the UAE brochure and 2026 spec sheet. Eight were corrected to remove what could not be confirmed:
