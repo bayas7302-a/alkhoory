@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050506">
-<script id="lp-js-flag">document.documentElement.classList.add('lp-js');setTimeout(function(){if(!window.LP||!window.LP.booted){document.documentElement.classList.remove('lp-js');}},4000);</script>
+<script id="lp-js-flag">document.documentElement.classList.add('lp-js');setTimeout(function(){if(!window.LP||!window.LP.booted||!window.gsap){document.documentElement.classList.remove('lp-js');}},4000);</script>
 <?php wp_head(); ?>
 </head>
 <body <?php body_class( 'lp-body' ); ?>>

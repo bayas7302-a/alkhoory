@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Soharon LP – Free Digital Marketing 30 Days
  * Description: Custom page template for the "Free Digital Marketing – 30 Days" landing page (Figma V3). Adds the "LP – Free Month (V3)" page template, the lead form endpoint and the case-studies REST endpoint.
- * Version:     1.0.16
+ * Version:     1.0.17
  * Author:      Soharon Infotech
  * Requires PHP: 7.4
  * Text Domain: soharon-lp
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOHARON_LP_VERSION', '1.0.16' );
+define( 'SOHARON_LP_VERSION', '1.0.17' );
 define( 'SOHARON_LP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SOHARON_LP_URL', plugin_dir_url( __FILE__ ) );
 define( 'SOHARON_LP_TEMPLATE', 'soharon-lp-free-month.php' );
@@ -191,6 +191,43 @@ add_filter( 'rocket_exclude_js', function ( $list ) {
 	$list[] = '/wp-content/plugins/soharon-lp-free-month/(.*).js';
 	return $list;
 } );
+add_filter( 'rocket_exclude_css', function ( $list ) {
+	$list[] = '/wp-content/plugins/soharon-lp-free-month/(.*).css';
+	return $list;
+} );
+
+/*
+ * WP Rocket served a stale minified copy of lp.js (from an older version) after
+ * an update, which left sections blank. Our files are already minified, so tell
+ * Rocket (and LiteSpeed) to leave them alone: data-no-minify / data-no-optimize.
+ */
+add_filter( 'script_loader_tag', function ( $tag, $handle ) {
+	if ( 'soharon-lp' === $handle ) {
+		$tag = str_replace( '<script ', '<script data-no-minify="1" data-no-optimize="1" data-no-defer="1" data-cfasync="false" ', $tag );
+	}
+	return $tag;
+}, 10, 2 );
+add_filter( 'style_loader_tag', function ( $tag, $handle ) {
+	if ( 'soharon-lp' === $handle || 'soharon-lp-thanks' === $handle ) {
+		$tag = str_replace( '<link ', '<link data-no-minify="1" data-no-optimize="1" ', $tag );
+	}
+	return $tag;
+}, 10, 2 );
+
+/* After each plugin update: clear WP Rocket + LiteSpeed caches once, so no page keeps old files. */
+add_action( 'init', function () {
+	if ( get_option( 'soharon_lp_cache_ver' ) === SOHARON_LP_VERSION ) {
+		return;
+	}
+	update_option( 'soharon_lp_cache_ver', SOHARON_LP_VERSION, true );
+	if ( function_exists( 'rocket_clean_minify' ) ) {
+		rocket_clean_minify();
+	}
+	if ( function_exists( 'rocket_clean_domain' ) ) {
+		rocket_clean_domain();
+	}
+	do_action( 'litespeed_purge_all' );
+}, 20 );
 
 /*
  * Staging safety: every page using this template EXCEPT the live landing page

@@ -22,6 +22,8 @@
 	LP.gsap = gsap;
 	LP.reduced = mm('(prefers-reduced-motion: reduce)').matches;
 	LP.fine = mm('(hover: hover) and (pointer: fine)').matches;
+	// fail-safe: no animation library (e.g. a cache served an old file) → show everything, no animations
+	if (!gsap) { d.documentElement.classList.remove('lp-js'); LP.reduced = true; }
 	LP.touch = !LP.fine;
 	LP.cfg = w.LP_CFG || {};
 	// numbers show their final value straight away (owner asked to drop the count-up); set false to bring it back

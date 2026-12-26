@@ -151,6 +151,11 @@ npm run build            # lp.css + lp.js bundles, WebP images, dist/soharon-lp-
 - **Header:** after scrolling, the desktop header becomes a compact bar (S mark, text links, WhatsApp button, Claim offer), like the tablet dock in Figma. Tablet keeps the dock with icons + labels; mobile shows icons only. The dock stays on screen while scrolling. The WhatsApp icon is the official logo shape (the Figma icon was a rough outline).
 - **Case study cards** are all light; a card turns dark and shows its arrow on hover (on touch screens the arrow is always shown).
 
+## v1.0.17 – cache fix
+
+- WP Rocket kept serving an old minified lp.js (without GSAP) after the v1.0.16 update, so animated sections stayed blank for visitors. Our script and stylesheet now carry `data-no-minify` / `data-no-optimize`, are excluded from Rocket minify, and the plugin clears WP Rocket + LiteSpeed caches once after every update.
+- Fail-safe: if GSAP is missing for any reason, the page shows all content without animations instead of hiding it.
+
 ## v1.0.16 – three ad-group pages + speed
 
 **Pages (one template, text picked by page slug – `inc/variants.php`):**
