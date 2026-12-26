@@ -890,3 +890,9 @@ html, body { overflow-x: clip; }
 .sa-cookie__actions { flex: none; display: flex; gap: 10px; }
 :root .sa-cookie__actions .sa-btn { flex: 1 1 0; min-width: 116px; justify-content: center; }
 @media (max-width: 767px) { .sa-cookie__actions { width: 100%; } }
+
+/* 23. v1.6.1 Model pictures uploaded in Subaru Settings are usually JPGs on a white background.
+   Multiply blending lets the card colour show through the white, so they sit on the card like the
+   transparent cut-outs instead of showing as white boxes (Our Range menu + brochure pop-up). */
+.sa-mega__media img.sa-mega__model, .sa-broch__img { mix-blend-mode: multiply; }
+.sa-mega__media img.sa-mega__model:not([src*="/assets/img/models/"]) { padding: 0 2%; object-position: center; }

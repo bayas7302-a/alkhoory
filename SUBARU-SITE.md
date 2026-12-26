@@ -52,6 +52,8 @@ Until the theme is active, form/news shortcodes show as plain text and the heade
 - v1.1.4: CTA band image fills the full card height (was cut short by a generic img rule).
 
 ## v1.3.7 — Galleries: Elementor's own image lightbox disabled on gallery links (it opened on top of the theme lightbox); Media Gallery uses an even 3/2/1-column grid instead of masonry; duplicate Media Library photos removed and gallery order curated (lifestyle first, then details).
+## v1.6.1 — Our Range mega menu + brochure pop-up: model pictures uploaded as JPGs on white now use multiply blending, so they sit on the card colour instead of showing white boxes; uploaded pictures get less inner padding.
+
 ## v1.6.0 — Scroll fixes. Accordions (FAQ/spec `details`): the clicked header now stays where it is on screen while items open/close (compensates only for the item closing above) and the adjustment stops as soon as the visitor scrolls — previously it pulled the header to the top for 0.7 s and fought the visitor's own scrolling. Interior 360° panorama (Pannellum): a mostly vertical swipe that starts on the panorama now scrolls the page on phones; horizontal swipes still turn the view.
 
 ## v1.5.9 — Tag Manager stopgap: the form thank-you title (not newsletter) also carries the old site's classes `SubmitMessage__Title-sc-n9b9ya-2 hbRJpa`, so the existing Element Visibility lead tags (Google Ads, Facebook, GA4 form_submit) fire. Remove once GTM uses the custom event `form_submit` (see SEO-TRACKING-NOTES.md 4a).
