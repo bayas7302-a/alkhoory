@@ -1,20 +1,15 @@
 # web.soharon.com
 
-React (Vite + TypeScript + React Router). Builds to static files hosted on cPanel.
+Landing pages rendered to static HTML with React at build time (no React on the client), plus one Node/Express app for the pages and `/api/lead`.
 
-## Develop
-```
+- `src/pages/config/*.ts` – one file per landing page (copy, SEO, keywords). Add a file → a new page at `/<slug>/`.
+- `src/sections/*.tsx` – page sections (same markup, styles and animations as the soharon.com landing-page plugin).
+- `src/client/*.js` – browser scripts (GSAP + ScrollTrigger bundled in front).
+- `server/` – Express: serves `dist/`, `POST /api/lead` (validation, honeypot, rate limit, email).
+
+```bash
 npm install
-npm run dev
+npm run build && npm start       # http://localhost:3000
+node scripts/check-keywords.mjs
+npm run package                  # web-soharon-upload.zip for cPanel – see DEPLOY.md
 ```
-
-## Deploy to cPanel
-1. `npm run package` → creates `web-soharon-upload.zip` (contents of `dist/`, including `.htaccess`).
-2. cPanel → Domains: make sure the subdomain `web.soharon.com` exists and note its document root (e.g. `public_html/web` or `web.soharon.com`).
-3. cPanel → File Manager → open that document root → Upload the zip → Extract → delete the zip.
-4. The `.htaccess` sends every page path to `index.html`, so direct links and refreshes work.
-
-## Structure
-- `src/components/Layout.tsx` – header, footer, page outlet
-- `src/pages/` – one file per page; add a `<Route>` in `src/App.tsx`
-- `public/` – files copied as-is (`.htaccess`, favicon, images)

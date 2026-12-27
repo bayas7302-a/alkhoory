@@ -51,7 +51,8 @@
 .s-hero__title{font-weight:300;font-size:60px;line-height:1.14;letter-spacing:-.03em;color:#fff;max-width:720px}
 .s-hero__title .mline{display:block}
 .s-hero__head{container-type:inline-size}
-.s-hero__title--fit{font-size:min(60px,calc(min(100cqi,720px) / var(--k)))}
+/* --k sits on .s-hero__head: the intro animation clears the h1's own style attribute when it ends */
+.s-hero__title--fit{font-size:min(60px,calc(min(100cqi,720px) / var(--k,14)))}
 .s-hero__platforms{display:flex;flex-wrap:wrap;align-items:center;gap:16px;font-weight:500;font-size:20px;line-height:1.5;color:#fff}
 .s-hero__platforms i{font-style:normal;font-weight:300;color:rgba(255,255,255,.35)}
 .s-hero__short{max-width:560px;margin-top:-12px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.72)}

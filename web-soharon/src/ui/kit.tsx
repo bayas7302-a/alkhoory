@@ -26,7 +26,7 @@ export function Icon({ name, className = '', current = false, label }: { name: s
     const key = ({ viewBox: 'viewBox', preserveAspectRatio: 'preserveAspectRatio', 'stroke-width': 'strokeWidth', 'fill-rule': 'fillRule', 'clip-rule': 'clipRule' } as Record<string, string>)[k] ?? k
     props[key] = v
   }
-  const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' as const, focusable: 'false' }
+  const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' as const, focusable: 'false' as const }
   return <svg {...props} {...a11y} className={`lp-ico${className ? ' ' + className : ''}`} dangerouslySetInnerHTML={{ __html: m[2] }} />
 }
 

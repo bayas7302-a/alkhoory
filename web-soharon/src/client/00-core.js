@@ -63,12 +63,14 @@
 	/* ---------- click tracking: every [data-track] element →
 	   dataLayer { event: 'whatsapp_click' | 'call_click' | 'email_click' | 'claim_offer_click',
 	               click_location, click_id } (capture phase, so it runs before any scroll / menu handler) */
-	var TRACK_EVENTS = { whatsapp: 'whatsapp_click', call: 'call_click', email: 'email_click', claim: 'claim_offer_click' };
+	var TRACK_EVENTS = { whatsapp: 'whatsapp_click', phone: 'phone_click', email: 'email_click', proposal: 'proposal_click', portfolio: 'portfolio_visit' };
 	d.addEventListener('click', function (e) {
 		var el = e.target.closest && e.target.closest('[data-track]');
 		if (!el) return;
 		var type = el.getAttribute('data-track');
-		LP.track(TRACK_EVENTS[type] || type + '_click', { click_location: el.getAttribute('data-track-loc') || '', click_id: el.id || '' });
+		var ev = { click_location: el.getAttribute('data-track-loc') || '', click_id: el.id || '' };
+		if (el.getAttribute('data-domain')) ev.site_domain = el.getAttribute('data-domain');
+		LP.track(TRACK_EVENTS[type] || type + '_click', ev);
 	}, true);
 
 	/* ---------- letter split for knob-button labels ---------- */

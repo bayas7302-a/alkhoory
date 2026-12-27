@@ -154,24 +154,29 @@
 			f.classList.add('is-invalid');
 			LP.q('.lead__err', f).textContent = msg;
 		}
+		/* web_form_start: first interaction with any field */
+		var started = false;
+		form.addEventListener('focusin', function () { if (!started) { started = true; LP.track('web_form_start', { form_location: 'hero' }); } });
+		form.addEventListener('change', function () { if (!started) { started = true; LP.track('web_form_start', { form_location: 'hero' }); } });
+
+		function val(fd, k) { return (fd.get(k) || '').toString().trim(); }
 		function values() {
 			var fd = new FormData(form);
 			return {
-				name: (fd.get('name') || '').toString().trim(),
-				phone: (fd.get('phone') || '').toString().trim(),
-				licence: (fd.get('licence') || '').toString(),
-				budget: (fd.get('budget') || '').toString(),
-				start: (fd.get('start') || '').toString(),
-				website: (fd.get('website') || '').toString()
+				name: val(fd, 'name'), company: val(fd, 'company'), phone: val(fd, 'phone'), email: val(fd, 'email'),
+				service: val(fd, 'service'), budget: val(fd, 'budget'), start: val(fd, 'start'), website: val(fd, 'website')
 			};
 		}
+		var MSG = { service: 'Please choose what you need', budget: 'Please choose your budget', start: 'Please choose when to start' };
 		function validate(v) {
 			var ok = true;
 			LP.qa('[data-field]', form).forEach(clearErr);
-			if (v.name.length < 2) { setErr('name', 'Please enter your name.'); ok = false; }
-			var digits = v.phone.replace(/\D/g, '');
-			if (digits.length < 8 || digits.length > 10) { setErr('phone', 'Please enter a valid UAE number.'); ok = false; }
-			['licence', 'budget', 'start'].forEach(function (k) { if (!v[k]) { setErr(k, 'Please choose one option'); ok = false; } });
+			if (v.name.length < 2) { setErr('name', 'Please enter your full name.'); ok = false; }
+			if (v.company.length < 2) { setErr('company', 'Please enter your company name.'); ok = false; }
+			var digits = v.phone.replace(/\D/g, '').replace(/^0+/, '').replace(/^971/, '');
+			if (!/^5\d{8}$/.test(digits)) { setErr('phone', 'Please enter a UAE mobile, e.g. 50 123 4567.'); ok = false; }
+			if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) { setErr('email', 'Please enter a valid email.'); ok = false; }
+			['service', 'budget', 'start'].forEach(function (k) { if (!v[k]) { setErr(k, MSG[k]); ok = false; } });
 			return ok;
 		}
 
@@ -231,7 +236,7 @@
 			formErr.classList.remove('is-on');
 			if (!validate(v)) {
 				shake();
-				var first = LP.q('.is-invalid input', form);
+				var first = LP.q('.is-invalid input:not([type=radio]), .is-invalid input', form);
 				if (first) first.focus({ preventScroll: true });
 				return;
 			}
@@ -239,9 +244,10 @@
 			slide.classList.add('is-busy');
 			LP.q('.slide__done', slide).textContent = 'Sending…';
 			LP.knobSpeed(knob, 3.3);
-			v.page = w.location.href;
-			v.utm = (w.location.search || '').slice(1, 400);
-			post(v, false).then(function (res) {
+			var meta = LP.attribution ? LP.attribution() : {};
+			for (var k in meta) v[k] = meta[k];
+			v.t = Date.now() - LP.t0;
+			post(v).then(function (res) {
 				success(v);
 			}).catch(function (err) {
 				locked = false;
@@ -254,29 +260,22 @@
 			});
 		}
 
-		function post(v, retried) {
-			var cfg = LP.cfg;
-			return fetch(cfg.rest + 'lead', {
+		function post(v) {
+			return fetch((LP.cfg.api || '/api/') + 'lead', {
 				method: 'POST',
 				credentials: 'same-origin',
-				headers: { 'Content-Type': 'application/json', 'X-LP-Nonce': cfg.nonce },
+				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify(v)
 			}).then(function (r) {
 				return r.json().catch(function () { return {}; }).then(function (j) {
-					if (r.ok) return j;
-					// cached page with an expired nonce → fetch a fresh one once
-					if (r.status === 403 && !retried) {
-						return fetch(cfg.rest + 'nonce', { credentials: 'same-origin' }).then(function (n) { return n.json(); }).then(function (n) {
-							cfg.nonce = n.nonce; return post(v, true);
-						});
-					}
-					throw { message: j.message, fields: j.data && j.data.fields };
+					if (r.ok && j.ok) return j;
+					throw { message: j.message, fields: j.fields };
 				});
 			});
 		}
 
 		function success(v) {
-			LP.track('lead_submit', { form: 'lp_free_month', budget: v.budget, licence: v.licence, start: v.start });
+			LP.track('web_form_lead', { service: v.service, budget: v.budget, start_time: v.start, landing_page: v.landing_page, user_data: { email: v.email, phone_number: '+971' + v.phone.replace(/\D/g, '').replace(/^0+/, '').replace(/^971/, '') } });
 			slide.classList.remove('is-busy');
 			LP.knobSpeed(knob, 1);
 			LP.q('.slide__done', slide).textContent = 'Request received!';
@@ -286,7 +285,7 @@
 			var check = LP.q('.slide__check path', slide);
 			var arrow = LP.q('.slide__arrow', slide);
 			// thank-you message stays for about 1 s, then the thank-you page
-			function goThanks() { if (LP.cfg.thanks) setTimeout(function () { w.location.href = LP.cfg.thanks; }, 1000); }
+			function goThanks() { setTimeout(function () { w.location.href = (LP.cfg.thanks || '/thank-you/') + '?n=' + encodeURIComponent(v.name.split(' ')[0]); }, 1000); }
 			if (!gsap || LP.reduced) {
 				slide.classList.add('is-done');
 				form.hidden = true; panel.hidden = false;

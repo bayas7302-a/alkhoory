@@ -38,10 +38,10 @@ $soharon_lp_groups  = array(
 
 	<div class="s-hero__body">
 		<div class="s-hero__copy">
-			<div class="s-hero__head">
-				<?php $soharon_lp_h1 = soharon_lp_v( 'h1' ); ?>
+			<?php $soharon_lp_h1 = soharon_lp_v( 'h1' ); ?>
+			<div class="s-hero__head"<?php echo $soharon_lp_h1[3] ? ' style="--k:' . esc_attr( $soharon_lp_h1[3] ) . '"' : ''; ?>>
 				<p class="s-hero__label" data-hero-in><?php echo soharon_lp_icon( 'sparkle' ); // phpcs:ignore ?><span><?php echo esc_html( soharon_lp_v( 'eyebrow' ) ); ?></span></p>
-				<h1 class="s-hero__title<?php echo $soharon_lp_h1[3] ? ' s-hero__title--fit" style="--k:' . esc_attr( $soharon_lp_h1[3] ) : ''; ?>" data-hero-mask>
+				<h1 class="s-hero__title<?php echo $soharon_lp_h1[3] ? ' s-hero__title--fit' : ''; ?>" data-hero-mask>
 					<?php
 					echo soharon_lp_mask_lines( // phpcs:ignore
 						array(

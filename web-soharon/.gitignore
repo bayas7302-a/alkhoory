@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 web-soharon-upload.zip
+
+.ssr
+.package
+web-soharon-upload.zip
+.env
