@@ -1,0 +1,12 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.5; color: #121214; background: #fff; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+.container { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.site { min-height: 100vh; display: flex; flex-direction: column; }
+.site-main { flex: 1; padding-block: 48px; }
+.site-header, .site-footer { padding-block: 20px; }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-weight: 700; text-decoration: none; font-size: 20px; }
+.site-footer { font-size: 14px; color: #54595e; border-top: 1px solid #eee; }
