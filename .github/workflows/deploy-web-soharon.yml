@@ -1,0 +1,108 @@
+# Builds web.soharon.com and copies it to the cPanel server over SSH, then restarts the Node app.
+# Runs on every push to main that touches web-soharon/, or by hand (Actions → Deploy web.soharon.com → Run workflow).
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   DEPLOY_HOST     server host name or IP (the one you use for SSH / cPanel)
+#   DEPLOY_PORT     SSH port (often 22)
+#   DEPLOY_USER     cPanel username
+#   DEPLOY_SSH_KEY  private key whose public key is authorised in cPanel → SSH Access
+# Never touched on the server: .env, uploads/ (portfolio screenshots), node_modules/.
+name: Deploy web.soharon.com
+
+on:
+  push:
+    branches: [main]
+    paths: ['web-soharon/**', '.github/workflows/deploy-web-soharon.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-web-soharon
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web-soharon
+    env:
+      APP_DIR: web-soharon-app # inside the cPanel home folder
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web-soharon/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Check keywords, H1, no pre-selected options
+        run: node scripts/check-keywords.mjs
+
+      - name: Stage files
+        run: node scripts/package.mjs --stage-only
+
+      - name: SSH setup
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          PORT: ${{ secrets.DEPLOY_PORT }}
+        run: |
+          test -n "$KEY" -a -n "$HOST" || { echo "::error::Add the DEPLOY_* secrets first (see the top of this file)"; exit 1; }
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          ssh-keyscan -p "${PORT:-22}" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          printf 'Host deploy\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/deploy\n  IdentitiesOnly yes\n  BatchMode yes\n  ConnectTimeout 20\n  ServerAliveInterval 20\n' \
+            "$HOST" "${PORT:-22}" "${{ secrets.DEPLOY_USER }}" > ~/.ssh/config
+
+      - name: Upload
+        run: |
+          OLD=$(ssh -n deploy "cd ~/$APP_DIR 2>/dev/null && sha256sum package.json 2>/dev/null | cut -c1-64" || true)
+          echo "OLD_PKG=$OLD" >> "$GITHUB_ENV"
+          ssh -n deploy "mkdir -p ~/$APP_DIR/tmp"
+          cd .package/web-soharon-app
+          rsync -az --delete -e ssh dist/ "deploy:$APP_DIR/dist/"
+          rsync -az --delete -e ssh server/ "deploy:$APP_DIR/server/"
+          rsync -az -e ssh package.json DEPLOY.md .env.example "deploy:$APP_DIR/"
+
+      - name: Install server packages (only when package.json changed) and restart
+        run: |
+          ssh deploy 'bash -s' <<SH
+          set -e
+          cd ~/$APP_DIR
+          NEW=\$(sha256sum package.json | cut -c1-64)
+          if [ "\$NEW" != "$OLD_PKG" ] || [ ! -d node_modules ]; then
+            ACT=\$(ls -d ~/nodevenv/$APP_DIR/*/bin/activate 2>/dev/null | sort -V | tail -1)
+            if [ -n "\$ACT" ]; then . "\$ACT"; fi
+            echo "package.json changed: npm install"
+            npm install --omit=dev --no-audit --no-fund
+          fi
+          if command -v cloudlinux-selector >/dev/null 2>&1; then
+            cloudlinux-selector restart --json --interpreter nodejs --app-root $APP_DIR >/dev/null && echo "restarted (selector)" || touch tmp/restart.txt
+          fi
+          touch tmp/restart.txt
+          echo "restart requested"
+          SH
+
+      - name: Check the live site
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://web.soharon.com/web-design-company-dubai/ || true)
+            [ "$code" = "200" ] && { echo "live: 200"; exit 0; }
+            echo "attempt $i: $code"; sleep 10
+          done
+          echo "::error::web.soharon.com did not answer 200 after deploy"; exit 1
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/deploy
