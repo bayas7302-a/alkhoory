@@ -75,7 +75,9 @@ jobs:
           sys.stdout.write(k + "\n")
           ' > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
           # keys made in cPanel always have a password: remove it from this temporary copy
-          if grep -q ENCRYPTED ~/.ssh/deploy && [ -n "$PASSPHRASE" ]; then
+          # (works for both formats: "RSA PRIVATE KEY" shows ENCRYPTED, "OPENSSH PRIVATE KEY" hides it)
+          SHAPE_OK=$(head -1 ~/.ssh/deploy | grep -c -- '-----BEGIN .*PRIVATE KEY-----' || true)$(tail -1 ~/.ssh/deploy | grep -c -- '-----END .*PRIVATE KEY-----' || true)
+          if [ "$SHAPE_OK" = "11" ] && [ -n "$PASSPHRASE" ] && ! ssh-keygen -y -P "" -f ~/.ssh/deploy >/dev/null 2>&1; then
             ssh-keygen -p -q -P "$PASSPHRASE" -N "" -f ~/.ssh/deploy >/dev/null 2>&1 \
               && echo "Key password removed for this run" \
               || { echo "::error::DEPLOY_SSH_PASSPHRASE does not unlock DEPLOY_SSH_KEY. Check the password."; exit 1; }
@@ -87,11 +89,15 @@ jobs:
       - name: Check SSH login
         run: |
           echo "Key check: $(wc -l < ~/.ssh/deploy) lines, first line: $(head -1 ~/.ssh/deploy), last line: $(tail -1 ~/.ssh/deploy)"
-          if grep -q ENCRYPTED ~/.ssh/deploy; then echo "::error::The key has a password: add it as the secret DEPLOY_SSH_PASSPHRASE."; exit 1; fi
           if ! head -1 ~/.ssh/deploy | grep -q -- '-----BEGIN .*PRIVATE KEY-----'; then echo "::error::DEPLOY_SSH_KEY does not start with -----BEGIN ... PRIVATE KEY-----. Paste the PRIVATE key (not the public ssh-rsa line)."; exit 1; fi
           if ! tail -1 ~/.ssh/deploy | grep -q -- '-----END .*PRIVATE KEY-----'; then echo "::error::DEPLOY_SSH_KEY is cut off: the -----END ... PRIVATE KEY----- line is missing."; exit 1; fi
-          if ! ssh-keygen -y -f ~/.ssh/deploy > /tmp/deploy.pub 2>/tmp/kerr; then
-            echo "::error::DEPLOY_SSH_KEY could not be read: $(cat /tmp/kerr). Copy the whole private key again."; exit 1
+          if ! ssh-keygen -y -P "" -f ~/.ssh/deploy > /tmp/deploy.pub 2>/tmp/kerr; then
+            if grep -qi "passphrase\|incorrect" /tmp/kerr || grep -q ENCRYPTED ~/.ssh/deploy; then
+              echo "::error::The key has a password: add it as the secret DEPLOY_SSH_PASSPHRASE."
+            else
+              echo "::error::DEPLOY_SSH_KEY could not be read: $(cat /tmp/kerr). Copy the whole private key again."
+            fi
+            exit 1
           fi
           echo "Key in GitHub secret (compare with the public key in cPanel → SSH Access):"
           ssh-keygen -lf /tmp/deploy.pub
