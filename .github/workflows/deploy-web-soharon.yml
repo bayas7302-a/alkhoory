@@ -76,6 +76,27 @@ jobs:
           ' > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
           # keys made in cPanel always have a password: remove it from this temporary copy
           # (works for both formats: "RSA PRIVATE KEY" shows ENCRYPTED, "OPENSSH PRIVATE KEY" hides it)
+          # ignore stray spaces / line breaks around a pasted password
+          PASSPHRASE=$(printf '%s' "$PASSPHRASE" | tr -d '\r\n' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+          # identify the key without its password (OPENSSH keys keep the public half unencrypted)
+          python3 - ~/.ssh/deploy <<'PY' || true
+          import sys, base64, struct, hashlib, re
+          t = open(sys.argv[1]).read()
+          m = re.search(r"-----BEGIN OPENSSH PRIVATE KEY-----(.*?)-----END", t, re.S)
+          if not m:
+              print("Key format:", (t.splitlines() or [""])[0]); sys.exit()
+          b = base64.b64decode("".join(m.group(1).split()))
+          i = len(b"openssh-key-v1\0")
+          def s():
+              global i
+              n = struct.unpack(">I", b[i:i + 4])[0]; i += 4; v = b[i:i + n]; i += n; return v
+          cipher, kdf, _ = s(), s(), s(); i += 4; pub = s()
+          fp = base64.b64encode(hashlib.sha256(pub).digest()).decode().rstrip("=")
+          print("Key format: OPENSSH, password-protected:", cipher != b"none")
+          print("Key in GitHub: SHA256:" + fp)
+          print("Public key (compare with cPanel → Public Keys → github-deploy → View) ends with: ..." + base64.b64encode(pub).decode()[-24:])
+          PY
+          echo "Password length after trimming: ${#PASSPHRASE}"
           SHAPE_OK=$(head -1 ~/.ssh/deploy | grep -c -- '-----BEGIN .*PRIVATE KEY-----' || true)$(tail -1 ~/.ssh/deploy | grep -c -- '-----END .*PRIVATE KEY-----' || true)
           if [ "$SHAPE_OK" = "11" ] && [ -n "$PASSPHRASE" ] && ! ssh-keygen -y -P "" -f ~/.ssh/deploy >/dev/null 2>&1; then
             ssh-keygen -p -q -P "$PASSPHRASE" -N "" -f ~/.ssh/deploy >/dev/null 2>&1 \
