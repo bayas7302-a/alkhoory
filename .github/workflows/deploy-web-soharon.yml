@@ -62,8 +62,19 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
           ssh-keyscan -p "${PORT:-22}" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          printf 'Host deploy\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/deploy\n  IdentitiesOnly yes\n  BatchMode yes\n  ConnectTimeout 20\n  ServerAliveInterval 20\n' \
+          printf 'Host deploy\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/deploy\n  IdentitiesOnly yes\n  BatchMode yes\n  PubkeyAcceptedAlgorithms +ssh-rsa\n  HostKeyAlgorithms +ssh-rsa\n  ConnectTimeout 20\n  ServerAliveInterval 20\n' \
             "$HOST" "${PORT:-22}" "${{ secrets.DEPLOY_USER }}" > ~/.ssh/config
+
+      - name: Check SSH login
+        run: |
+          if ! ssh-keygen -y -f ~/.ssh/deploy > /tmp/deploy.pub 2>/dev/null; then
+            echo "::error::DEPLOY_SSH_KEY is not a usable private key (incomplete paste, or the key has a password)"; exit 1
+          fi
+          echo "Key in GitHub secret (compare with the public key in cPanel → SSH Access):"
+          ssh-keygen -lf /tmp/deploy.pub
+          echo "Public key starts: $(cut -c1-40 /tmp/deploy.pub) …ends: $(awk '{print $2}' /tmp/deploy.pub | tail -c 25)"
+          ssh -v deploy true 2>&1 | grep -E "Remote protocol version|Offering public key|Server accepts key|Authentications that can continue|Authenticated to|Permission denied|Connection closed|no matching" || true
+          ssh -n deploy "echo SSH login OK; echo home=\$HOME; command -v rsync >/dev/null && echo rsync=yes || echo rsync=MISSING"
 
       - name: Upload
         run: |
