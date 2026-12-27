@@ -124,11 +124,16 @@ jobs:
           ssh-keygen -lf /tmp/deploy.pub
           echo "Public key starts: $(cut -c1-40 /tmp/deploy.pub) …ends: $(awk '{print $2}' /tmp/deploy.pub | tail -c 25)"
           ssh -v deploy true 2>&1 | grep -E "Remote protocol version|Offering public key|Server accepts key|Authentications that can continue|Authenticated to|Permission denied|Connection closed|no matching" || true
-          ssh -n deploy "echo SSH login OK; echo home=\$HOME; command -v rsync >/dev/null && echo rsync=yes || echo rsync=MISSING"
+          OUT=$(ssh -n deploy "echo SSH-LOGIN-OK; command -v rsync >/dev/null && echo rsync=yes || echo rsync=MISSING" 2>&1 || true)
+          echo "$OUT" | grep -v '^debug' | head -5
+          if ! echo "$OUT" | grep -q SSH-LOGIN-OK; then
+            echo "::error::The key logs in, but the server allows no commands for this account (shell access is disabled). Turn on 'Jailed Shell' for the account in WHM → Manage Shell Access, or ask the hosting provider."
+            exit 1
+          fi
 
       - name: Upload
         run: |
-          OLD=$(ssh -n deploy "cd ~/$APP_DIR 2>/dev/null && sha256sum package.json 2>/dev/null | cut -c1-64" || true)
+          OLD=$(ssh -n deploy "cd ~/$APP_DIR 2>/dev/null && sha256sum package.json 2>/dev/null | cut -c1-64" 2>/dev/null | grep -E '^[0-9a-f]{64}$' | tail -1 || true)
           echo "OLD_PKG=$OLD" >> "$GITHUB_ENV"
           ssh -n deploy "mkdir -p ~/$APP_DIR/tmp"
           cd .package/web-soharon-app
