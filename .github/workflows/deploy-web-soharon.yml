@@ -60,15 +60,33 @@ jobs:
         run: |
           test -n "$KEY" -a -n "$HOST" || { echo "::error::Add the DEPLOY_* secrets first (see the top of this file)"; exit 1; }
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          # tidy common paste problems: Windows line breaks, line breaks turned into spaces, stray spaces
+          printf '%s' "$KEY" | python3 -c '
+          import sys, re
+          k = sys.stdin.read().replace("\r", "").strip()
+          m = re.match(r"(-----BEGIN [A-Z ]+-----)(.*?)(-----END [A-Z ]+-----)", k, re.S)
+          if m:
+              head, body, foot = m.groups()
+              lines = [l.strip() for l in body.strip().split("\n")]
+              hdrs = [l for l in lines if ":" in l]
+              data = "".join(l for l in lines if l and ":" not in l).replace(" ", "")
+              if len(lines) <= 2:  # everything on one line: re-wrap the base64
+                  data = "".join(body.split())
+              k = "\n".join([head] + hdrs + ([""] if hdrs else []) + [data[i:i + 64] for i in range(0, len(data), 64)] + [foot])
+          sys.stdout.write(k + "\n")
+          ' > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
           ssh-keyscan -p "${PORT:-22}" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
           printf 'Host deploy\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/deploy\n  IdentitiesOnly yes\n  BatchMode yes\n  PubkeyAcceptedAlgorithms +ssh-rsa\n  HostKeyAlgorithms +ssh-rsa\n  ConnectTimeout 20\n  ServerAliveInterval 20\n' \
             "$HOST" "${PORT:-22}" "${{ secrets.DEPLOY_USER }}" > ~/.ssh/config
 
       - name: Check SSH login
         run: |
-          if ! ssh-keygen -y -f ~/.ssh/deploy > /tmp/deploy.pub 2>/dev/null; then
-            echo "::error::DEPLOY_SSH_KEY is not a usable private key (incomplete paste, or the key has a password)"; exit 1
+          echo "Key check: $(wc -l < ~/.ssh/deploy) lines, first line: $(head -1 ~/.ssh/deploy), last line: $(tail -1 ~/.ssh/deploy)"
+          if grep -q ENCRYPTED ~/.ssh/deploy; then echo "::error::The key in DEPLOY_SSH_KEY has a password. Make a new key with an EMPTY password."; exit 1; fi
+          if ! head -1 ~/.ssh/deploy | grep -q -- '-----BEGIN .*PRIVATE KEY-----'; then echo "::error::DEPLOY_SSH_KEY does not start with -----BEGIN ... PRIVATE KEY-----. Paste the PRIVATE key (not the public ssh-rsa line)."; exit 1; fi
+          if ! tail -1 ~/.ssh/deploy | grep -q -- '-----END .*PRIVATE KEY-----'; then echo "::error::DEPLOY_SSH_KEY is cut off: the -----END ... PRIVATE KEY----- line is missing."; exit 1; fi
+          if ! ssh-keygen -y -f ~/.ssh/deploy > /tmp/deploy.pub 2>/tmp/kerr; then
+            echo "::error::DEPLOY_SSH_KEY could not be read: $(cat /tmp/kerr). Copy the whole private key again."; exit 1
           fi
           echo "Key in GitHub secret (compare with the public key in cPanel → SSH Access):"
           ssh-keygen -lf /tmp/deploy.pub
