@@ -4,6 +4,8 @@ import type { PageConfig } from './pages/config/types'
 import Page from './Page'
 import ThankYou from './pages/ThankYou'
 import { SITE } from './ui/site'
+import { Icon, Knob } from './ui/kit'
+import { INDUSTRIES, SITES } from './sections/Portfolio'
 
 const configs = import.meta.glob(['./pages/config/*.ts', '!./pages/config/types.ts'], { eager: true, import: 'default' }) as Record<string, PageConfig | undefined>
 export const pages = Object.values(configs).filter((c): c is PageConfig => !!c && typeof c === 'object' && 'slug' in c)
@@ -53,6 +55,25 @@ ${gtmBody(o.a.gtm)}${o.body}${o.script ?? ''}
 `
 }
 
+/** Wrap each portfolio grid's cards in <!--pf N alt-->…<!--/pf--> so the server can swap in cards from the admin. */
+function markGrids(html: string, alt: string) {
+  return html.replace(/(<div class="s-port__grid"[^>]*>)([\s\S]*?<\/article>)(<\/div>)/g, (_, open: string, cards: string, close: string) => {
+    const n = (cards.match(/<article /g) || []).length
+    return `${open}<!--pf ${n} ${alt}-->${cards}<!--/pf-->${close}`
+  })
+}
+
+/** Pieces the server needs to draw portfolio cards (server/portfolio.js), plus the starting portfolio data. */
+export function partials() {
+  return {
+    knob: renderToStaticMarkup(<Knob size={52} className="pcard__knob" />),
+    iconDomain: renderToStaticMarkup(<Icon name="pf-domain" current />),
+    iconArrow: renderToStaticMarkup(<Icon name="pf-arrow" current />),
+    industries: INDUSTRIES.map(([label]) => label),
+    seed: SITES,
+  }
+}
+
 export function render(a: Assets): { path: string; html: string }[] {
   const out = pages.map((c) => {
     const path = `/${c.slug}/`
@@ -65,13 +86,13 @@ export function render(a: Assets): { path: string; html: string }[] {
       aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '7' },
       sameAs: ['https://www.facebook.com/soharoninfotech', 'https://www.instagram.com/soharoninfotech/', 'https://www.linkedin.com/company/soharoninfotech/', 'https://www.behance.net/soharoninfotech'],
     }
-    return { path, html: doc({ title: c.meta.title, description: c.meta.description, path, noindex: c.meta.noindex, head: ld(biz) + ld(faq), body: renderToStaticMarkup(<Page c={c} />), a }) }
+    return { path, html: doc({ title: c.meta.title, description: c.meta.description, path, noindex: c.meta.noindex, head: ld(biz) + ld(faq), body: markGrids(renderToStaticMarkup(<Page c={c} />), c.portfolio.alt), a }) }
   })
   out.push({
     path: '/thank-you/',
     html: doc({
       title: 'Thank you | Soharon Infotech', description: 'Thanks for your enquiry. We reply within 24 hours with a tailored proposal.', path: '/thank-you/', noindex: true,
-      body: renderToStaticMarkup(<ThankYou />), a,
+      body: markGrids(renderToStaticMarkup(<ThankYou />), 'web design company in Dubai'), a,
       script: `<script>(function(){var n=new URLSearchParams(location.search).get('n');if(n){n=n.replace(/[^\\p{L}\\p{M}' -]/gu,'').slice(0,40);if(n)document.querySelector('[data-ty-name]').textContent=n;}})();</script>`,
     }),
   })

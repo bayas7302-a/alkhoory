@@ -52,6 +52,7 @@
 			var filtered = state.type !== 'all' || state.ind;
 			var go = function () {
 				grid.innerHTML = '';
+				grid.classList.add('is-drawn');
 				shown.forEach(function (s, i) {
 					var c = card(s, i === 0 && !filtered);
 					if (animate) c.classList.add('is-out');

@@ -41,12 +41,14 @@ writeFileSync(p('dist/vendor/Flip.min.js'), readFileSync(p('node_modules/gsap/di
 
 // ---- pages: React → HTML at build time ----
 await viteBuild({ configFile: p('vite.config.ts'), logLevel: 'warn', build: { ssr: 'src/render.tsx', outDir: '.ssr', emptyOutDir: true, copyPublicDir: false } })
-const { render } = await import(pathToFileURL(p('.ssr/render.js')).href + '?t=' + Date.now())
+const { render, partials } = await import(pathToFileURL(p('.ssr/render.js')).href + '?t=' + Date.now())
 const pages = render({ css: cssName, js: jsName, gtm: GTM })
 for (const pg of pages) {
   mkdirSync(p('dist' + pg.path), { recursive: true })
   writeFileSync(p('dist' + pg.path, 'index.html'), pg.html)
 }
+mkdirSync(p('dist/_partials'), { recursive: true })
+writeFileSync(p('dist/_partials/portfolio.json'), JSON.stringify(partials()))
 rmSync(p('.ssr'), { recursive: true, force: true })
 
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + ' KB'

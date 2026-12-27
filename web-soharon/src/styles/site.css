@@ -37,3 +37,8 @@
 /* technology cards hug their content (brief §5.9) */
 .s-approach__card{height:auto!important;min-height:0}
 .s-approach__steps{align-items:stretch}
+
+/* portfolio: cards drawn by the filters / load more skip the scroll reveal; hidden "View more" stays hidden */
+.lp-js .s-port__grid.is-drawn>.pcard{opacity:1;transform:none}
+.lp-js .s-port__grid.is-drawn>.pcard.is-out{opacity:0;transform:translateY(8px)}
+.s-cases__more[hidden],.s-port [data-pf-empty][hidden]{display:none}

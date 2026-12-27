@@ -1,5 +1,7 @@
 // POST /api/lead – validate, send ONE email to the two fixed recipients, return {ok:true}.
 import nodemailer from 'nodemailer'
+import { q, hasDb } from './db.js'
+import { str, sourceOf } from './util.js'
 
 // Fixed by the brief: form emails go only to these two addresses.
 const RECIPIENTS = ['info@soharon.com', 'jameer7302@gmail.com']
@@ -11,7 +13,6 @@ export const CHOICES = {
 }
 const HIDDEN = ['page_url', 'landing_page', 'first_landing', 'gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'referrer']
 
-const str = (v, max = 200) => (typeof v === 'string' ? v.trim().replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, max) : '')
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
 export function validate(body) {
@@ -29,6 +30,7 @@ export function validate(body) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) fields.email = 'Please enter a valid email.'
   for (const k of Object.keys(CHOICES)) if (!CHOICES[k].includes(v[k])) fields[k] = 'Please choose one option'
   for (const k of HIDDEN) v[k] = str(b[k], 500)
+  v.visit_id = str(b.visit_id, 22).replace(/[^A-Za-z0-9_-]/g, '')
   v.spam = !!str(b.website) || !(Number(b.t) >= 3000) // honeypot filled, or sent within 3 s of page load
   v.submitted_at = new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dubai', dateStyle: 'medium', timeStyle: 'short' }) + ' (Dubai)'
   return { v, fields }
@@ -71,3 +73,19 @@ export async function sendLead(v) {
     text: Object.entries(v).filter(([k]) => k !== 'spam').map(([k, val]) => `${k}: ${val}`).join('\n'),
   })
 }
+
+/** Save the lead (if a database is set up) and mark its visit as converted. Returns the new id or null. */
+export async function saveLead(v, { ip = '', ua = '', emailSent = false } = {}) {
+  if (!hasDb()) return null
+  const src = sourceOf(v)
+  const r = await q(
+    `INSERT INTO leads (name, company, phone, email, service, budget, start_time, landing_page, first_landing, page_url, referrer, source,
+      gclid, gbraid, wbraid, utm_source, utm_medium, utm_campaign, utm_term, utm_content, visit_id, ip, user_agent, email_sent)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+    [v.name, v.company, v.phone, v.email, v.service, v.budget, v.start, v.landing_page.slice(0, 200), v.first_landing.slice(0, 200), v.page_url,
+      v.referrer, src.source, v.gclid.slice(0, 300), v.gbraid.slice(0, 300), v.wbraid.slice(0, 300), v.utm_source.slice(0, 200), v.utm_medium.slice(0, 200),
+      v.utm_campaign.slice(0, 200), v.utm_term.slice(0, 200), v.utm_content.slice(0, 200), v.visit_id, ip.slice(0, 45), ua.slice(0, 300), emailSent ? 1 : 0])
+  if (v.visit_id) await q('UPDATE visits SET lead = 1 WHERE vid = ?', [v.visit_id]).catch(() => {})
+  return r.insertId
+}
+export const markEmailed = (id) => (id ? q('UPDATE leads SET email_sent = 1 WHERE id = ?', [id]).catch(() => {}) : null)

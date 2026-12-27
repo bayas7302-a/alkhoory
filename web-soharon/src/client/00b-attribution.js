@@ -17,6 +17,7 @@
 		var o = { page_url: w.location.href.slice(0, 500), landing_page: w.location.pathname.replace(/^\/|\/$/g, '') || 'home' };
 		KEYS.concat(['referrer']).forEach(function (k) { o[k] = store[k] || ''; });
 		o.first_landing = store.landing_page;
+		o.visit_id = LP.vid || '';
 		return o;
 	};
 })(window, document);

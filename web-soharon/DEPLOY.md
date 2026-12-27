@@ -10,7 +10,7 @@ npm run package          # builds dist/ and writes web-soharon-upload.zip
 node scripts/check-keywords.mjs   # every Ad Group keyword present, one H1, no pre-selected options
 ```
 
-GTM: put `VITE_GTM_ID=GTM-XXXXXXX` in `.env.local` before building. Without it the snippet is left out.
+GTM and Microsoft Clarity are added at serve time from the `GTM_ID` / `CLARITY_ID` variables in cPanel (no rebuild needed).
 
 ## cPanel (first time)
 
@@ -23,19 +23,25 @@ GTM: put `VITE_GTM_ID=GTM-XXXXXXX` in `.env.local` before building. Without it t
    - Application root: `web-soharon-app`
    - Application URL: `web.soharon.com`
    - Application startup file: `server/start.cjs`
-   - Environment variables: the ones in `.env.example` (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS)
+   - Environment variables: the ones in `.env.example` (mail, database, admin login, JWT_SECRET)
    - Create → **Run NPM Install** → **Restart**
 6. Open https://web.soharon.com/ → it redirects to /web-design-company-dubai/.
+7. Open https://web.soharon.com/admin and log in with ADMIN_USER / ADMIN_PASS. On first start the app creates its tables and loads the portfolio by itself.
 
 ## Update
 
 Build a new zip, upload it into `web-soharon-app` and extract (choose overwrite), then **Restart** in Setup Node.js App.
 Only run NPM Install again if `package.json` changed.
 
-## Portfolio screenshots
+## Admin (/admin)
 
-Put homepage screenshots in `public/portfolio/<domain>.webp` (1600×1012, top of the homepage) before building.
-Cards without a file show a placeholder. Site data: `src/data/portfolio.json` (entries with `"verified": false` need their descriptions checked).
+- **Overview:** visits, visitors, leads, conversion rate, time on page, scroll, sources (Google Ads / search / social / direct), clicks, devices.
+- **Leads:** every enquiry, with status, notes, WhatsApp/call/email buttons and CSV export.
+- **Visitors:** the last 100 visits and what each one did.
+- **Portfolio:** add, edit, hide, feature and reorder websites and upload screenshots. Changes show on the page straight away.
+  Screenshots are stored in `web-soharon-app/uploads/`, which a new zip never overwrites.
+
+`src/data/portfolio.json` is only the starting list loaded into an empty database.
 
 ## Before going live
 
