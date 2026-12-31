@@ -241,9 +241,9 @@ function subaru_form_fields( $type ) {
 			);
 			break;
 		case 'newsletter':
-			$fields = array(
-				'email' => array( 'label' => __( 'Enter your email address', 'subaru-alkhoory' ), 'type' => 'email', 'required' => true, 'autocomplete' => 'email' ),
-			);
+			// Switched off (v1.6.2): it attracted junk sign-ups. An empty field list means the form renders
+			// nothing and the server rejects any newsletter submission as an unknown form.
+			$fields = array();
 			break;
 		default:
 			$fields = array();

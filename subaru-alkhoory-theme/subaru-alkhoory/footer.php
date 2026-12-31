@@ -1,6 +1,6 @@
 <?php
 /**
- * Site footer: newsletter, link columns, logos, social, legal, back-to-top, WhatsApp, cookie bar.
+ * Site footer: link columns, logos, social, legal, back-to-top, WhatsApp, cookie bar.
  *
  * @package SubaruAlKhoory
  */
@@ -25,13 +25,7 @@ $subaru_wa      = subaru_setting( 'whatsapp_number' );
 ?>
 <footer class="sa-footer" id="sa-footer">
 	<div class="sa-footer__inner">
-		<div class="sa-footer__top">
-			<div class="sa-footer__news">
-				<p class="sa-eyebrow sa-eyebrow--light"><?php esc_html_e( 'Newsletter', 'subaru-alkhoory' ); ?></p>
-				<h2 class="sa-footer__title"><?php esc_html_e( 'Stay up to date on the latest Subaru news', 'subaru-alkhoory' ); ?></h2>
-				<p class="sa-footer__text"><?php esc_html_e( 'Be the first to hear about new models, exclusive offers and events from Subaru UAE.', 'subaru-alkhoory' ); ?></p>
-				<?php echo do_shortcode( '[subaru_form type="newsletter" class="sa-form--dark"]' ); ?>
-			</div>
+		<div class="sa-footer__top sa-footer__top--links">
 			<div class="sa-footer__cols">
 				<?php foreach ( $subaru_columns as $subaru_loc => $subaru_label ) : ?>
 					<nav class="sa-footer__col" aria-label="<?php echo esc_attr( $subaru_label ); ?>">

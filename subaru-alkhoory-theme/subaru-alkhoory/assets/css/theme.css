@@ -896,3 +896,6 @@ html, body { overflow-x: clip; }
    transparent cut-outs instead of showing as white boxes (Our Range menu + brochure pop-up). */
 .sa-mega__media img.sa-mega__model, .sa-broch__img { mix-blend-mode: multiply; }
 .sa-mega__media img.sa-mega__model:not([src*="/assets/img/models/"]) { padding: 0 2%; object-position: center; }
+
+/* 24. v1.6.2 Newsletter removed from the footer: the link columns use the full width. */
+.sa-footer__top--links .sa-footer__cols { flex: 1; justify-content: space-between; }
